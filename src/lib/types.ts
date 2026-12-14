@@ -21,7 +21,9 @@ export interface PilotTelemetry {
   bestLap: string;
   /** Количество стартов */
   races: number;
-  /** Подиумы */
+  /** Победы (первые места) */
+  wins: number;
+  /** Подиумы (1–3 места) */
   podiums: number;
 }
 
@@ -85,6 +87,8 @@ export interface Drone {
   specs: DroneSpecs;
   metrics: DroneMetrics;
   highlights: string[];
+  /** Протоколы и стек борта: ELRS / TBS Crossfire, HDZero / Analog, Betaflight, BLHeli_32 */
+  protocols: string[];
   /** id пилотов из pilots.json */
   pilots: string[];
   /** id инженеров из pilots.json */

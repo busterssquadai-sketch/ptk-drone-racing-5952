@@ -34,6 +34,7 @@
       "Безопасен для полётов в помещении",
       "Ремонт одного мотора — 10 минут"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": ["shtil"],
     "crew": ["ferrit", "dioda"],
     "accent": "cobalt"
@@ -73,6 +74,7 @@
       "Готовые настройки «из коробки»",
       "Используется на днях открытых дверей"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": ["shtil"],
     "crew": ["ferrit"],
     "accent": "cobalt"
@@ -112,6 +114,7 @@
       "Ремонтопригодная компоновка 20×20",
       "Лёгкий запуск после падения"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": ["pilon"],
     "crew": ["oscill", "faraday"],
     "accent": "orange"
@@ -151,6 +154,7 @@
       "Резерв на выездные этапы",
       "Настройка PID и фильтров — этап тестов"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": [],
     "crew": ["ferrit", "rezonans"],
     "accent": "orange"
@@ -190,6 +194,7 @@
       "Карбоновая рама 6 мм · запас прочности",
       "Регулярное ТО после каждого выезда"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": ["vektor"],
     "crew": ["oscill", "faraday", "rezonans"],
     "accent": "orange"
@@ -200,12 +205,12 @@
     "name": "Квант-5",
     "droneClass": "5",
     "classLabel": "5\" Race",
-    "purpose": "Гоночный дрон класса 5\" · стабильный темп",
+    "purpose": "Гоночный дрон 5\" · цифровой тракт HDZero",
     "status": "active",
     "statusLabel": "В строю",
-    "tagline": "Борт под ровный темп: мягче отклик, предсказуемый газ, меньше срывов.",
+    "tagline": "Единственный цифровой борт команды: видео HDZero 1080p, Crossfire и предсказуемый газ.",
     "description":
-      "Второй боевой 5\"-борт команды. Настроен на предсказуемую тягу и мягкие rates — оптимален для длинных квалификационных серий без риска.",
+      "Второй боевой 5\"-борт команды и единственный цифровой тракт в парке: видео HDZero 1080p, приёмник Crossfire и мягкие rates — оптимален для длинных квалификационных серий без риска.",
     "specs": {
       "wheelbase": "225 мм",
       "weight": "598 г",
@@ -214,9 +219,9 @@
       "battery": "6S 1250 mAh · 150C",
       "fc": "F7 · 30×30 мм",
       "esc": "55 A · 4-в-1",
-      "vtx": "800 мВт · 5.8 ГГц",
+      "vtx": "HDZero · 5.8 ГГц · 800 мВт",
       "rx": "TBS Crossfire",
-      "camera": "1200 TVL · 2.1 мм"
+      "camera": "HDZero Nano 90 · 1080p"
     },
     "metrics": {
       "topSpeed": 156,
@@ -226,9 +231,11 @@
     },
     "highlights": [
       "Мягкие rates для квалификационных серий",
+      "Цифровой тракт HDZero · 1080p",
       "Быстросъёмные пропеллеры",
       "Дублирующий приёмник Crossfire"
     ],
+    "protocols": ["Crossfire", "HDZero", "Betaflight"],
     "pilots": ["kvarc"],
     "crew": ["faraday", "dioda"],
     "accent": "cobalt"
@@ -268,6 +275,7 @@
       "Новая силовая часть и жгуты",
       "Проверка рамы и моторов — в процессе"
     ],
+    "protocols": ["ELRS", "Analog", "Betaflight"],
     "pilots": [],
     "crew": ["ferrit", "faraday"],
     "accent": "cobalt"

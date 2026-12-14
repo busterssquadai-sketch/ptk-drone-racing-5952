@@ -4,13 +4,16 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Clock, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Clock, LayoutGrid, ListTree, Search, X } from "lucide-react";
 import type { Article, ArticleCategory } from "@/lib/types";
 import { ARTICLE_CATEGORY_LABELS, ARTICLE_CATEGORY_ORDER } from "@/lib/data";
 import { cn, formatDateRu } from "@/lib/utils";
 import { Tag } from "@/components/ui/Tag";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { springSnappy, staggerContainer, staggerItem } from "@/lib/motion";
+import { GuideAccordionItem } from "./GuideAccordion";
+
+type ViewMode = "guides" | "cards";
 
 type CategoryFilter = "all" | ArticleCategory;
 
@@ -36,6 +39,10 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
   const [category, setCategory] = useState<CategoryFilter>(
     isCategory(urlCategory) ? urlCategory : "all",
   );
+  // Вид выдачи: аккордеон гайдов (по умолчанию) или сетка карточек
+  const [view, setView] = useState<ViewMode>("guides");
+  // Раскрытый гайд в аккордеоне (один в момент времени)
+  const [openId, setOpenId] = useState<string | null>(null);
 
   // Синхронизация с ?category=... при клиентской навигации
   // (паттерн React «adjusting state when a prop changes» — без эффектов).
@@ -143,16 +150,72 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
         </div>
       </div>
 
-      {/* Сводка */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
+      {/* Сводка + переключатель вида */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
         <span>
           Найдено: <span className="num text-zinc-900">{String(visible.length).padStart(2, "0")}</span> из{" "}
           {String(articles.length).padStart(2, "0")}
         </span>
-        <span className="hidden sm:inline">Сортировка: по дате обновления</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="hidden md:inline">Сортировка: по дате обновления</span>
+          <div
+            role="group"
+            aria-label="Вид списка материалов"
+            className="inline-flex border border-zinc-200 bg-white p-0.5"
+          >
+            {(
+              [
+                { value: "guides", label: "Гайды", icon: ListTree },
+                { value: "cards", label: "Карточки", icon: LayoutGrid },
+              ] as const
+            ).map(({ value, label, icon: Icon }) => {
+              const active = view === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setView(value)}
+                  aria-pressed={active}
+                  className={cn(
+                    "inline-flex items-center gap-1.5 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                    active
+                      ? "bg-zinc-900 text-white"
+                      : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900",
+                  )}
+                >
+                  <Icon className="size-3.5" aria-hidden />
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      {/* Список материалов */}
+      {/* Аккордеон гайдов */}
+      {view === "guides" && visible.length > 0 && (
+        <div className="mt-6 grid gap-3" aria-label="Гайды базы знаний">
+          {visible.map((a, i) => (
+            <GuideAccordionItem
+              key={a.id}
+              article={a}
+              index={i}
+              open={openId === a.id}
+              onToggle={() => setOpenId((cur) => (cur === a.id ? null : a.id))}
+            />
+          ))}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border border-dashed border-zinc-300 bg-white/60 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">
+            <span className="inline-flex items-center gap-1.5">
+              <ChevronDown className="size-3.5 text-orange-600" aria-hidden />
+              Нажмите на гайд, чтобы раскрыть выжимку
+            </span>
+            <span>Интерактивные чек-листы — на странице материала</span>
+          </div>
+        </div>
+      )}
+
+      {/* Список материалов (вид «карточки») */}
+      {view === "cards" && (
       <motion.div
         layout
         variants={staggerContainer}
@@ -221,6 +284,7 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
           ))}
         </AnimatePresence>
       </motion.div>
+      )}
 
       {visible.length === 0 && (
         <div className="mt-6 border border-dashed border-zinc-300 bg-white/60 px-6 py-12 text-center">

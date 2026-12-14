@@ -6,14 +6,17 @@ import { PilotsPreview } from "@/components/home/PilotsPreview";
 import { KbPreview } from "@/components/home/KbPreview";
 import { MediaPreview } from "@/components/home/MediaPreview";
 import { CtaBand } from "@/components/home/CtaBand";
+import { getDrones, getTeamStats } from "@/lib/data";
 
 export default function HomePage() {
+  const drones = getDrones();
+  const stats = getTeamStats();
   return (
     <>
-      <Hero />
+      <Hero stats={{ totalHours: stats.totalHours, drones: stats.drones, wins: stats.wins }} />
       <TelemetryStrip />
       <MissionBlock />
-      <FleetPreview />
+      <FleetPreview drones={drones} />
       <PilotsPreview />
       <KbPreview />
       <MediaPreview />

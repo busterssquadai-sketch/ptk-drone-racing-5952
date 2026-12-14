@@ -17,7 +17,7 @@
       { "label": "Очки", "value": "Skyzone Cobra X (аналог)" },
       { "label": "Аппаратура", "value": "Radiomaster TX16S · ELRS 2.4" }
     ],
-    "telemetry": { "hours": 212, "bestLap": "17.84", "races": 14, "podiums": 5 },
+    "telemetry": { "hours": 212, "bestLap": "17.84", "races": 14, "wins": 3, "podiums": 5 },
     "accent": "orange",
     "contact": { "telegram": "vektor_fpv" }
   },
@@ -35,10 +35,10 @@
       { "label": "Рама", "value": "Карбон 5\", 225 мм" },
       { "label": "Моторы", "value": "2207 · 1950 KV" },
       { "label": "Аккумулятор", "value": "6S 1250 mAh · 150C" },
-      { "label": "Очки", "value": "FatShark HDO-класс" },
+      { "label": "Очки", "value": "HDZero Goggles · цифра" },
       { "label": "Аппаратура", "value": "TBS Tango 2 · Crossfire" }
     ],
-    "telemetry": { "hours": 164, "bestLap": "18.31", "races": 11, "podiums": 4 },
+    "telemetry": { "hours": 164, "bestLap": "18.31", "races": 11, "wins": 2, "podiums": 4 },
     "accent": "cobalt",
     "contact": { "telegram": "kvarc_fpv" }
   },
@@ -59,7 +59,7 @@
       { "label": "Очки", "value": "Eachine-класс 800D" },
       { "label": "Аппаратура", "value": "Jumper T-Lite · ELRS" }
     ],
-    "telemetry": { "hours": 137, "bestLap": "19.05", "races": 9, "podiums": 2 },
+    "telemetry": { "hours": 137, "bestLap": "19.05", "races": 9, "wins": 1, "podiums": 2 },
     "accent": "orange",
     "contact": { "telegram": "pilon_fpv" }
   },
@@ -80,7 +80,7 @@
       { "label": "Очки", "value": "BetaFPV-класс" },
       { "label": "Аппаратура", "value": "BetaFPV LiteRadio 3 · ELRS" }
     ],
-    "telemetry": { "hours": 86, "bestLap": "21.40", "races": 4, "podiums": 1 },
+    "telemetry": { "hours": 86, "bestLap": "21.40", "races": 4, "wins": 0, "podiums": 1 },
     "accent": "cobalt",
     "contact": { "telegram": "shtil_fpv" }
   },

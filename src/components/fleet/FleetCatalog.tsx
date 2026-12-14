@@ -17,6 +17,7 @@ import { CLASS_LABELS, resolveCrew } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { DroneSilhouette } from "@/components/ui/DroneSilhouette";
 import { OsdFrame } from "@/components/ui/OsdFrame";
+import { ProtocolBadges } from "@/components/ui/ProtocolBadges";
 import { StatusDot } from "@/components/ui/Tag";
 import { ACCENT } from "@/components/ui/accents";
 import { springSnappy, staggerContainer, staggerItem } from "@/lib/motion";
@@ -64,6 +65,8 @@ function DroneCard({
       exit={{ opacity: 0, y: 14, transition: { duration: 0.22 } }}
       className="group relative flex scroll-mt-28 flex-col border border-zinc-200 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_34px_70px_-48px_rgba(24,24,27,0.55)]"
     >
+      <OsdFrame tone={drone.accent} size={12} offset={-1} onHover className="z-30 hidden sm:block" />
+
       {/* Шапка карточки */}
       <div className="flex items-center justify-between gap-2 border-b border-zinc-200 px-4 py-3">
         <span className="label-mono flex items-center gap-2 text-zinc-500">
@@ -120,6 +123,12 @@ function DroneCard({
         </div>
 
         <p className="mt-4 text-[13.5px] leading-relaxed text-zinc-600">{drone.description}</p>
+
+        {/* Протоколы и стек борта */}
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <span className="label-mono text-zinc-400">Протоколы</span>
+          <ProtocolBadges protocols={drone.protocols} />
+        </div>
 
         {/* Ключевые метрики */}
         <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden border border-zinc-200 bg-zinc-200 sm:grid-cols-4">

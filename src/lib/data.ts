@@ -108,10 +108,20 @@ export interface TeamStats {
   videos: number;
   photos: number;
   totalHours: number;
+  /** Победы (1-е места) по телеметрии пилотов */
+  wins: number;
+  /** Подиумы (1–3 места) */
+  podiums: number;
+  /** Старты на соревнованиях */
+  races: number;
 }
 
 export function getTeamStats(): TeamStats {
-  const flightHours = pilots.reduce((sum, p) => sum + (p.telemetry?.hours ?? 0), 0);
+  const logs = pilots
+    .map((p) => p.telemetry)
+    .filter((t): t is NonNullable<typeof t> => Boolean(t));
+  const sum = (pick: (t: NonNullable<Pilot["telemetry"]>) => number) =>
+    logs.reduce((acc, t) => acc + pick(t), 0);
   return {
     pilots: pilots.length,
     pilotRoles: new Set(pilots.map((p) => p.role)).size,
@@ -121,7 +131,10 @@ export function getTeamStats(): TeamStats {
     articles: articles.length,
     videos: media.videos.length,
     photos: media.photos.length,
-    totalHours: flightHours,
+    totalHours: sum((t) => t.hours),
+    wins: sum((t) => t.wins),
+    podiums: sum((t) => t.podiums),
+    races: sum((t) => t.races),
   };
 }
 

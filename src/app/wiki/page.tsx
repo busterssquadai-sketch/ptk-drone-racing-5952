@@ -4,7 +4,6 @@ import { ClipboardCheck, Gavel, Lightbulb, SlidersHorizontal } from "lucide-reac
 import { PageHero } from "@/components/layout/PageHero";
 import { WikiBrowser } from "@/components/wiki/WikiBrowser";
 import { CtaBand } from "@/components/home/CtaBand";
-import { Reveal } from "@/components/ui/Reveal";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { getArticles, ARTICLE_CATEGORY_LABELS, ARTICLE_CATEGORY_ORDER } from "@/lib/data";
 import type { ArticleCategory } from "@/lib/types";
@@ -104,12 +103,12 @@ export default function WikiPage() {
 
       <section className="bg-[#fafafa] py-12 sm:py-14 lg:py-16">
         <div className="container-x">
-          <Reveal>
-            {/* useSearchParams требует Suspense-границы для статического shell */}
-            <Suspense fallback={<WikiFallback />}>
-              <WikiBrowser articles={articles} />
-            </Suspense>
-          </Reveal>
+          {/* useSearchParams требует Suspense-границы для статического shell.
+              Без Reveal-обёртки: длинный список гайдов может не набрать порог
+              whileInView на мобильных и остаться невидимым. */}
+          <Suspense fallback={<WikiFallback />}>
+            <WikiBrowser articles={articles} />
+          </Suspense>
         </div>
       </section>
 

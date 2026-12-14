@@ -1,4 +1,4 @@
-import { Activity, Cpu, GraduationCap, Layers, Radio, Trophy } from "lucide-react";
+import { Activity, Cpu, GraduationCap, Layers, Timer, Trophy } from "lucide-react";
 import { Counter } from "@/components/ui/Counter";
 import { Sparkline } from "@/components/ui/LapGraph";
 import { getTeamStats } from "@/lib/data";
@@ -61,26 +61,31 @@ const TILES: Tile[] = [
   },
   {
     code: "T-05",
-    label: "Каналов связи",
-    icon: Radio,
-    tone: "zinc",
+    label: "Победы и подиумы",
+    icon: Trophy,
+    tone: "orange",
     delay: 0.32,
-    content: () => (
-      <span className="whitespace-nowrap text-zinc-900">
-        2<span className="mx-1 text-zinc-400">·</span>
-        <span className="font-mono text-[0.56em] font-semibold tracking-tight">5.8 ГГц</span>
-      </span>
+    content: (s) => (
+      <>
+        <span className="text-orange-600">
+          <Counter value={s.wins} pad={2} />
+        </span>
+        <span className="text-zinc-400"> / </span>
+        <span className="text-zinc-900">
+          <Counter value={s.podiums} pad={2} />
+        </span>
+      </>
     ),
-    foot: "ELRS 2.4 ГГц + аналоговое видео",
+    foot: "первые места / подиумы по логам пилотов",
   },
   {
     code: "T-06",
     label: "Лучший круг",
-    icon: Trophy,
-    tone: "orange",
+    icon: Timer,
+    tone: "cobalt",
     delay: 0.4,
     content: () => (
-      <span className="text-orange-600">
+      <span className="text-blue-600">
         17.84<span className="ml-1 font-mono text-[0.5em] font-medium text-zinc-400">с</span>
       </span>
     ),

@@ -1,17 +1,18 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Clapperboard, Images } from "lucide-react";
 import type { PhotoItem, VideoItem, VideoPlatform } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, pad2 } from "@/lib/utils";
 import { VideoCard, EmbedNotice } from "./VideoCard";
 import { PhotoGallery } from "./PhotoGallery";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { StatusDot } from "@/components/ui/Tag";
-import { springSnappy } from "@/lib/motion";
+import { easeOutExpo, springSnappy } from "@/lib/motion";
 
 type PlatformFilter = "all" | VideoPlatform;
+type MediaTab = "videos" | "photos";
 
 function FilterPill({
   active,
@@ -45,7 +46,7 @@ function FilterPill({
       )}
       <span className="relative">{children}</span>
       <span className={cn("num relative text-[10px]", active ? "text-orange-400" : "text-zinc-400")}>
-        {String(count).padStart(2, "0")}
+        {pad2(count)}
       </span>
     </button>
   );
@@ -58,8 +59,28 @@ export function MediaSections({
   videos: VideoItem[];
   photos: PhotoItem[];
 }) {
+  const [tab, setTab] = useState<MediaTab>("videos");
   const [platform, setPlatform] = useState<PlatformFilter>("all");
   const [tag, setTag] = useState<string>("all");
+
+  // Deep-link: /media#photos, /media#videos, /media#video-<id>
+  useEffect(() => {
+    const applyHash = () => {
+      const hash = window.location.hash;
+      if (hash === "#photos") setTab("photos");
+      else if (hash === "#videos" || hash.startsWith("#video-")) setTab("videos");
+    };
+    applyHash();
+    window.addEventListener("hashchange", applyHash);
+    return () => window.removeEventListener("hashchange", applyHash);
+  }, []);
+
+  const chooseTab = (next: MediaTab) => {
+    setTab(next);
+    const url = new URL(window.location.href);
+    url.hash = next === "photos" ? "photos" : "videos";
+    window.history.replaceState(null, "", url.toString());
+  };
 
   const platformCounts = useMemo(
     () => ({
@@ -86,146 +107,259 @@ export function MediaSections({
     [photos, tag],
   );
 
+  const tabs: { value: MediaTab; label: string; icon: typeof Clapperboard; count: number; hint: string }[] = [
+    {
+      value: "videos",
+      label: "Видео",
+      icon: Clapperboard,
+      count: videos.length,
+      hint: "Адаптивные плееры YouTube и VK Видео",
+    },
+    {
+      value: "photos",
+      label: "Фото",
+      icon: Images,
+      count: photos.length,
+      hint: "Галерея с лайтбоксом по клику",
+    },
+  ];
+
   return (
-    <div className="space-y-16 sm:space-y-20">
-      {/* ── ВИДЕО ─────────────────────────────────────────── */}
-      <section id="videos" className="scroll-mt-28">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="h-px w-8 bg-orange-500" />
-              <span className="label-mono text-zinc-500">
-                <span className="text-orange-600">01</span> / Видео
-              </span>
-            </div>
-            <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
-              Записи <span className="text-orange-600">и разборы</span>
-            </h2>
-            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
-              Адаптивные эмбеды YouTube и VK Видео: плеер подгружается по клику, превью — всегда
-              лёгкое. Подборка этапов, чемпионатов и разборов полётов.
-            </p>
-          </div>
-
-          <div className="relative shrink-0 border border-zinc-200 bg-white p-1.5">
-            <OsdFrame tone="zinc" size={8} offset={-4} />
-            <div className="flex flex-wrap gap-1">
-              <FilterPill
-                active={platform === "all"}
-                layoutId="media-platform-pill"
-                onClick={() => setPlatform("all")}
-                count={platformCounts.all}
-              >
-                Все
-              </FilterPill>
-              <FilterPill
-                active={platform === "youtube"}
-                layoutId="media-platform-pill"
-                onClick={() => setPlatform("youtube")}
-                count={platformCounts.youtube}
-              >
-                YouTube
-              </FilterPill>
-              <FilterPill
-                active={platform === "vk"}
-                layoutId="media-platform-pill"
-                onClick={() => setPlatform("vk")}
-                count={platformCounts.vk}
-              >
-                VK Видео
-              </FilterPill>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-6">
-          <EmbedNotice />
-        </div>
-
-        <motion.div layout className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visibleVideos.map((video) => (
-              <VideoCard key={video.id} video={video} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {visibleVideos.length === 0 && (
-          <p className="mt-6 border border-dashed border-zinc-300 px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
-            На этой площадке пока нет роликов
-          </p>
-        )}
-      </section>
-
-      {/* ── ФОТО ──────────────────────────────────────────── */}
-      <section id="photos" className="scroll-mt-28">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <div className="flex items-center gap-3">
-              <span aria-hidden className="h-px w-8 bg-orange-600" />
-              <span className="label-mono text-zinc-500">
-                <span className="text-blue-600">02</span> / Фотогалерея
-              </span>
-            </div>
-            <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
-              Кадры <span className="text-blue-600">с трассы</span>
-            </h2>
-            <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
-              {photos.length} кадров из пит-зоны, мастерской и с трассы. Нажмите на фото, чтобы
-              открыть крупно: работают стрелки ← → и Esc.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Фильтр фото по тегам">
-            <button
-              type="button"
-              onClick={() => setTag("all")}
-              aria-pressed={tag === "all"}
-              className={cn(
-                "border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
-                tag === "all"
-                  ? "border-zinc-900 bg-zinc-900 text-white"
-                  : "border-zinc-300 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-900",
-              )}
-            >
-              Все · {String(photos.length).padStart(2, "0")}
-            </button>
-            {tags.map(([t, count]) => (
+    <div>
+      {/* ── Вкладки «Видео» / «Фото» ─────────────────────── */}
+      <div className="relative border border-zinc-200 bg-white p-2">
+        <OsdFrame tone="zinc" size={10} offset={-5} />
+        <div
+          role="tablist"
+          aria-label="Разделы медиа"
+          className="grid gap-1.5 sm:grid-cols-2"
+        >
+          {tabs.map((t) => {
+            const active = tab === t.value;
+            const Icon = t.icon;
+            return (
               <button
-                key={t}
+                key={t.value}
                 type="button"
-                onClick={() => setTag(t)}
-                aria-pressed={tag === t}
+                role="tab"
+                id={`media-tab-${t.value}`}
+                aria-selected={active}
+                aria-controls={`media-panel-${t.value}`}
+                onClick={() => chooseTab(t.value)}
                 className={cn(
-                  "inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
-                  tag === t
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-zinc-300 bg-white text-zinc-600 hover:border-blue-300 hover:text-blue-700",
+                  "relative flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors",
+                  active ? "text-white" : "text-zinc-700 hover:bg-zinc-100",
                 )}
               >
-                {t}
-                <span className={cn("num text-[9.5px]", tag === t ? "text-blue-100" : "text-zinc-400")}>
-                  {String(count).padStart(2, "0")}
+                {active && (
+                  <motion.span
+                    layoutId="media-tab-pill"
+                    transition={springSnappy}
+                    className="absolute inset-0 bg-zinc-900"
+                  />
+                )}
+                <span className="relative flex items-center gap-3">
+                  <span
+                    className={cn(
+                      "flex size-9 shrink-0 items-center justify-center border",
+                      active
+                        ? "border-white/20 bg-white/10 text-orange-400"
+                        : "border-zinc-200 bg-[#fafafa] text-zinc-500",
+                    )}
+                  >
+                    <Icon className="size-4" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block font-display text-[17px] font-bold uppercase leading-none tracking-tight">
+                      {t.label}
+                    </span>
+                    <span
+                      className={cn(
+                        "mt-1.5 block font-mono text-[9.5px] uppercase tracking-[0.08em]",
+                        active ? "text-zinc-400" : "text-zinc-400",
+                      )}
+                    >
+                      {t.hint}
+                    </span>
+                  </span>
+                </span>
+                <span
+                  className={cn(
+                    "num relative text-2xl font-bold",
+                    active ? "text-orange-400" : "text-zinc-300",
+                  )}
+                >
+                  {pad2(t.count)}
                 </span>
               </button>
-            ))}
-          </div>
+            );
+          })}
         </div>
+      </div>
 
-        <div className="mt-6 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
-          <StatusDot tone="cobalt" pulse={false} />
-          Показано {String(visiblePhotos.length).padStart(2, "0")} из {String(photos.length).padStart(2, "0")}
-          <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
-            <Images className="size-3.5 text-blue-600" aria-hidden />
-            <Clapperboard className="size-3.5 text-orange-600" aria-hidden />
-            Кликните по кадру для просмотра
-          </span>
-        </div>
+      <AnimatePresence mode="wait" initial={false}>
+        {tab === "videos" ? (
+          <motion.section
+            key="videos"
+            id="videos"
+            role="tabpanel"
+            aria-labelledby="media-tab-videos"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+            transition={easeOutExpo}
+            className="mt-10 scroll-mt-28"
+          >
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className="h-px w-8 bg-orange-500" />
+                  <span className="label-mono text-zinc-500">
+                    <span className="text-orange-600">01</span> / Видео
+                  </span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
+                  Записи <span className="text-orange-600">и разборы</span>
+                </h2>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
+                  Адаптивные эмбеды YouTube и VK Видео: плеер подгружается по клику, превью — всегда
+                  лёгкое. Подборка этапов, чемпионатов и разборов полётов.
+                </p>
+              </div>
 
-        <div className="mt-5">
-          <PhotoGallery photos={visiblePhotos} />
-        </div>
-      </section>
+              <div className="relative shrink-0 border border-zinc-200 bg-white p-1.5">
+                <OsdFrame tone="zinc" size={8} offset={-4} />
+                <div className="flex flex-wrap gap-1" role="group" aria-label="Площадка видео">
+                  <FilterPill
+                    active={platform === "all"}
+                    layoutId="media-platform-pill"
+                    onClick={() => setPlatform("all")}
+                    count={platformCounts.all}
+                  >
+                    Все
+                  </FilterPill>
+                  <FilterPill
+                    active={platform === "youtube"}
+                    layoutId="media-platform-pill"
+                    onClick={() => setPlatform("youtube")}
+                    count={platformCounts.youtube}
+                  >
+                    YouTube
+                  </FilterPill>
+                  <FilterPill
+                    active={platform === "vk"}
+                    layoutId="media-platform-pill"
+                    onClick={() => setPlatform("vk")}
+                    count={platformCounts.vk}
+                  >
+                    VK Видео
+                  </FilterPill>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <EmbedNotice />
+            </div>
+
+            <motion.div layout className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+              <AnimatePresence mode="popLayout" initial={false}>
+                {visibleVideos.map((video) => (
+                  <VideoCard key={video.id} video={video} />
+                ))}
+              </AnimatePresence>
+            </motion.div>
+
+            {visibleVideos.length === 0 && (
+              <p className="mt-6 border border-dashed border-zinc-300 px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
+                На этой площадке пока нет роликов
+              </p>
+            )}
+          </motion.section>
+        ) : (
+          <motion.section
+            key="photos"
+            id="photos"
+            role="tabpanel"
+            aria-labelledby="media-tab-photos"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
+            transition={easeOutExpo}
+            className="mt-10 scroll-mt-28"
+          >
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span aria-hidden className="h-px w-8 bg-blue-600" />
+                  <span className="label-mono text-zinc-500">
+                    <span className="text-blue-600">02</span> / Фотогалерея
+                  </span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
+                  Кадры <span className="text-blue-600">с трассы</span>
+                </h2>
+                <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
+                  {photos.length} кадров из пит-зоны, мастерской и с трассы. Нажмите на фото, чтобы
+                  открыть крупно: работают стрелки ← → и Esc.
+                </p>
+              </div>
+
+              <div
+                className="flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Фильтр фото по тегам"
+              >
+                <button
+                  type="button"
+                  onClick={() => setTag("all")}
+                  aria-pressed={tag === "all"}
+                  className={cn(
+                    "border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                    tag === "all"
+                      ? "border-zinc-900 bg-zinc-900 text-white"
+                      : "border-zinc-300 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-900",
+                  )}
+                >
+                  Все · {pad2(photos.length)}
+                </button>
+                {tags.map(([t, count]) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => setTag(t)}
+                    aria-pressed={tag === t}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                      tag === t
+                        ? "border-blue-600 bg-blue-600 text-white"
+                        : "border-zinc-300 bg-white text-zinc-600 hover:border-blue-300 hover:text-blue-700",
+                    )}
+                  >
+                    {t}
+                    <span className={cn("num text-[9.5px]", tag === t ? "text-blue-100" : "text-zinc-400")}>
+                      {pad2(count)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
+              <StatusDot tone="cobalt" pulse={false} />
+              Показано {pad2(visiblePhotos.length)} из {pad2(photos.length)}
+              <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
+                <Images className="size-3.5 text-blue-600" aria-hidden />
+                Кликните по кадру для просмотра
+              </span>
+            </div>
+
+            <div className="mt-5">
+              <PhotoGallery photos={visiblePhotos} />
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

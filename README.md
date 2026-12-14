@@ -25,12 +25,12 @@ blueprint-сетка на фоне. Тёмных секций нет.
 
 | Маршрут | Что внутри |
 | --- | --- |
-| `/` | Hero с FPV-«псевдовидео» и телеметрией, миссия группы 5952, превью флота, пилотов, базы знаний и медиа, CTA-блок |
+| `/` | Hero с FPV-«псевдовидео» (OSD-прицел), счётчиками на Framer Motion (налёт часов, борта, победы) и карточкой специальности 5952 КСИК; телеметрия, миссия, интерактивное превью флота (класс → борт), пилоты, база знаний, медиа, CTA-блок |
 | `/team` | Карточки участников: роли (пилот / инженер / схемотехник / программист), позывные, сетапы и инструменты, фильтр по ролям |
-| `/fleet` | Каталог дронов: классы Whoop, 3.5", 5" Race, фильтр по классам, спецификации и метрики бортов |
-| `/wiki` | База знаний: поиск, категории (основы / чек-листы / регламенты / инженерия), превью материалов |
+| `/fleet` | Каталог дронов: классы Whoop, 3.5", 5" Race, фильтр по классам, карточки-спецификации с OSD-уголками и бейджами протоколов (ELRS / Crossfire, HDZero / Analog, Betaflight) |
+| `/wiki` | База знаний: поиск, категории (основы / чек-листы / регламенты / инженерия), аккордеон гайдов с выжимками (и переключатель на сетку карточек) |
 | `/wiki/[slug]` | Статья: блоки `p`, `list`, `checklist` (с сохранением отметок в браузере), `steps`, `callout`, `table`, содержание, соседние материалы |
-| `/media` | Видео YouTube и VK Видео (адаптивные эмбеды по клику) + фотогалерея с лайтбоксом (стрелки ← → и Esc) |
+| `/media` | Вкладки «Видео» (адаптивные эмбеды YouTube и VK Видео по клику) и «Фото» (сетка с фильтром по тегам и лайтбоксом: стрелки ← → и Esc); deep-link `/media#photos` |
 | `/contact` | Форма заявки в команду + блок ссылок и площадок |
 | `/api/contact` | POST: валидация Zod, honeypot, rate-limit, отправка в Telegram Bot API |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/icon.svg` | SEO и PWA-мелочи |
@@ -46,7 +46,7 @@ src/
 │   └── sitemap.ts  robots.ts  manifest.ts  icon.svg
 ├── components/
 │   ├── layout/             # Logo, Navbar (+ мобильное меню), Footer, PageHero
-│   ├── ui/                 # OsdFrame, Tag, Counter, Reveal, SectionHeading, LapGraph, DroneSilhouette, Button
+│   ├── ui/                 # OsdFrame, Tag, Counter (Framer Motion), ProtocolBadges, Reveal, SectionHeading, LapGraph, DroneSilhouette, Button
 │   ├── home/               # секции главной страницы
 │   ├── team/ fleet/ wiki/ media/ contact/
 ├── data/                   # типизированные локальные JSON
@@ -64,6 +64,13 @@ public/media/               # OSD-плейты (SVG), генератор — scr
 геттеры из `src/lib/data.ts` (`getPilots`, `getDrones`, `getArticles`, `getMedia`, …).
 Чтобы добавить участника, борт или материал, достаточно дописать объект в JSON — страницы,
 счётчики и фильтры подхватят его автоматически.
+
+- `pilots.json → telemetry` содержит `hours`, `bestLap`, `races`, `wins` (1-е места) и
+  `podiums`; `getTeamStats()` суммирует их в счётчики команды (налёт, победы, подиумы),
+  которые видны в Hero и полосе телеметрии на главной.
+- `drones.json → protocols` — массив строк-протоколов (`ELRS`, `Crossfire`, `HDZero`,
+  `Analog`, `Betaflight`, `BLHeli_32`); из него рендерятся бейджи в карточках флота.
+  Цифровой тракт — у борта «Квант-5» (HDZero).
 
 ### Медиа-заглушки
 

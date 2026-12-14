@@ -10,8 +10,21 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, ArrowUpRight, MapPin, Play, Radio, ScanLine, Signal, Zap } from "lucide-react";
+import {
+  Activity,
+  ArrowRight,
+  ArrowUpRight,
+  Cpu,
+  MapPin,
+  Play,
+  Radio,
+  ScanLine,
+  Signal,
+  Trophy,
+  Zap,
+} from "lucide-react";
 import { buttonClass } from "@/components/ui/Button";
+import { Counter } from "@/components/ui/Counter";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { StatusDot } from "@/components/ui/Tag";
 import { HERO_TELEMETRY, SITE } from "@/lib/site";
@@ -311,6 +324,116 @@ function FpvViewport() {
   );
 }
 
+/* ── Счётчики Hero (Framer Motion) ───────────────────────── */
+
+export interface HeroStats {
+  /** Суммарный налёт команды, часы */
+  totalHours: number;
+  /** Бортов в каталоге */
+  drones: number;
+  /** Победы (1-е места) по телеметрии пилотов */
+  wins: number;
+}
+
+const HERO_COUNTERS: {
+  key: keyof HeroStats;
+  label: string;
+  icon: typeof Activity;
+  pad: number;
+  suffix: string;
+  tone: string;
+}[] = [
+  { key: "totalHours", label: "Налёт часов", icon: Activity, pad: 0, suffix: " ч", tone: "text-orange-600" },
+  { key: "drones", label: "Собрано бортов", icon: Cpu, pad: 2, suffix: "", tone: "text-zinc-900" },
+  { key: "wins", label: "Победы", icon: Trophy, pad: 2, suffix: "", tone: "text-blue-600" },
+];
+
+function HeroCounters({ stats }: { stats: HeroStats }) {
+  return (
+    <motion.dl
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...easeOutExpo, delay: 0.56 }}
+      className="mt-8 grid max-w-lg grid-cols-3 gap-px overflow-hidden border border-zinc-200 bg-zinc-200"
+    >
+      {HERO_COUNTERS.map(({ key, label, icon: Icon, pad, suffix, tone }) => (
+        <div key={key} className="bg-white px-3 py-3.5 sm:px-4">
+          <dt className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-zinc-500">
+            <Icon className="size-3.5 text-zinc-400" aria-hidden />
+            {label}
+          </dt>
+          <dd className={`num mt-2 text-[24px] font-bold leading-none sm:text-[26px] ${tone}`}>
+            <Counter value={stats[key]} pad={pad} suffix={suffix} />
+          </dd>
+        </div>
+      ))}
+    </motion.dl>
+  );
+}
+
+/* ── Карточка специальности 5952 КСИК ────────────────────── */
+
+const SPECIALTY_SKILLS = [
+  "Пилотирование FPV",
+  "Сборка и пайка",
+  "Схемотехника",
+  "Betaflight и ELRS",
+  "Медиа и трансляции",
+];
+
+function SpecialtyCard() {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...easeOutExpo, delay: 0.5 }}
+      className="relative mt-6 border border-zinc-200 bg-white p-4 sm:p-5"
+    >
+      <OsdFrame tone="cobalt" size={12} offset={-1} />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <span className="flex size-11 shrink-0 items-center justify-center border border-blue-300 bg-blue-50 font-display text-[12px] font-bold leading-none text-blue-700">
+            5952
+          </span>
+          <div>
+            <div className="label-mono flex items-center gap-1.5 text-zinc-400">
+              <span className="text-blue-600">СПЕЦ-01</span>
+              <span aria-hidden className="h-px w-4 bg-zinc-300" />
+              Специальность · набор открыт
+            </div>
+            <div className="mt-1.5 font-display text-xl font-bold uppercase leading-none tracking-tight text-zinc-900">
+              5952 <span className="text-orange-600">КСИК</span>
+            </div>
+            <div className="mt-1.5 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.1em] text-zinc-500">
+              {SITE.department}
+            </div>
+            <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-zinc-400">
+              {SITE.college} · {SITE.city}
+            </div>
+          </div>
+        </div>
+        <Link
+          href="/team"
+          className="inline-flex items-center gap-1.5 border border-zinc-300 bg-white px-3 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-800 transition-colors hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+        >
+          Об экипаже
+          <ArrowUpRight aria-hidden className="size-3.5" />
+        </Link>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-1.5 border-t border-zinc-200 pt-3.5">
+        {SPECIALTY_SKILLS.map((skill) => (
+          <span
+            key={skill}
+            className="border border-zinc-200 bg-zinc-50 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-zinc-600"
+          >
+            {skill}
+          </span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 /* ── Hero ────────────────────────────────────────────────── */
 
 const ROTATING = ["ПИЛОТ", "ИНЖЕНЕР", "СХЕМОТЕХНИК", "ПРОГРАММИСТ"];
@@ -341,7 +464,7 @@ function RotatingRole() {
   );
 }
 
-export function Hero() {
+export function Hero({ stats }: { stats: HeroStats }) {
   return (
     <section className="relative overflow-hidden border-b border-zinc-200">
       {/* Фон: blueprint + затухание */}
@@ -400,10 +523,12 @@ export function Hero() {
             </p>
           </motion.div>
 
+          <HeroCounters stats={stats} />
+
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ ...easeOutExpo, delay: 0.52 }}
+            transition={{ ...easeOutExpo, delay: 0.66 }}
             className="mt-8 flex flex-wrap gap-3"
           >
             <Link href="/fleet" className={buttonClass("primary", "lg")}>
@@ -419,7 +544,7 @@ export function Hero() {
           <motion.dl
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
+            transition={{ duration: 0.6, delay: 0.78 }}
             className="mt-10 grid max-w-lg grid-cols-3 divide-x divide-zinc-200 border-y border-zinc-200 py-4"
           >
             {[
@@ -438,9 +563,10 @@ export function Hero() {
           </motion.dl>
         </div>
 
-        {/* Правая колонка: FPV-окно */}
+        {/* Правая колонка: FPV-окно + карточка специальности */}
         <div className="lg:col-span-6 xl:col-span-6">
           <FpvViewport />
+          <SpecialtyCard />
         </div>
       </div>
     </section>

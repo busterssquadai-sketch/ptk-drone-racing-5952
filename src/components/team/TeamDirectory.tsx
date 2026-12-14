@@ -8,6 +8,7 @@ import {
   Code2,
   Flag,
   Joystick,
+  Medal,
   Radio,
   Send,
   Timer,
@@ -97,21 +98,22 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
 
         {/* Телеметрия пилота */}
         {t && (
-          <dl className="mt-5 grid grid-cols-4 gap-px overflow-hidden border border-zinc-200 bg-zinc-200">
+          <dl className="mt-5 grid grid-cols-5 gap-px overflow-hidden border border-zinc-200 bg-zinc-200">
             {[
               { icon: Activity, k: "Налёт", v: t.hours, u: "ч" },
-              { icon: Timer, k: "Лучший круг", v: t.bestLap, u: "с" },
+              { icon: Timer, k: "Круг", v: t.bestLap, u: "с" },
               { icon: Radio, k: "Старты", v: t.races, u: "" },
-              { icon: Trophy, k: "Подиумы", v: t.podiums, u: "" },
+              { icon: Trophy, k: "Победы", v: t.wins, u: "" },
+              { icon: Medal, k: "Подиумы", v: t.podiums, u: "" },
             ].map(({ icon: Icon, k, v, u }) => (
               <div key={k} className="bg-[#fafafa] px-2.5 py-2.5">
                 <dt className="flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.12em] text-zinc-500">
                   <Icon className="size-3 text-zinc-400" aria-hidden />
                   {k}
                 </dt>
-                <dd className="num mt-1 text-[17px] font-bold leading-none text-zinc-900">
+                <dd className="num mt-1 text-[14px] font-bold leading-none text-zinc-900 sm:text-[17px]">
                   {v}
-                  {u && <span className="ml-0.5 font-mono text-[9px] font-medium text-zinc-400">{u}</span>}
+                  {u && <span className="ml-0.5 font-mono text-[8.5px] font-medium text-zinc-400 sm:text-[9px]">{u}</span>}
                 </dd>
               </div>
             ))}

@@ -1,7 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useRef } from "react";
+import {
+  animate,
+  motion,
+  useInView,
+  useMotionValue,
+  useReducedMotion,
+  useTransform,
+} from "framer-motion";
 
 interface CounterProps {
   value: number;
@@ -14,6 +21,8 @@ interface CounterProps {
   suffix?: string;
   /** Длительность анимации, мс */
   duration?: number;
+  /** Задержка старта, мс */
+  delay?: number;
   /** Разделять тысячи пробелом (русская типографика) */
   group?: boolean;
   className?: string;
@@ -35,14 +44,14 @@ function formatValue(n: number, decimals: number, pad: number, group: boolean): 
   return fracPart !== undefined ? `${intStr},${fracPart}` : intStr;
 }
 
-function easeOutExpo(t: number): number {
-  return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
-}
-
 /**
- * Анимированный счётчик телеметрии.
+ * Анимированный счётчик телеметрии на Framer Motion.
+ *
+ * Число живёт в MotionValue, а текст в DOM обновляется напрямую через
+ * подписку motion-элемента — без ре-рендеров React на каждом кадре.
  * SSR отдаёт финальное значение (SEO / без-JS), после гидратации
- * число «прокручивается» от 0 при попадании во вьюпорт.
+ * счётчик «прокручивается» от 0 при попадании во вьюпорт.
+ * При prefers-reduced-motion анимация отключается — сразу финальное число.
  */
 export function Counter({
   value,
@@ -51,43 +60,43 @@ export function Counter({
   prefix = "",
   suffix = "",
   duration = 1500,
+  delay = 0,
   group = true,
   className,
 }: CounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
-  const [display, setDisplay] = useState<number>(value);
+
+  // Стартовое значение — финальное: совпадает с SSR-разметкой и не мигает без JS
+  const raw = useMotionValue(value);
+  const text = useTransform(raw, (n) => formatValue(n, decimals, pad, group));
   const startedRef = useRef(false);
 
   useEffect(() => {
     if (!inView || startedRef.current) return;
     startedRef.current = true;
 
-    let raf = 0;
-
     if (reduceMotion) {
-      raf = requestAnimationFrame(() => setDisplay(value));
-      return () => cancelAnimationFrame(raf);
+      raw.set(value);
+      return;
     }
 
-    let start: number | null = null;
-    const tick = (now: number) => {
-      if (start === null) start = now;
-      const progress = Math.min(1, (now - start) / duration);
-      setDisplay(value * easeOutExpo(progress));
-      if (progress < 1) raf = requestAnimationFrame(tick);
-      else setDisplay(value);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [inView, reduceMotion, value, duration]);
+    raw.set(0);
+    const controls = animate(raw, value, {
+      duration: duration / 1000,
+      delay: delay / 1000,
+      ease: [0.16, 1, 0.3, 1],
+      onComplete: () => raw.set(value),
+    });
+    return () => controls.stop();
+  }, [inView, reduceMotion, value, duration, delay, raw]);
 
   return (
     <span ref={ref} className={className} aria-label={`${prefix}${value}${suffix}`}>
       <span aria-hidden>
         {prefix}
-        {formatValue(display, decimals, pad, group)}
+        <motion.span>{text}</motion.span>
         {suffix}
       </span>
     </span>
