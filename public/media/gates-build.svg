@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1067" width="1600" height="1067" role="img">
+  <defs>
+    
+    <pattern id="grid-gates-build" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4e4e7" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grid-big-gates-build" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#d4d4d8" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade-gates-build" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  
+    <rect width="1600" height="1067" fill="#fafafa"/>
+    <rect width="1600" height="1067" fill="url(#grid-gates-build)"/>
+    <rect width="1600" height="1067" fill="url(#grid-big-gates-build)"/>
+  <g>
+    <g transform="translate(128 277.42)">
+    <rect x="0" y="0" width="10.4" height="247" fill="#3f3f46"/>
+    <rect x="145.6" y="0" width="10.4" height="247" fill="#3f3f46"/>
+    <rect x="0" y="13" width="156" height="33.800000000000004" fill="#2563eb"/>
+    <rect x="0" y="13" width="156" height="33.800000000000004" fill="none" stroke="#18181b" stroke-width="1.9500000000000002"/>
+    <rect x="0" y="13" width="26" height="33.800000000000004" fill="#ffffff" opacity="0.22"/><rect x="52" y="13" width="26" height="33.800000000000004" fill="#ffffff" opacity="0.22"/><rect x="104" y="13" width="26" height="33.800000000000004" fill="#ffffff" opacity="0.22"/>
+    <text x="78" y="36.4" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15.600000000000001" font-weight="700" fill="#ffffff" letter-spacing="1">GATE A</text>
+    <ellipse cx="78" cy="247" rx="96.72" ry="13" fill="#18181b" opacity="0.06"/>
+  </g>
+    <g transform="translate(640 320.09999999999997)">
+    <rect x="0" y="0" width="8.4" height="199.5" fill="#3f3f46"/>
+    <rect x="117.6" y="0" width="8.4" height="199.5" fill="#3f3f46"/>
+    <rect x="0" y="10.5" width="126" height="27.3" fill="#f97316"/>
+    <rect x="0" y="10.5" width="126" height="27.3" fill="none" stroke="#18181b" stroke-width="1.5750000000000002"/>
+    <rect x="0" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/><rect x="42" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/><rect x="84" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/>
+    <text x="63" y="29.400000000000002" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.600000000000001" font-weight="700" fill="#ffffff" letter-spacing="1">GATE B</text>
+    <ellipse cx="63" cy="199.5" rx="78.12" ry="10.5" fill="#18181b" opacity="0.06"/>
+  </g>
+    <g transform="translate(1088 234.74)">
+    <rect x="0" y="0" width="6.8" height="161.5" fill="#3f3f46"/>
+    <rect x="95.2" y="0" width="6.8" height="161.5" fill="#3f3f46"/>
+    <rect x="0" y="8.5" width="102" height="22.099999999999998" fill="#2563eb"/>
+    <rect x="0" y="8.5" width="102" height="22.099999999999998" fill="none" stroke="#18181b" stroke-width="1.275"/>
+    <rect x="0" y="8.5" width="17" height="22.099999999999998" fill="#ffffff" opacity="0.22"/><rect x="34" y="8.5" width="17" height="22.099999999999998" fill="#ffffff" opacity="0.22"/><rect x="68" y="8.5" width="17" height="22.099999999999998" fill="#ffffff" opacity="0.22"/>
+    <text x="51" y="23.8" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#ffffff" letter-spacing="1">GATE C</text>
+    <ellipse cx="51" cy="161.5" rx="63.24" ry="8.5" fill="#18181b" opacity="0.06"/>
+  </g>
+    <!-- Рулон ткани/баннера и конусы -->
+    <circle cx="224.00000000000003" cy="874.9399999999999" r="26" fill="#ffffff" stroke="#18181b" stroke-width="2"/>
+    <circle cx="224.00000000000003" cy="874.9399999999999" r="10" fill="#f97316"/>
+    <path d="M 672 938.96 l 16 -34 l 16 34 z" fill="#f97316" stroke="#18181b" stroke-width="2"/><rect x="668" y="938.96" width="40" height="7" fill="#18181b"/><path d="M 927.9999999999999 938.96 l 16 -34 l 16 34 z" fill="#f97316" stroke="#18181b" stroke-width="2"/><rect x="923.9999999999999" y="938.96" width="40" height="7" fill="#18181b"/><path d="M 1184 938.96 l 16 -34 l 16 34 z" fill="#f97316" stroke="#18181b" stroke-width="2"/><rect x="1180" y="938.96" width="40" height="7" fill="#18181b"/>
+    <g transform="translate(96 149.38000000000002)">
+    <rect x="0" y="0" width="358" height="29" rx="2" fill="#ffffff" stroke="#f97316" stroke-width="1.4"/>
+    <text x="11" y="18" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f97316" letter-spacing="1.2">ПОДГОТОВКА · СБОРКА ВОРОТ ТРАССЫ</text>
+  </g></g>
+  <rect width="1600" height="1067" fill="url(#fade-gates-build)" opacity="0.55"/>
+  
+  <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" fill="#3f3f46">
+    <!-- Внешняя рамка -->
+    <rect x="28" y="28" width="1544" height="1011" fill="none" stroke="#18181b" stroke-opacity="0.55" stroke-width="1.4"/>
+    <!-- Угловые засечки -->
+    <path d="M 28 54 V 28 H 54
+             M 1546 28 H 1572 V 54
+             M 1572 1013 V 1039 H 1546
+             M 54 1039 H 28 V 1013"
+          fill="none" stroke="#f97316" stroke-width="3.4"/>
+
+    <!-- Верхняя строка OSD -->
+    <g transform="translate(44 44)">
+      <rect x="0" y="0" width="218.26" height="36.1" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <circle cx="18.05" cy="18.05" r="7.22" fill="#f97316"/>
+      <text x="32.3" y="24.89" font-size="19" font-weight="700" letter-spacing="1.5">REC 00:15:44</text>
+    </g>
+    <g transform="translate(1556 44)">
+      <rect x="-264.03999999999996" y="0" width="264.03999999999996" height="36.1" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="-248.83999999999997" y="24.89" font-size="19" font-weight="700" letter-spacing="1.2">CAM 01 · 5.8G CH —</text>
+    </g>
+
+    <!-- Нижняя строка OSD -->
+    <g transform="translate(44 986.9)">
+      <rect x="0" y="0" width="183.76" height="36.1" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="15.200000000000001" y="24.89" font-size="19" font-weight="600" letter-spacing="1">LAP — · 0.00</text>
+    </g>
+    <g transform="translate(1556 986.9)">
+      <rect x="-247.66" y="0" width="247.66" height="36.1" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="-232.46" y="24.89" font-size="19" font-weight="600" letter-spacing="1">—V · — · 000 КМ/Ч</text>
+    </g>
+
+    <!-- Прицел по центру -->
+    <g stroke="#18181b" stroke-opacity="0.5" stroke-width="1.3" fill="none">
+      <circle cx="800" cy="533.5" r="16"/>
+      <path d="M 770 533.5 H 790 M 810 533.5 H 830
+               M 800 503.5 V 523.5 M 800 543.5 V 563.5"/>
+    </g>
+
+    <!-- Шкала «горизонта» -->
+    <g transform="translate(800 603.5)" stroke="#18181b" stroke-opacity="0.4" stroke-width="1.4">
+      <path d="M -70 0 H -24 M 24 0 H 70 M -12 0 H 12"/>
+    </g>
+
+    <!-- Техническая подпись плейта -->
+    <text x="44" y="976.9" font-size="16.34" fill="#71717a" letter-spacing="2">ПТК 5952 · ПОДГОТОВКА · ВОРОТА</text>
+  </g>
+</svg>

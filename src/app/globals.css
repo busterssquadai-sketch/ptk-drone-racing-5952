@@ -1,0 +1,363 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   ПТК 5952 · ДИЗАЙН-КОД — Aerospace / Lab High-Tech (LIGHT ONLY)
+   Фон: #FAFAFA · панели #F4F4F5 · карточки #FFFFFF
+   Акценты: Safety Orange #F97316 · Electric Cobalt #2563EB
+   Тёмная тема сознательно исключена: color-scheme: light.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Шрифты (подключены локально через @fontsource-variable) */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Unbounded Variable", "Inter Variable", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular",
+    Menlo, Consolas, monospace;
+
+  /* Акцентные цвета */
+  --color-brand: #f97316; /* Safety Orange */
+  --color-brand-strong: #ea580c;
+  --color-brand-soft: #fff1e6;
+  --color-cobalt: #2563eb; /* Electric Cobalt */
+  --color-cobalt-strong: #1d4ed8;
+  --color-cobalt-soft: #eaf1ff;
+
+  /* Поверхности */
+  --color-canvas: #fafafa;
+  --color-panel: #f4f4f5;
+  --color-card: #ffffff;
+
+  /* Типографика: технические подписи */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* Анимации */
+  --animate-scanline: scanline 7s linear infinite;
+  --animate-ping-slow: ping-slow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-blink: blink 1.1s steps(2, jump-none) infinite;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-sweep: sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-8%);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(1400%);
+    opacity: 0;
+  }
+}
+
+@keyframes ping-slow {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-110%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(230%) skewX(-18deg);
+  }
+}
+
+/* ── База ─────────────────────────────────────────────────── */
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --grid-line: rgba(24, 24, 27, 0.055);
+    --grid-line-strong: rgba(24, 24, 27, 0.085);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-zinc-900);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(249, 115, 22, 0.22);
+    color: #18181b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ── Утилиты дизайн-системы ───────────────────────────────── */
+
+@utility container-x {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Blueprint-сетка на фоне */
+@utility bg-blueprint {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+@utility bg-blueprint-fine {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(
+      to right,
+      var(--grid-line-strong) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, var(--grid-line-strong) 1px, transparent 1px);
+  background-size:
+    24px 24px,
+    24px 24px,
+    120px 120px,
+    120px 120px;
+}
+
+@utility bg-blueprint-dots {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(24, 24, 27, 0.16) 1px,
+    transparent 0
+  );
+  background-size: 18px 18px;
+}
+
+/* Техническая подпись: MONO / UPPER / TRACKING */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Маска «затухания» blueprint-сетки к краям */
+@utility mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+}
+
+@utility mask-fade-edges {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 12%,
+    black 88%,
+    transparent
+  );
+}
+
+/* Засечки OSD-разметки (уголки карточек) */
+@utility osd-corner {
+  position: relative;
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Псевдо-FPV «скан-линия» — горизонтальная полоса пробегает сверху вниз */
+@utility fpv-scanline {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 22%;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(249, 115, 22, 0.08) 45%,
+      rgba(249, 115, 22, 0.18) 50%,
+      rgba(249, 115, 22, 0.08) 55%,
+      transparent
+    );
+    pointer-events: none;
+    animation: var(--animate-scanline);
+    z-index: 2;
+  }
+}
+
+/* Текстура «шума» — тонкие диагональные штрихи */
+@utility bg-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(24, 24, 27, 0.055) 0,
+    rgba(24, 24, 27, 0.055) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+}
+
+/* Числа телеметрии: табличные цифры + плотный трекинг */
+@utility num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Обводка-«тик» для разделителей */
+@utility tick-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(24, 24, 27, 0.22) 0,
+    rgba(24, 24, 27, 0.22) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  height: 5px;
+}
+
+/* «Пилюля» статуса в OSD-стиле */
+@utility osd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid var(--color-zinc-300);
+  background-color: rgba(255, 255, 255, 0.86);
+  padding: 0.25rem 0.625rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-zinc-700);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Компоненты-примитивы ─────────────────────────────────── */
+
+@layer components {
+  /* Тонкая рамка + мягкая тень «лабораторной карточки» */
+  .lab-card {
+    position: relative;
+    background-color: var(--color-card);
+    border: 1px solid var(--color-zinc-200);
+    box-shadow:
+      0 1px 0 0 rgba(24, 24, 27, 0.03),
+      0 12px 32px -20px rgba(24, 24, 27, 0.18);
+  }
+
+  /* Блик, «пробегающий» по карточке при наведении */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .sheen::after {
+    content: "";
+    position: absolute;
+    inset-block: -20%;
+    left: 0;
+    width: 38%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(255, 255, 255, 0.7),
+      transparent
+    );
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease;
+    z-index: 3;
+  }
+  .sheen:hover::after,
+  .sheen:focus-visible::after {
+    transform: translateX(320%) skewX(-18deg);
+    opacity: 1;
+  }
+
+  /* Текстовый градиент заголовка (графит → сталь) */
+  .text-steel {
+    background-image: linear-gradient(
+      180deg,
+      #18181b 0%,
+      #27272a 45%,
+      #52525b 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}

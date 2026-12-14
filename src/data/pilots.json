@@ -1,0 +1,201 @@
+[
+  {
+    "id": "vektor",
+    "callsign": "ВЕКТОР",
+    "name": "Артём Соколов",
+    "role": "pilot",
+    "roleLabel": "Пилот · капитан команды",
+    "course": 4,
+    "group": "5952",
+    "captain": true,
+    "quote": "Трасса прощается с теми, кто экономит на прогреве моторов.",
+    "focus": ["5\" Race", "Симуляторы", "Тактика гонки", "Разбор телеметрии"],
+    "gear": [
+      { "label": "Рама", "value": "Apex-класс 5\", 220 мм" },
+      { "label": "Моторы", "value": "2207 · 1855 KV" },
+      { "label": "Аккумулятор", "value": "6S 1300 mAh · 120C" },
+      { "label": "Очки", "value": "Skyzone Cobra X (аналог)" },
+      { "label": "Аппаратура", "value": "Radiomaster TX16S · ELRS 2.4" }
+    ],
+    "telemetry": { "hours": 212, "bestLap": "17.84", "races": 14, "podiums": 5 },
+    "accent": "orange",
+    "contact": { "telegram": "vektor_fpv" }
+  },
+  {
+    "id": "kvarc",
+    "callsign": "КВАРЦ",
+    "name": "Дарья Лебедева",
+    "role": "pilot",
+    "roleLabel": "Пилот · 5\" Race",
+    "course": 3,
+    "group": "5952",
+    "quote": "Стабильный круг важнее одного героического запила.",
+    "focus": ["5\" Race", "Ровный темп", "Ремонт на скорости"],
+    "gear": [
+      { "label": "Рама", "value": "Карбон 5\", 225 мм" },
+      { "label": "Моторы", "value": "2207 · 1950 KV" },
+      { "label": "Аккумулятор", "value": "6S 1250 mAh · 150C" },
+      { "label": "Очки", "value": "FatShark HDO-класс" },
+      { "label": "Аппаратура", "value": "TBS Tango 2 · Crossfire" }
+    ],
+    "telemetry": { "hours": 164, "bestLap": "18.31", "races": 11, "podiums": 4 },
+    "accent": "cobalt",
+    "contact": { "telegram": "kvarc_fpv" }
+  },
+  {
+    "id": "pilon",
+    "callsign": "ПИЛОН",
+    "name": "Егор Зайцев",
+    "role": "pilot",
+    "roleLabel": "Пилот · 3.5\" класс",
+    "course": 3,
+    "group": "5952",
+    "quote": "Лёгкий борт прощает то, что 5\" не прощает никогда.",
+    "focus": ["3.5\" класс", "Повороты на воротах", "Фристайл"],
+    "gear": [
+      { "label": "Рама", "value": "3.5\", 155 мм" },
+      { "label": "Моторы", "value": "1506 · 3800 KV" },
+      { "label": "Аккумулятор", "value": "4S 650 mAh · 100C" },
+      { "label": "Очки", "value": "Eachine-класс 800D" },
+      { "label": "Аппаратура", "value": "Jumper T-Lite · ELRS" }
+    ],
+    "telemetry": { "hours": 137, "bestLap": "19.05", "races": 9, "podiums": 2 },
+    "accent": "orange",
+    "contact": { "telegram": "pilon_fpv" }
+  },
+  {
+    "id": "shtil",
+    "callsign": "ШТИЛЬ",
+    "name": "Софья Козлова",
+    "role": "pilot",
+    "roleLabel": "Пилот · Whoop / симулятор",
+    "course": 2,
+    "group": "5952",
+    "quote": "Whoop в коридоре колледжа — лучший тренажёр чувства газа.",
+    "focus": ["Whoop 75", "Симулятор Liftoff", "Тренировки в помещении"],
+    "gear": [
+      { "label": "Рама", "value": "Whoop 75 мм" },
+      { "label": "Моторы", "value": "0802 · 19500 KV" },
+      { "label": "Аккумулятор", "value": "1S 450 mAh HV" },
+      { "label": "Очки", "value": "BetaFPV-класс" },
+      { "label": "Аппаратура", "value": "BetaFPV LiteRadio 3 · ELRS" }
+    ],
+    "telemetry": { "hours": 86, "bestLap": "21.40", "races": 4, "podiums": 1 },
+    "accent": "cobalt",
+    "contact": { "telegram": "shtil_fpv" }
+  },
+  {
+    "id": "oscill",
+    "callsign": "ОСЦИЛЛ",
+    "name": "Иван Петров",
+    "role": "engineer",
+    "roleLabel": "Инженер-механик",
+    "course": 4,
+    "group": "5952",
+    "quote": "Хорошая рама переживает три краша и один ремонт в полевых условиях.",
+    "focus": ["Рамы и компоновка", "3D-печать", "Вибродиагностика", "Ремонт на выезде"],
+    "gear": [
+      { "label": "Паяльная станция", "value": "T12 · 63/37" },
+      { "label": "3D-принтер", "value": "FDM 0.4 мм · PETG" },
+      { "label": "Инструмент", "value": "Набор 1.5–2.5 мм, динамометр" },
+      { "label": "Диагностика", "value": "Осциллограф 100 МГц" }
+    ],
+    "accent": "orange",
+    "contact": { "telegram": "oscill_5952" }
+  },
+  {
+    "id": "ferrit",
+    "callsign": "ФЕРРИТ",
+    "name": "Никита Волков",
+    "role": "engineer",
+    "roleLabel": "Инженер-сборщик",
+    "course": 2,
+    "group": "5952",
+    "quote": "Сначала флюс, потом уже уверенность в себе.",
+    "focus": ["Сборка бортов", "Пайка", "Термоусадка и жгуты", "Учёт ЗИП"],
+    "gear": [
+      { "label": "Паяльник", "value": "TS100 · жало D24" },
+      { "label": "Расходники", "value": "Флюс NC-559, припой 0.5 мм" },
+      { "label": "Стенд", "value": "Дымосос + держатель «третья рука»" },
+      { "label": "Контроль", "value": "Мультиметр, тестер LiPo" }
+    ],
+    "accent": "cobalt",
+    "contact": { "telegram": "ferrit_build" }
+  },
+  {
+    "id": "faraday",
+    "callsign": "ФАРАДЕЙ",
+    "name": "Максим Орлов",
+    "role": "circuit",
+    "roleLabel": "Схемотехник · силовая часть",
+    "course": 3,
+    "group": "5952",
+    "quote": "Дым из ESC — это не финиш, это данные для следующей ревизии платы.",
+    "focus": ["ESC и силовая часть", "VTX и антенны", "Разводка питания", "Фильтры помех"],
+    "gear": [
+      { "label": "Стенд", "value": "Лабораторный БП 30 В / 10 А" },
+      { "label": "Измерения", "value": "Осциллограф, LC-метр, ваттметр" },
+      { "label": "Антенны", "value": "КСВ-анализатор 2.4/5.8 ГГц" },
+      { "label": "САПР", "value": "KiCad · EasyEDA" }
+    ],
+    "accent": "orange",
+    "contact": { "telegram": "faraday_5952" }
+  },
+  {
+    "id": "dioda",
+    "callsign": "ДИОДА",
+    "name": "Ксения Белова",
+    "role": "circuit",
+    "roleLabel": "Схемотехник · питание",
+    "course": 2,
+    "group": "5952",
+    "quote": "Аккумулятор не виноват. Виноват тот, кто его переразрядил.",
+    "focus": ["LiPo и зарядка", "BEC и фильтры", "Светодиодная индикация", "Учёт ресурса АКБ"],
+    "gear": [
+      { "label": "Зарядный пункт", "value": "ISDT-класс · балансировка" },
+      { "label": "Хранение", "value": "Стальной бокс · 3.80 В/банка" },
+      { "label": "Измерения", "value": "Мультиметр, термопара, токовые клещи" },
+      { "label": "Документация", "value": "Журнал АКБ · Google Sheets" }
+    ],
+    "accent": "cobalt",
+    "contact": { "telegram": "dioda_5952" }
+  },
+  {
+    "id": "rezonans",
+    "callsign": "РЕЗОНАНС",
+    "name": "Алина Морозова",
+    "role": "software",
+    "roleLabel": "Бортовой программист",
+    "course": 3,
+    "group": "5952",
+    "quote": "Хорошо настроенные rates — это тоже инженерия.",
+    "focus": ["Betaflight / INAV", "PID и фильтры", "Прошивки ELRS", "Логи чёрного ящика"],
+    "gear": [
+      { "label": "Стенд", "value": "Ноутбук + USB-UART переходник" },
+      { "label": "ПО", "value": "Betaflight Configurator, ExpressLRS Configurator" },
+      { "label": "Анализ", "value": "Просмотр логов, спектр вибраций" },
+      { "label": "Сеть", "value": "Локальный Wi-Fi для OSD-конфигов" }
+    ],
+    "accent": "orange",
+    "contact": { "telegram": "rezonans_fpv" }
+  },
+  {
+    "id": "trakt",
+    "callsign": "ТРАКТ",
+    "name": "Кирилл Смирнов",
+    "role": "software",
+    "roleLabel": "FPV-оператор · медиа",
+    "course": 2,
+    "group": "5952",
+    "quote": "Кадр с гонки должен передавать скорость даже на паузе.",
+    "focus": ["FPV-съёмка", "Монтаж", "OSD-графика", "Прямые трансляции"],
+    "gear": [
+      { "label": "Камера", "value": "Экшн-камера + FPV-борт 3.5\"" },
+      { "label": "Монтаж", "value": "DaVinci Resolve / CapCut" },
+      { "label": "Запись", "value": "DVR-регистратор очков, карта 128 ГБ" },
+      { "label": "Трансляция", "value": "OBS · VK Video / YouTube" }
+    ],
+    "accent": "cobalt",
+    "contact": { "telegram": "trakt_media" }
+  }
+]

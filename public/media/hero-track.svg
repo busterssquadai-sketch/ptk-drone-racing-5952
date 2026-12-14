@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    
+    <pattern id="grid-hero" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4e4e7" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grid-big-hero" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#d4d4d8" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="hero-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#fafafa" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#fafafa" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#fafafa"/>
+  <rect width="1600" height="900" fill="url(#grid-hero)"/>
+  <rect width="1600" height="900" fill="url(#grid-big-hero)"/>
+  <!-- Большая трасса -->
+  <path d="M 120 760 L 120 300 Q 120 180 240 180 L 620 180 Q 740 180 740 300 L 740 520 Q 740 640 860 640 L 1240 640 Q 1400 640 1400 500 L 1400 320 Q 1400 220 1280 220 L 980 220"
+        fill="none" stroke="#d4d4d8" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+  <path d="M 120 760 L 120 300 Q 120 180 240 180 L 620 180 Q 740 180 740 300 L 740 520 Q 740 640 860 640 L 1240 640 Q 1400 640 1400 500 L 1400 320 Q 1400 220 1280 220 L 980 220"
+        fill="none" stroke="#f97316" stroke-width="4" stroke-dasharray="22 18" opacity="0.65"/>
+  <g transform="translate(430 96)">
+    <rect x="0" y="0" width="12.8" height="304" fill="#3f3f46"/>
+    <rect x="179.2" y="0" width="12.8" height="304" fill="#3f3f46"/>
+    <rect x="0" y="16" width="192" height="41.6" fill="#f97316"/>
+    <rect x="0" y="16" width="192" height="41.6" fill="none" stroke="#18181b" stroke-width="2.4000000000000004"/>
+    <rect x="0" y="16" width="32" height="41.6" fill="#ffffff" opacity="0.22"/><rect x="64" y="16" width="32" height="41.6" fill="#ffffff" opacity="0.22"/><rect x="128" y="16" width="32" height="41.6" fill="#ffffff" opacity="0.22"/>
+    <text x="96" y="44.800000000000004" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="19.200000000000003" font-weight="700" fill="#ffffff" letter-spacing="1">GATE 01</text>
+    <ellipse cx="96" cy="304" rx="119.03999999999999" ry="16" fill="#18181b" opacity="0.06"/>
+  </g>
+  <g transform="translate(760 420)">
+    <rect x="0" y="0" width="10" height="237.5" fill="#3f3f46"/>
+    <rect x="140" y="0" width="10" height="237.5" fill="#3f3f46"/>
+    <rect x="0" y="12.5" width="150" height="32.5" fill="#2563eb"/>
+    <rect x="0" y="12.5" width="150" height="32.5" fill="none" stroke="#18181b" stroke-width="1.875"/>
+    <rect x="0" y="12.5" width="25" height="32.5" fill="#ffffff" opacity="0.22"/><rect x="50" y="12.5" width="25" height="32.5" fill="#ffffff" opacity="0.22"/><rect x="100" y="12.5" width="25" height="32.5" fill="#ffffff" opacity="0.22"/>
+    <text x="75" y="35" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#ffffff" letter-spacing="1">GATE 02</text>
+    <ellipse cx="75" cy="237.5" rx="93" ry="12.5" fill="#18181b" opacity="0.06"/>
+  </g>
+  <g transform="translate(1250 540)">
+    <rect x="0" y="0" width="8.4" height="199.5" fill="#3f3f46"/>
+    <rect x="117.6" y="0" width="8.4" height="199.5" fill="#3f3f46"/>
+    <rect x="0" y="10.5" width="126" height="27.3" fill="#f97316"/>
+    <rect x="0" y="10.5" width="126" height="27.3" fill="none" stroke="#18181b" stroke-width="1.5750000000000002"/>
+    <rect x="0" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/><rect x="42" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/><rect x="84" y="10.5" width="21" height="27.3" fill="#ffffff" opacity="0.22"/>
+    <text x="63" y="29.400000000000002" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="12.600000000000001" font-weight="700" fill="#ffffff" letter-spacing="1">GATE 03</text>
+    <ellipse cx="63" cy="199.5" rx="78.12" ry="10.5" fill="#18181b" opacity="0.06"/>
+  </g>
+  <g transform="translate(1100 150)">
+    <rect x="0" y="0" width="6.4" height="152" fill="#3f3f46"/>
+    <rect x="89.6" y="0" width="6.4" height="152" fill="#3f3f46"/>
+    <rect x="0" y="8" width="96" height="20.8" fill="#2563eb"/>
+    <rect x="0" y="8" width="96" height="20.8" fill="none" stroke="#18181b" stroke-width="1.2000000000000002"/>
+    <rect x="0" y="8" width="16" height="20.8" fill="#ffffff" opacity="0.22"/><rect x="32" y="8" width="16" height="20.8" fill="#ffffff" opacity="0.22"/><rect x="64" y="8" width="16" height="20.8" fill="#ffffff" opacity="0.22"/>
+    <text x="48" y="22.400000000000002" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="9.600000000000001" font-weight="700" fill="#ffffff" letter-spacing="1">G4</text>
+    <ellipse cx="48" cy="152" rx="59.519999999999996" ry="8" fill="#18181b" opacity="0.06"/>
+  </g>
+  <g transform="translate(1050 400) rotate(-16) scale(1.5)">
+    <line x1="9.899494936611665" y1="9.899494936611664" x2="49.49747468305833" y2="40.58792924010782" stroke="#18181b" stroke-width="7" stroke-linecap="square"/>
+        <circle cx="49.49747468305833" cy="40.58792924010782" r="34" fill="none" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <circle cx="49.49747468305833" cy="40.58792924010782" r="11" fill="#18181b"/>
+        <circle cx="49.49747468305833" cy="40.58792924010782" r="4.5" fill="#f97316"/>
+        <line x1="46.9386426242485" y1="16.07757674774435" x2="52.056306741868156" y2="65.09828173247129" stroke="#3f3f46" stroke-width="5" stroke-linecap="round"/><line x1="-9.899494936611664" y1="9.899494936611665" x2="-49.49747468305832" y2="40.587929240107826" stroke="#18181b" stroke-width="7" stroke-linecap="square"/>
+        <circle cx="-49.49747468305832" cy="40.587929240107826" r="34" fill="none" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <circle cx="-49.49747468305832" cy="40.587929240107826" r="11" fill="#18181b"/>
+        <circle cx="-49.49747468305832" cy="40.587929240107826" r="4.5" fill="#f97316"/>
+        <line x1="-19.606800911883354" y1="38.489686951883776" x2="-79.38814845423329" y2="42.686171528331876" stroke="#3f3f46" stroke-width="5" stroke-linecap="round"/><line x1="-9.899494936611667" y1="-9.899494936611664" x2="-49.497474683058336" y2="-40.58792924010782" stroke="#18181b" stroke-width="7" stroke-linecap="square"/>
+        <circle cx="-49.497474683058336" cy="-40.58792924010782" r="34" fill="none" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <circle cx="-49.497474683058336" cy="-40.58792924010782" r="11" fill="#18181b"/>
+        <circle cx="-49.497474683058336" cy="-40.58792924010782" r="4.5" fill="#f97316"/>
+        <line x1="-46.938642624248516" y1="-16.07757674774435" x2="-52.056306741868156" y2="-65.09828173247129" stroke="#3f3f46" stroke-width="5" stroke-linecap="round"/><line x1="9.899494936611664" y1="-9.899494936611667" x2="49.497474683058314" y2="-40.58792924010783" stroke="#18181b" stroke-width="7" stroke-linecap="square"/>
+        <circle cx="49.497474683058314" cy="-40.58792924010783" r="34" fill="none" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="5 5"/>
+        <circle cx="49.497474683058314" cy="-40.58792924010783" r="11" fill="#18181b"/>
+        <circle cx="49.497474683058314" cy="-40.58792924010783" r="4.5" fill="#f97316"/>
+        <line x1="19.60680091188335" y1="-38.489686951883776" x2="79.38814845423327" y2="-42.68617152833189" stroke="#3f3f46" stroke-width="5" stroke-linecap="round"/>
+    <rect x="-24" y="-17" width="48" height="34" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2.6"/>
+    <circle cx="0" cy="0" r="4" fill="#f97316"/>
+    <rect x="16" y="-7" width="11" height="14" rx="2" fill="#18181b"/>
+  </g>
+  <!-- OSD-подписи -->
+  <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="19" fill="#71717a" letter-spacing="3">
+    <text x="330" y="852">ЧЕРТЁЖ-СХЕМА ЭТАЛОННОЙ ТРАССЫ · НЕ В МАСШТАБЕ</text>
+    <text x="1540" y="852" text-anchor="end">58.5213° N · 31.2697° E · LAP 17.84 s</text>
+  </g>
+  <!-- Засечки -->
+  <path d="M 30 66 V 30 H 66 M 1534 30 H 1570 V 66 M 1570 834 V 870 H 1534 M 66 870 H 30 V 834" fill="none" stroke="#3f3f46" stroke-width="2.4"/>
+  <rect width="1600" height="900" fill="url(#hero-fade)"/>
+</svg>

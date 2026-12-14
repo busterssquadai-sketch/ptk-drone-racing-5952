@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img">
+  <defs>
+    
+    <pattern id="grid-battery-bank" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e4e4e7" stroke-width="0.8"/>
+    </pattern>
+    <pattern id="grid-big-battery-bank" width="160" height="160" patternUnits="userSpaceOnUse">
+      <path d="M 160 0 L 0 0 0 160" fill="none" stroke="#d4d4d8" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade-battery-bank" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  
+    <rect width="1200" height="900" fill="#fafafa"/>
+    <rect width="1200" height="900" fill="url(#grid-battery-bank)"/>
+    <rect width="1200" height="900" fill="url(#grid-big-battery-bank)"/>
+  <g>
+    <rect x="72" y="558" width="1056" height="234" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1.5"/>
+    
+      <g transform="translate(120 306)">
+        <rect x="0" y="0" width="144" height="234" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>
+        <rect x="18" y="27" width="43.199999999999996" height="180" fill="#ffedd5"/>
+        <rect x="72" y="27" width="43.199999999999996" height="180" fill="#ffedd5"/>
+        <rect x="36" y="-14" width="72" height="12" rx="3" fill="#18181b"/>
+        <text x="72" y="171" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#18181b">6S</text>
+        <text x="72" y="211.5" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#71717a">3.80V</text>
+      </g>
+      <g transform="translate(312 306)">
+        <rect x="0" y="0" width="144" height="234" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>
+        <rect x="18" y="27" width="43.199999999999996" height="180" fill="#dbeafe"/>
+        <rect x="72" y="27" width="43.199999999999996" height="180" fill="#dbeafe"/>
+        <rect x="36" y="-14" width="72" height="12" rx="3" fill="#18181b"/>
+        <text x="72" y="171" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#18181b">6S</text>
+        <text x="72" y="211.5" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#71717a">3.80V</text>
+      </g>
+      <g transform="translate(504 306)">
+        <rect x="0" y="0" width="144" height="234" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>
+        <rect x="18" y="27" width="43.199999999999996" height="180" fill="#ffedd5"/>
+        <rect x="72" y="27" width="43.199999999999996" height="180" fill="#ffedd5"/>
+        <rect x="36" y="-14" width="72" height="12" rx="3" fill="#18181b"/>
+        <text x="72" y="171" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#18181b">6S</text>
+        <text x="72" y="211.5" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#71717a">3.80V</text>
+      </g>
+      <g transform="translate(696 306)">
+        <rect x="0" y="0" width="144" height="234" rx="6" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>
+        <rect x="18" y="27" width="43.199999999999996" height="180" fill="#dbeafe"/>
+        <rect x="72" y="27" width="43.199999999999996" height="180" fill="#dbeafe"/>
+        <rect x="36" y="-14" width="72" height="12" rx="3" fill="#18181b"/>
+        <text x="72" y="171" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="800" fill="#18181b">6S</text>
+        <text x="72" y="211.5" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11" fill="#71717a">3.80V</text>
+      </g>
+    <!-- Зарядник -->
+    <g transform="translate(888 342)">
+      <rect x="0" y="0" width="216" height="216" rx="8" fill="#ffffff" stroke="#18181b" stroke-width="2.2"/>
+      <rect x="24" y="27" width="168.00000000000003" height="63.00000000000001" fill="#18181b"/>
+      <text x="108" y="72" text-anchor="middle" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f97316">4.20V</text>
+      <circle cx="54" cy="144" r="10" fill="#3f3f46"/>
+      <circle cx="162" cy="144" r="10" fill="#3f3f46"/>
+    </g>
+    <g transform="translate(72 126.00000000000001)">
+    <rect x="0" y="0" width="274" height="29" rx="2" fill="#ffffff" stroke="#f97316" stroke-width="1.4"/>
+    <text x="11" y="18" font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f97316" letter-spacing="1.2">ТЕХЗОНА · ЗАРЯДНЫЙ ПУНКТ</text>
+  </g></g>
+  <rect width="1200" height="900" fill="url(#fade-battery-bank)" opacity="0.55"/>
+  
+  <g font-family="ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace" fill="#3f3f46">
+    <!-- Внешняя рамка -->
+    <rect x="28" y="28" width="1144" height="844" fill="none" stroke="#18181b" stroke-opacity="0.55" stroke-width="1.4"/>
+    <!-- Угловые засечки -->
+    <path d="M 28 54 V 28 H 54
+             M 1146 28 H 1172 V 54
+             M 1172 846 V 872 H 1146
+             M 54 872 H 28 V 846"
+          fill="none" stroke="#f97316" stroke-width="3.4"/>
+
+    <!-- Верхняя строка OSD -->
+    <g transform="translate(44 44)">
+      <rect x="0" y="0" width="165.56" height="26.599999999999998" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <circle cx="13.299999999999999" cy="13.299999999999999" r="5.32" fill="#f97316"/>
+      <text x="23.8" y="18.34" font-size="14" font-weight="700" letter-spacing="1.5">REC 00:06:37</text>
+    </g>
+    <g transform="translate(1156 44)">
+      <rect x="-200.23999999999998" y="0" width="200.23999999999998" height="26.599999999999998" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="-189.04" y="18.34" font-size="14" font-weight="700" letter-spacing="1.2">CAM 01 · 5.8G CH —</text>
+    </g>
+
+    <!-- Нижняя строка OSD -->
+    <g transform="translate(44 829.4)">
+      <rect x="0" y="0" width="138.56" height="26.599999999999998" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="11.200000000000001" y="18.34" font-size="14" font-weight="600" letter-spacing="1">LAP — · 0.00</text>
+    </g>
+    <g transform="translate(1156 829.4)">
+      <rect x="-216" y="0" width="216" height="26.599999999999998" rx="2" fill="#ffffff" stroke="#18181b" stroke-width="1.2"/>
+      <text x="-204.8" y="18.34" font-size="14" font-weight="600" letter-spacing="1">25.2V · — · 000 КМ/Ч</text>
+    </g>
+
+    <!-- Прицел по центру -->
+    <g stroke="#18181b" stroke-opacity="0.5" stroke-width="1.3" fill="none">
+      <circle cx="600" cy="450" r="16"/>
+      <path d="M 570 450 H 590 M 610 450 H 630
+               M 600 420 V 440 M 600 460 V 480"/>
+    </g>
+
+    <!-- Шкала «горизонта» -->
+    <g transform="translate(600 520)" stroke="#18181b" stroke-opacity="0.4" stroke-width="1.4">
+      <path d="M -70 0 H -24 M 24 0 H 70 M -12 0 H 12"/>
+    </g>
+
+    <!-- Техническая подпись плейта -->
+    <text x="44" y="819.4" font-size="12.04" fill="#71717a" letter-spacing="2">ПТК 5952 · ТЕХЗОНА · ЗАРЯДНЫЙ ПУНКТ</text>
+  </g>
+</svg>
