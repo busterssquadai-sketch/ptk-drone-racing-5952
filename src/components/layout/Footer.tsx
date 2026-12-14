@@ -72,7 +72,7 @@ export function Footer() {
         <div className="md:col-span-4">
           <h2 className="label-mono text-zinc-500">На связи</h2>
           <ul className="mt-4 grid gap-2">
-            {EXTERNAL_LINKS.slice(0, 4).map((link) => (
+            {EXTERNAL_LINKS.slice(0, 5).map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}

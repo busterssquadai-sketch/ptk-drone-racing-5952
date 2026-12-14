@@ -13,6 +13,12 @@ import {
  * Принимает заявку из формы на /contact (имя, группа, опыт, контакт, направление,
  * комментарий) и отправляет уведомление в Telegram Bot API.
  *
+ * GET /api/contact — диагностика интеграции (без отправки сообщений):
+ * проверяет, что переменные окружения заданы, токен валиден (getMe) и что
+ * у бота есть доступ к чату TELEGRAM_CHAT_ID (getChat). Токен и chat_id
+ * никогда не возвращаются в ответе — только маскированный id и статусы.
+ * Ответ всегда 200; итог — в поле `ok`, детали — в `checks`.
+ *
  * Переменные окружения:
  *   TELEGRAM_BOT_TOKEN — токен бота (BotFather)
  *   TELEGRAM_CHAT_ID   — ID чата/канала получателя
@@ -258,7 +264,187 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
 
 type ContactApiSuccessLike = { ok: true; delivered: false };
 
-/** Остальные методы не поддерживаются */
-export function GET() {
-  return fail(405, "INVALID_JSON", "Метод не поддерживается. Используйте POST.");
+/* ── Диагностика интеграции (GET) ─────────────────────────────── */
+
+type CheckState = "ok" | "error" | "missing";
+
+interface DiagnosticCheck {
+  state: CheckState;
+  detail: string;
 }
+
+interface ContactDiagnostics {
+  ok: boolean;
+  checks: {
+    botToken: DiagnosticCheck;
+    chatId: DiagnosticCheck;
+    bot: DiagnosticCheck;
+    chat: DiagnosticCheck;
+  };
+  webhook: {
+    /** Задан ли webhook у бота (сам URL не раскрываем) */
+    configured: boolean;
+    pendingUpdateCount: number | null;
+  };
+}
+
+function maskChatId(chatId: string): string {
+  const sign = chatId.startsWith("-") ? "-" : "";
+  const digits = chatId.replace(/^-/, "");
+  if (digits.length <= 4) return `${sign}${"•".repeat(digits.length)}`;
+  return `${sign}${"•".repeat(digits.length - 4)}${digits.slice(-4)}`;
+}
+
+async function telegramCall<T>(
+  method: string,
+  token: string,
+  payload?: Record<string, unknown>,
+): Promise<{ ok: true; result: T } | { ok: false; status: number; description: string }> {
+  try {
+    const response = await fetch(`${TELEGRAM_API}/bot${token}/${method}`, {
+      method: payload ? "POST" : "GET",
+      headers: payload ? { "Content-Type": "application/json" } : undefined,
+      body: payload ? JSON.stringify(payload) : undefined,
+      signal: AbortSignal.timeout(8_000),
+      cache: "no-store",
+    });
+    const body = (await response.json().catch(() => null)) as
+      | { ok?: boolean; result?: T; description?: string }
+      | null;
+
+    if (response.ok && body?.ok) {
+      return { ok: true, result: body.result as T };
+    }
+    return {
+      ok: false,
+      status: response.status,
+      description: body?.description ?? `HTTP ${response.status}`,
+    };
+  } catch (error) {
+    return {
+      ok: false,
+      status: 0,
+      description: error instanceof Error ? `сеть: ${error.name}` : "сеть: неизвестная ошибка",
+    };
+  }
+}
+
+function describeTelegramError(status: number, description: string): string {
+  if (status === 401 || /unauthorized/i.test(description)) {
+    return "Telegram отклонил токен (401). Проверьте TELEGRAM_BOT_TOKEN в настройках проекта.";
+  }
+  if (/chat not found|chat_id is empty|PEER_ID_INVALID/i.test(description)) {
+    return "Чат не найден. Напишите боту /start (или добавьте его в группу) и проверьте TELEGRAM_CHAT_ID.";
+  }
+  if (/bot was (blocked|kicked)/i.test(description)) {
+    return "Бот заблокирован пользователем или удалён из чата. Разблокируйте/добавьте его заново.";
+  }
+  if (/bot is not a member/i.test(description)) {
+    return "Бот не состоит в этом канале — добавьте его администратором.";
+  }
+  if (/can't parse entities/i.test(description)) {
+    return "Ошибка разметки сообщения (HTML). Сообщите разработчику.";
+  }
+  return `Telegram вернул ошибку: ${description.slice(0, 160)}`;
+}
+
+/**
+ * GET /api/contact — только чтение: sendMessage не вызывается.
+ * Полезно, чтобы проверить настройки бота после деплоя.
+ */
+export async function GET(): Promise<NextResponse<ContactDiagnostics>> {
+  const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
+  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
+
+  const checks: ContactDiagnostics["checks"] = {
+    botToken: token
+      ? { state: "ok", detail: "TELEGRAM_BOT_TOKEN задан" }
+      : { state: "missing", detail: "TELEGRAM_BOT_TOKEN не задан в окружении проекта" },
+    chatId: chatId
+      ? { state: "ok", detail: `TELEGRAM_CHAT_ID задан (${maskChatId(chatId)})` }
+      : { state: "missing", detail: "TELEGRAM_CHAT_ID не задан в окружении проекта" },
+    bot: { state: "missing", detail: "не проверялось" },
+    chat: { state: "missing", detail: "не проверялось" },
+  };
+  const webhook: ContactDiagnostics["webhook"] = { configured: false, pendingUpdateCount: null };
+
+  if (token) {
+    const me = await telegramCall<{ id: number; username?: string; first_name?: string }>(
+      "getMe",
+      token,
+    );
+    if (me.ok) {
+      const label = me.result.username
+        ? `@${me.result.username}`
+        : (me.result.first_name ?? `id ${me.result.id}`);
+      checks.bot = { state: "ok", detail: `Токен валиден, бот ${label}` };
+    } else {
+      checks.bot = {
+        state: "error",
+        detail: describeTelegramError(me.status, me.description),
+      };
+    }
+
+    const info = await telegramCall<{ url?: string; pending_update_count?: number }>(
+      "getWebhookInfo",
+      token,
+    );
+    if (info.ok) {
+      webhook.configured = Boolean(info.result.url);
+      webhook.pendingUpdateCount = info.result.pending_update_count ?? null;
+    }
+  }
+
+  if (token && chatId) {
+    const chat = await telegramCall<{
+      id: number | string;
+      type?: string;
+      title?: string;
+      username?: string;
+    }>("getChat", token, { chat_id: chatId });
+    if (chat.ok) {
+      const kind =
+        chat.result.type === "private"
+          ? "личный чат"
+          : chat.result.type === "channel"
+            ? "канал"
+            : chat.result.type === "supergroup" || chat.result.type === "group"
+              ? "группа"
+              : (chat.result.type ?? "чат");
+      const name = chat.result.title ?? (chat.result.username ? `@${chat.result.username}` : "");
+      checks.chat = {
+        state: "ok",
+        detail: `Бот видит чат (${kind}${name ? `: ${name}` : ""})`,
+      };
+    } else {
+      checks.chat = {
+        state: "error",
+        detail: describeTelegramError(chat.status, chat.description),
+      };
+    }
+  }
+
+  const ok = Object.values(checks).every((c) => c.state === "ok");
+  // Всегда 200: это отчёт, а не health-check для балансировщика —
+  // состояние интеграции передаём полем ok и статусами в checks.
+  return NextResponse.json<ContactDiagnostics>(
+    { ok, checks, webhook },
+    { status: 200, headers: { "Cache-Control": "no-store" } },
+  );
+}
+
+/** Остальные методы не поддерживаются */
+function methodNotAllowed() {
+  return fail(
+    405,
+    "INVALID_JSON",
+    "Метод не поддерживается. Используйте POST /api/contact или GET /api/contact для диагностики.",
+    undefined,
+    { Allow: "GET, POST" },
+  );
+}
+
+export const PUT = methodNotAllowed;
+export const PATCH = methodNotAllowed;
+export const DELETE = methodNotAllowed;
+export const OPTIONS = methodNotAllowed;

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   ArrowUpRight,
+  Bot,
   Clock,
   Globe,
   Mail,
@@ -25,6 +26,7 @@ export const metadata: Metadata = {
 };
 
 const LINK_ICONS: Record<string, typeof Send> = {
+  bot: Bot,
   telegram: Send,
   vk: MessageCircle,
   youtube: Globe,
@@ -53,7 +55,7 @@ export default function ContactPage() {
             Выходи <span className="text-orange-600">на связь</span>
           </>
         }
-        description="Хочешь в команду, есть вопрос по материалам базы знаний или приглашение на соревнования — напиши нам. Форма заявки уходит напрямую в Telegram команды."
+        description="Хочешь в команду, есть вопрос по материалам базы знаний или приглашение на соревнования — напиши нам. Форма заявки уходит в Telegram команды через бота @ptk5952dronebot."
         meta={[
           { label: "Ответ", value: "1–2 дня" },
           { label: "Набор", value: "Открыт · сезон 2026/27" },
@@ -214,8 +216,20 @@ export default function ContactPage() {
               JSON-телом <code className="font-mono text-zinc-900">{"{ name, group, experience, direction, contact, message, website, startedAt }"}</code>.
               Route Handler валидирует данные схемой Zod, проверяет honeypot-поле{" "}
               <code className="font-mono text-zinc-900">website</code> и отправляет уведомление через
-              Telegram Bot API (<code className="font-mono text-zinc-900">TELEGRAM_BOT_TOKEN</code>,{" "}
-              <code className="font-mono text-zinc-900">TELEGRAM_CHAT_ID</code>).
+              Telegram Bot API от имени бота{" "}
+              <a
+                href={`https://t.me/${SITE.telegramBot}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-zinc-900 underline-offset-2 hover:text-orange-700 hover:underline"
+              >
+                @{SITE.telegramBot}
+              </a>{" "}
+              (<code className="font-mono text-zinc-900">TELEGRAM_BOT_TOKEN</code>,{" "}
+              <code className="font-mono text-zinc-900">TELEGRAM_CHAT_ID</code>). Проверить
+              связку с ботом без отправки заявки можно через{" "}
+              <code className="font-mono text-zinc-900">GET /api/contact</code> — он возвращает
+              статус токена и чата.
             </p>
           </div>
         </div>

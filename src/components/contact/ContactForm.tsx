@@ -23,6 +23,7 @@ import {
   type ContactPayload,
 } from "@/lib/contact-schema";
 import { cn } from "@/lib/utils";
+import { SITE } from "@/lib/site";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { StatusDot } from "@/components/ui/Tag";
 import { springSnappy } from "@/lib/motion";
@@ -176,7 +177,7 @@ export function ContactForm() {
 
               <pre className="mt-6 overflow-x-auto border border-zinc-200 bg-[#f4f4f5] px-4 py-3 font-mono text-[11px] leading-relaxed text-zinc-600">
 {`> FORM.SUBMIT ........... OK
-> TELEGRAM.NOTIFY ...... SENT TO @ptk5952
+> TELEGRAM.NOTIFY ...... SENT TO @ptk5952dronebot
 > NEXT.STEP ............. ЖДИ ОТВЕТ 1–2 ДНЯ`}
               </pre>
 
@@ -189,13 +190,13 @@ export function ContactForm() {
                   Отправить ещё одну заявку
                 </button>
                 <a
-                  href="https://t.me/ptk5952_fpv"
+                  href={`https://t.me/${SITE.telegramBot}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-11 items-center gap-2 border border-zinc-300 bg-white px-5 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-zinc-800 transition-colors hover:border-orange-500 hover:text-orange-700"
                 >
                   <Send className="size-4" aria-hidden />
-                  Telegram команды
+                  Бот команды @{SITE.telegramBot}
                   <ArrowUpRight className="size-4" aria-hidden />
                 </a>
               </div>

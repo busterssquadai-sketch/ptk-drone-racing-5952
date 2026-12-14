@@ -127,6 +127,32 @@ public/media/               # OSD-плейты (SVG), генератор — scr
 Как узнать `chat_id`: написать боту, затем открыть
 `https://api.telegram.org/bot<TOKEN>/getUpdates` и взять `chat.id`.
 
+Бот команды — [@ptk5952dronebot](https://t.me/ptk5952dronebot). Важно: бот может писать
+только в тот чат, где он уже состоит, — в личном чате сначала отправьте ему `/start`,
+а в группу/канал добавьте его (для канала — администратором).
+
+### Диагностика интеграции
+
+`GET /api/contact` — безопасная проверка без отправки сообщений. Возвращает `200` и JSON:
+
+```json
+{
+  "ok": true,
+  "checks": {
+    "botToken": { "state": "ok", "detail": "TELEGRAM_BOT_TOKEN задан" },
+    "chatId": { "state": "ok", "detail": "TELEGRAM_CHAT_ID задан (-•••••••••7890)" },
+    "bot": { "state": "ok", "detail": "Токен валиден, бот @ptk5952dronebot" },
+    "chat": { "state": "ok", "detail": "Бот видит чат (группа: ПТК 5952 · Заявки)" }
+  },
+  "webhook": { "configured": false, "pendingUpdateCount": 0 }
+}
+```
+
+Проверки: заданы ли переменные → `getMe` (валиден ли токен) → `getChat` (видит ли бот
+указанный чат). Значения токена и `chat_id` в ответ не попадают — только маскированный id.
+Если `ok: false`, поле `detail` подскажет причину: «Telegram отклонил токен»,
+«Чат не найден — напишите боту /start» и т. п.
+
 ## Запуск
 
 ```bash

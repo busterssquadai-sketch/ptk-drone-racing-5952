@@ -13,6 +13,8 @@ export const SITE = {
   department: "Специальность 09.02.01 · Компьютерные системы и комплексы (КСИК)",
   group: "5952",
   email: "team5952@novsu.ru",
+  /** Официальный Telegram-бот команды: принимает заявки с формы и отвечает на вопросы */
+  telegramBot: "ptk5952dronebot",
   location: "Великий Новгород, ул. Большая Санкт-Петербургская",
   coordinates: "58.5213° N · 31.2697° E",
 } as const;
@@ -33,7 +35,7 @@ export interface ExternalLink {
   handle: string;
   href: string;
   description: string;
-  kind: "telegram" | "vk" | "youtube" | "github" | "mail" | "site";
+  kind: "telegram" | "bot" | "vk" | "youtube" | "github" | "mail" | "site";
 }
 
 /**
@@ -41,6 +43,13 @@ export interface ExternalLink {
  * TODO(команда): заменить на реальные ссылки сообщества 5952.
  */
 export const EXTERNAL_LINKS: ExternalLink[] = [
+  {
+    label: "Telegram-бот команды",
+    handle: `@${SITE.telegramBot}`,
+    href: `https://t.me/${SITE.telegramBot}`,
+    description: "Принимает заявки с сайта и отвечает на первые вопросы",
+    kind: "bot",
+  },
   {
     label: "Telegram-канал",
     handle: "@ptk5952_fpv",
