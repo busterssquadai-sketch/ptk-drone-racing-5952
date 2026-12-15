@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import {
   animate,
-  motion,
+  m,
   useInView,
   useMotionValue,
   useReducedMotion,
@@ -93,10 +93,15 @@ export function Counter({
   }, [inView, reduceMotion, value, duration, delay, raw]);
 
   return (
-    <span ref={ref} className={className} aria-label={`${prefix}${value}${suffix}`}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">
+        {prefix}
+        {value.toLocaleString("ru-RU")}
+        {suffix}
+      </span>
       <span aria-hidden>
         {prefix}
-        <motion.span>{text}</motion.span>
+        <m.span>{text}</m.span>
         {suffix}
       </span>
     </span>

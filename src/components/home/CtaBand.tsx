@@ -32,14 +32,14 @@ export function CtaBand() {
                     Набор открыт
                   </span>
                   <span className="osd-pill border-zinc-200 text-zinc-500">
-                    <Clock className="size-3 text-orange-600" />
+                    <Clock className="size-3 text-orange-700" />
                     Ответ в течение 1–2 дней
                   </span>
                 </div>
                 <h2 className="mt-5 font-display text-3xl font-bold uppercase leading-[1.02] tracking-tight text-zinc-900 sm:text-4xl lg:text-[2.65rem]">
                   Хочешь летать?
                   <br />
-                  <span className="text-orange-600">Начни с заявки.</span>
+                  <span className="text-orange-700">Начни с заявки.</span>
                 </h2>
                 <p className="mt-4 max-w-xl text-pretty leading-relaxed text-zinc-600">
                   Заполни короткую форму — расскажем, с чего начать именно тебе, позовём на ближайший
@@ -48,7 +48,7 @@ export function CtaBand() {
                 <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
                   {POINTS.map((p) => (
                     <li key={p} className="flex items-start gap-2 text-[13.5px] leading-snug text-zinc-700">
-                      <Check className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden />
+                      <Check className="mt-0.5 size-4 shrink-0 text-orange-700" aria-hidden />
                       {p}
                     </li>
                   ))}
@@ -64,14 +64,14 @@ export function CtaBand() {
                 </Link>
                 <div className="mt-1 grid gap-px overflow-hidden border border-zinc-200 bg-zinc-200 sm:grid-cols-2">
                   <div className="bg-white px-3.5 py-3">
-                    <div className="label-mono flex items-center gap-1.5 text-zinc-400">
+                    <div className="label-mono flex items-center gap-1.5 text-zinc-600">
                       <ShieldCheck className="size-3" aria-hidden />
                       Заявка
                     </div>
                     <div className="mt-1 text-[12.5px] font-medium text-zinc-800">Без спама и звонков</div>
                   </div>
                   <div className="bg-white px-3.5 py-3">
-                    <div className="label-mono flex items-center gap-1.5 text-zinc-400">
+                    <div className="label-mono flex items-center gap-1.5 text-zinc-600">
                       <MessageCircle className="size-3" aria-hidden />
                       Канал связи
                     </div>

@@ -8,13 +8,19 @@ import { Reveal } from "@/components/ui/Reveal";
 import { buttonClass } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { getPilots, getTeamStats, ROLE_LABELS, ROLE_ORDER } from "@/lib/data";
+import { pluralRu } from "@/lib/utils";
 import { SITE } from "@/lib/site";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Команда",
   description:
     "Состав команды гонок дронов ПТК НовГУ — группы 5952 (КСИК): пилоты, инженеры, схемотехники и бортовые программисты. Позывные, роли, сетап оборудования и телеметрия.",
-};
+  path: "/team",
+  og: "team",
+});
 
 const ROLE_ICONS = {
   pilot: Joystick,
@@ -36,17 +42,23 @@ export default function TeamPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Главная", path: "/" },
+          { name: "Команда", path: "/team" },
+        ])}
+      />
       <PageHero
         code="01"
         eyebrow="Команда"
         title={
           <>
-            Экипаж <span className="text-orange-600">5952</span>
+            Экипаж <span className="text-orange-700">5952</span>
           </>
         }
-        description="Десять человек, четыре роли, один общий кейс с инструментом. Познакомьтесь с пилотами и инженерами группы 5952 — у каждого свой позывной, зона ответственности и сетап."
+        description={`${stats.pilots} ${pluralRu(stats.pilots, ["человек", "человека", "человек"])}, ${stats.pilotRoles} ${pluralRu(stats.pilotRoles, ["роль", "роли", "ролей"])}, один общий кейс с инструментом. Познакомьтесь с пилотами и инженерами группы 5952 — у каждого свой позывной, зона ответственности и сетап.`}
         meta={[
-          { label: "Состав", value: `${stats.pilots} человек` },
+          { label: "Состав", value: `${stats.pilots} ${pluralRu(stats.pilots, ["человек", "человека", "человек"])}` },
           { label: "Роли", value: "Пилоты · Инженеры · Схемотехники · ПО" },
           { label: "Группа", value: `${SITE.group} · ${SITE.city}` },
         ]}
@@ -70,7 +82,7 @@ export default function TeamPage() {
                         {ROLE_LABELS[role]}
                       </span>
                     </span>
-                    <span className="num text-lg font-bold text-orange-600">
+                    <span className="num text-lg font-bold text-orange-700">
                       {String(count).padStart(2, "0")}
                     </span>
                   </li>
@@ -78,7 +90,7 @@ export default function TeamPage() {
               })}
             </ul>
             <div className="mt-4 flex items-center justify-between border-t border-zinc-200 pt-4">
-              <span className="label-mono text-zinc-400">Налёт экипажа</span>
+              <span className="label-mono text-zinc-600">Налёт экипажа</span>
               <span className="num text-sm font-bold text-zinc-900">{stats.totalHours} ч</span>
             </div>
           </div>
@@ -90,7 +102,8 @@ export default function TeamPage() {
         <div className="container-x">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <h2 className="font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
-              Четыре роли <span className="text-orange-600">— один цикл</span>
+              {stats.pilotRoles === 4 ? "Четыре роли" : `${stats.pilotRoles} ${pluralRu(stats.pilotRoles, ["роль", "роли", "ролей"])}`}{" "}
+              <span className="text-orange-700">— один цикл</span>
             </h2>
             <p className="max-w-md text-sm leading-relaxed text-zinc-600">
               Борт проходит путь от схемы до старта. На каждом этапе — свой человек из группы 5952.
@@ -104,10 +117,10 @@ export default function TeamPage() {
                 <Reveal key={role} as="li" delay={i * 0.06} className="bg-white">
                   <div className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-[#fafafa]">
                     <div className="flex items-center justify-between">
-                      <span className="label-mono text-zinc-400">
-                        STEP <span className="text-orange-600">0{i + 1}</span>
+                      <span className="label-mono text-zinc-600">
+                        STEP <span className="text-orange-700">0{i + 1}</span>
                       </span>
-                      <Icon className="size-5 text-zinc-400 transition-colors group-hover:text-orange-600" aria-hidden />
+                      <Icon className="size-5 text-zinc-600 transition-colors group-hover:text-orange-700" aria-hidden />
                     </div>
                     <h3 className="font-display text-lg font-bold uppercase tracking-tight text-zinc-900">
                       {ROLE_LABELS[role]}
@@ -129,7 +142,7 @@ export default function TeamPage() {
               <div className="flex items-center gap-3">
                 <span aria-hidden className="h-px w-8 bg-orange-500" />
                 <span className="label-mono text-zinc-500">
-                  <span className="text-orange-600">02</span> / Состав группы 5952
+                  <span className="text-orange-700">02</span> / Состав группы 5952
                 </span>
               </div>
               <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
@@ -155,7 +168,9 @@ export default function TeamPage() {
         </div>
       </section>
 
-      <CtaBand />
+      <div data-print="hide">
+        <CtaBand />
+      </div>
     </>
   );
 }

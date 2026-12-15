@@ -82,7 +82,7 @@ export function VideoPoster({
         />
       ) : (
         <div aria-hidden className="relative flex size-full items-start justify-start p-4">
-          <div className="flex flex-col items-start gap-1.5 text-zinc-400">
+          <div className="flex flex-col items-start gap-1.5 text-zinc-600">
             <Clapperboard className="size-6" />
             <span className="font-mono text-[10px] uppercase tracking-[0.16em]">
               {platformLabel} · {category}

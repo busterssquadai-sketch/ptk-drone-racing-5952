@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Build не требует реальных секретов: API-маршрут читает env лениво.
+      # Значения-заглушки нужны только чтобы сборка не падала на отсутствии переменных.
+      NEXT_PUBLIC_SITE_URL: "https://ptk-drone-racing-5952.vercel.app"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: Next.js production build
+        run: npm run build
+
+      - name: Smoke-test prerendered HTML
+        run: |
+          set -euo pipefail
+          # Проверяем, что ключевые страницы действительно пререндерены
+          # и содержат canonical + уникальный title.
+          for route in index team fleet wiki media contact privacy; do
+            f=".next/server/app/${route}.html"
+            test -f "$f" || { echo "::error::Не найден пререндер .next/server/app/${route}.html"; exit 1; }
+            grep -q 'rel="canonical"' "$f" || { echo "::error::Нет canonical в ${route}.html"; exit 1; }
+          done
+          # 404 должен быть noindex (Next 16 рендерит его в _not-found.html)
+          test -f .next/server/app/_not-found.html || { echo "::error::Не найден _not-found.html"; exit 1; }
+          grep -q 'noindex' .next/server/app/_not-found.html || { echo "::error::404 без noindex"; exit 1; }
+          # Пререндер всех 10 статей базы знаний
+          test "$(ls .next/server/app/wiki/*.html | grep -v '\[' | wc -l)" -ge 10 || { echo "::error::Пререндер статей неполный"; exit 1; }
+          # Все 25 OG-картинок на месте
+          test "$(ls public/og/*.png | wc -l)" -eq 25 || { echo "::error::Ожидалось 25 OG-картинок"; exit 1; }
+          echo "✓ prerender smoke ok"
+
+      - name: Smoke-test production server
+        run: |
+          set -euo pipefail
+          npm run start -- -p 3100 > /tmp/next-start.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            curl -fsS -o /dev/null http://127.0.0.1:3100/ && break
+            sleep 1
+          done
+          # Страницы отвечают 200
+          for p in / /team /fleet /wiki /media /contact /privacy /sitemap.xml /robots.txt /manifest.webmanifest; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100$p")
+            test "$code" = "200" || { echo "::error::$p → $code"; exit 1; }
+          done
+          # Статья из sitemap отдаётся 200
+          slug=$(curl -fsS http://127.0.0.1:3100/sitemap.xml | grep -o '/wiki/[a-z0-9-]*' | head -1 | sed 's#^/wiki/##')
+          test -n "$slug" || { echo "::error::В sitemap нет статей"; exit 1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100/wiki/$slug")
+          test "$code" = "200" || { echo "::error::/wiki/$slug → $code"; exit 1; }
+          # 404 отдаёт статус 404 и noindex
+          body=$(curl -s -w '\n%{http_code}' http://127.0.0.1:3100/no-such-page-xyz)
+          code=$(echo "$body" | tail -1)
+          test "$code" = "404" || { echo "::error::Несуществующая страница → $code"; exit 1; }
+          echo "$body" | grep -q 'noindex' || { echo "::error::404 без noindex"; exit 1; }
+          # GET /api/contact в production-режиме закрыт (404) без токена
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3100/api/contact)
+          test "$code" = "404" || { echo "::error::GET /api/contact должен быть 404, получено $code"; exit 1; }
+          # POST с некорректным телом → 400/415/422, а не 500
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: text/plain' --data 'x' http://127.0.0.1:3100/api/contact)
+          test "$code" != "500" || { echo "::error::POST /api/contact упал с 500"; exit 1; }
+          # Неподдерживаемый метод → 405
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X DELETE http://127.0.0.1:3100/api/contact)
+          test "$code" = "405" || { echo "::error::DELETE /api/contact → $code"; exit 1; }
+          echo "✓ server smoke ok (article: $slug)"
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: next-build-log
+          path: |
+            /tmp/next-start.log
+            .next/*.log
+          if-no-files-found: ignore
+          retention-days: 3

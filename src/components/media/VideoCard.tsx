@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Check, Clock, Play, X } from "lucide-react";
 import type { VideoItem } from "@/lib/types";
 import { cn, formatDateRu } from "@/lib/utils";
@@ -31,7 +31,7 @@ export function VideoCard({ video }: { video: VideoItem }) {
   const [playing, setPlaying] = useState(false);
 
   return (
-    <motion.article
+    <m.article
       id={`video-${video.id}`}
       layout
       initial={{ opacity: 0, y: 18 }}
@@ -44,7 +44,7 @@ export function VideoCard({ video }: { video: VideoItem }) {
       <div className="relative aspect-video overflow-hidden border-b border-zinc-200 bg-[#f4f4f5]">
         <AnimatePresence mode="wait" initial={false}>
           {playing ? (
-            <motion.div
+            <m.div
               key="player"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -64,24 +64,27 @@ export function VideoCard({ video }: { video: VideoItem }) {
               <button
                 type="button"
                 onClick={() => setPlaying(false)}
-                className="absolute right-2 top-2 z-10 inline-flex items-center gap-1.5 border border-white/25 bg-zinc-900/75 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors hover:bg-orange-600"
+                className="absolute right-2 top-2 z-10 inline-flex min-h-9 items-center gap-1.5 border border-white/25 bg-zinc-900/80 px-2.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm transition-colors hover:bg-orange-700"
               >
                 <X className="size-3.5" aria-hidden />
                 Закрыть плеер
               </button>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.button
+            <m.button
               key="poster"
               type="button"
               onClick={() => setPlaying(true)}
-              aria-label={`Воспроизвести видео: ${video.title}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.25 }}
               className="absolute inset-0 block size-full cursor-pointer text-left"
             >
+              {/* Доступное имя = «Воспроизвести видео: <название>» + видимый текст
+                  внутри кнопки (площадка, длительность) — это проходит axe
+                  label-content-name-mismatch, в отличие от aria-label. */}
+              <span className="sr-only">Воспроизвести видео: {video.title}. </span>
               <VideoPoster
                 src={video.thumbnail}
                 fallbackSrc={video.fallbackThumb}
@@ -96,12 +99,13 @@ export function VideoCard({ video }: { video: VideoItem }) {
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,23,42,0.05)_0%,rgba(15,23,42,0.42)_100%)]"
               />
               {/* Play-кнопка */}
-              <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-orange-500 text-white shadow-[0_20px_44px_-14px_rgba(234,88,12,0.85)] transition-transform duration-300 group-hover:scale-110">
+              <span aria-hidden className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-orange-700 text-white shadow-[0_20px_44px_-14px_rgba(194,65,12,0.85)] transition-transform duration-300 group-hover:scale-110">
                 <Play className="ml-0.5 size-6 fill-current" aria-hidden />
               </span>
               {/* Бейджи */}
               <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 border border-zinc-900/20 bg-white/95 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-900">
                 <span
+                  aria-hidden
                   className={cn(
                     "size-1.5 rounded-full",
                     video.platform === "youtube" ? "bg-red-500" : "bg-blue-600",
@@ -116,7 +120,7 @@ export function VideoCard({ video }: { video: VideoItem }) {
                 </span>
               )}
               <OsdFrame tone="orange" size={12} offset={8} className="hidden sm:block" />
-            </motion.button>
+            </m.button>
           )}
         </AnimatePresence>
       </div>
@@ -146,7 +150,7 @@ export function VideoCard({ video }: { video: VideoItem }) {
           </a>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -154,7 +158,7 @@ export function VideoCard({ video }: { video: VideoItem }) {
 export function EmbedNotice() {
   return (
     <p className="flex items-start gap-2 border border-dashed border-zinc-300 px-4 py-3 text-[12.5px] leading-relaxed text-zinc-500">
-      <Check className="mt-0.5 size-3.5 shrink-0 text-orange-600" aria-hidden />
+      <Check className="mt-0.5 size-3.5 shrink-0 text-orange-700" aria-hidden />
       Плеер загружается только после нажатия на превью: страница не тянет сторонние скрипты до
       явного действия. Если площадка недоступна, ролик откроется по ссылке в новой вкладке.
     </p>

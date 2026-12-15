@@ -45,12 +45,12 @@ export function PageHero({
           <div className={cn(aside ? "lg:col-span-7" : "max-w-4xl")}>
             <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500">
               <span className="inline-flex items-center gap-2 border border-zinc-300 bg-white/85 px-2.5 py-1 text-zinc-800">
-                <span className="text-orange-600">{code}</span>
+                <span className="text-orange-700">{code}</span>
                 <span className="text-zinc-300">/</span>
                 {eyebrow}
               </span>
               <span aria-hidden className="hidden h-px w-16 bg-zinc-300 sm:block" />
-              <span className="hidden text-zinc-400 sm:inline">ПТК НовГУ · 5952 КСИК</span>
+              <span className="hidden text-zinc-600 sm:inline">ПТК НовГУ · 5952 КСИК</span>
             </div>
 
             <h1 className="mt-6 font-display text-balance text-4xl font-bold uppercase leading-[0.98] tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl">

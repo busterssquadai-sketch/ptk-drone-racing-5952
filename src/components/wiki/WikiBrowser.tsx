@@ -1,9 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Clock, LayoutGrid, ListTree, Search, X } from "lucide-react";
 import type { Article, ArticleCategory } from "@/lib/types";
 import { ARTICLE_CATEGORY_LABELS, ARTICLE_CATEGORY_ORDER } from "@/lib/data";
@@ -33,24 +32,28 @@ function isCategory(value: string | null): value is ArticleCategory {
 }
 
 export function WikiBrowser({ articles }: { articles: Article[] }) {
-  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
-  const urlCategory = searchParams.get("category");
-  const [category, setCategory] = useState<CategoryFilter>(
-    isCategory(urlCategory) ? urlCategory : "all",
-  );
+  const [category, setCategory] = useState<CategoryFilter>("all");
   // Вид выдачи: аккордеон гайдов (по умолчанию) или сетка карточек
   const [view, setView] = useState<ViewMode>("guides");
   // Раскрытый гайд в аккордеоне (один в момент времени)
   const [openId, setOpenId] = useState<string | null>(null);
 
-  // Синхронизация с ?category=... при клиентской навигации
-  // (паттерн React «adjusting state when a prop changes» — без эффектов).
-  const [prevUrlCategory, setPrevUrlCategory] = useState<string | null>(urlCategory);
-  if (urlCategory !== prevUrlCategory) {
-    setPrevUrlCategory(urlCategory);
-    setCategory(isCategory(urlCategory) ? urlCategory : "all");
-  }
+  /**
+   * ?category=… читаем из location после монтирования, а не через
+   * useSearchParams: так нет Suspense-фолбэка и расхождения SSR/CSR
+   * (источник CLS на /wiki), а статический HTML содержит полный список.
+   */
+  useEffect(() => {
+    const applyLocation = () => {
+      const params = new URLSearchParams(window.location.search);
+      const value = params.get("category");
+      setCategory(isCategory(value) ? value : "all");
+    };
+    applyLocation();
+    window.addEventListener("popstate", applyLocation);
+    return () => window.removeEventListener("popstate", applyLocation);
+  }, []);
 
   const counts = useMemo(() => {
     const map: Record<CategoryFilter, number> = {
@@ -97,21 +100,21 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
         <OsdFrame tone="zinc" size={10} offset={-5} />
         <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
           <label className="relative flex h-11 flex-1 items-center border border-zinc-200 bg-[#fafafa] focus-within:border-orange-400">
-            <Search aria-hidden className="pointer-events-none absolute left-3 size-4 text-zinc-400" />
+            <Search aria-hidden className="pointer-events-none absolute left-3 size-4 text-zinc-600" />
             <span className="sr-only">Поиск по базе знаний</span>
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Поиск: чек-лист, LiPo, Betaflight…"
-              className="h-full w-full bg-transparent pl-9 pr-10 font-mono text-[12.5px] text-zinc-900 outline-none placeholder:text-zinc-400"
+              className="h-full w-full bg-transparent pl-9 pr-10 font-mono text-[12.5px] text-zinc-900 outline-none placeholder:text-zinc-500"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery("")}
                 aria-label="Очистить поиск"
-                className="absolute right-2 flex size-7 items-center justify-center text-zinc-400 transition-colors hover:text-zinc-900"
+                className="absolute right-2 flex size-7 items-center justify-center text-zinc-600 transition-colors hover:text-zinc-900"
               >
                 <X className="size-4" />
               </button>
@@ -133,14 +136,14 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
                   )}
                 >
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="wiki-cat-pill"
                       transition={springSnappy}
                       className="absolute inset-0 bg-zinc-900"
                     />
                   )}
                   <span className="relative">{f.label}</span>
-                  <span className={cn("num relative text-[10px]", active ? "text-orange-400" : "text-zinc-400")}>
+                  <span className={cn("num relative text-[10px]", active ? "text-orange-300" : "text-zinc-700")}>
                     {String(counts[f.value]).padStart(2, "0")}
                   </span>
                 </button>
@@ -150,6 +153,7 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
         </div>
       </div>
 
+      <h2 className="sr-only">Материалы базы знаний</h2>
       {/* Сводка + переключатель вида */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
         <span>
@@ -206,7 +210,7 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
           ))}
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border border-dashed border-zinc-300 bg-white/60 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">
             <span className="inline-flex items-center gap-1.5">
-              <ChevronDown className="size-3.5 text-orange-600" aria-hidden />
+              <ChevronDown className="size-3.5 text-orange-700" aria-hidden />
               Нажмите на гайд, чтобы раскрыть выжимку
             </span>
             <span>Интерактивные чек-листы — на странице материала</span>
@@ -216,7 +220,7 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
 
       {/* Список материалов (вид «карточки») */}
       {view === "cards" && (
-      <motion.div
+      <m.div
         layout
         variants={staggerContainer}
         initial="hidden"
@@ -225,7 +229,7 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
       >
         <AnimatePresence mode="popLayout" initial={false}>
           {visible.map((a) => (
-            <motion.article
+            <m.article
               key={a.id}
               layout
               variants={staggerItem}
@@ -248,15 +252,15 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
                     >
                       {a.level}
                     </span>
-                    <span className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                    <span className="ml-auto inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                       <Clock className="size-3" aria-hidden />
                       {a.readTime} мин
                     </span>
                   </div>
 
-                  <h3 className="mt-4 font-display text-xl font-semibold uppercase leading-tight tracking-tight text-zinc-900 transition-colors group-hover:text-orange-700">
+                  <h2 className="mt-4 font-display text-xl font-semibold uppercase leading-tight tracking-tight text-zinc-900 transition-colors group-hover:text-orange-700">
                     {a.title}
-                  </h3>
+                  </h2>
                   <p className="mt-2.5 text-[13.5px] leading-relaxed text-zinc-600">{a.excerpt}</p>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
@@ -272,18 +276,18 @@ export function WikiBrowser({ articles }: { articles: Article[] }) {
                 </div>
 
                 <div className="flex items-center justify-between border-t border-zinc-200 pt-4">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                     обновлено {formatDateRu(a.updatedAt)}
                   </span>
-                  <span className="inline-flex size-9 items-center justify-center border border-zinc-200 text-zinc-500 transition-all duration-300 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                  <span className="inline-flex size-9 items-center justify-center border border-zinc-200 text-zinc-500 transition-all duration-300 group-hover:border-orange-700 group-hover:bg-orange-700 group-hover:text-white">
                     <ArrowUpRight aria-hidden className="size-4" />
                   </span>
                 </div>
               </Link>
-            </motion.article>
+            </m.article>
           ))}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
       )}
 
       {visible.length === 0 && (

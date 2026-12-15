@@ -116,6 +116,8 @@ export interface Article {
   title: string;
   excerpt: string;
   readTime: number;
+  /** Дата первой публикации (ISO, YYYY-MM-DD). Если не задана — берётся updatedAt. */
+  publishedAt?: string;
   updatedAt: string;
   tags: string[];
   blocks: ArticleBlock[];

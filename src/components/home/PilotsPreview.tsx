@@ -32,7 +32,7 @@ export function PilotsPreview() {
           eyebrow="Экипаж"
           title={
             <>
-              Не только <span className="text-orange-600">пилоты</span>
+              Не только <span className="text-orange-700">пилоты</span>
             </>
           }
           description="Борт летает ровно столько, сколько над ним работают. В группе 5952 есть пилоты, инженеры, схемотехники и программисты — и каждый со своим позывным."
@@ -49,7 +49,7 @@ export function PilotsPreview() {
           {counts.map((c) => (
             <Tag key={c.role} variant="soft" size="md" className="rounded-none">
               {c.label}
-              <span className="text-orange-600">{String(c.count).padStart(2, "0")}</span>
+              <span className="text-orange-700">{String(c.count).padStart(2, "0")}</span>
             </Tag>
           ))}
         </div>
@@ -76,7 +76,7 @@ export function PilotsPreview() {
                       <span className={`inline-flex size-11 items-center justify-center border ${a.border} ${a.bgSoft} ${a.text} font-display text-sm font-bold`}>
                         {p.callsign.slice(0, 2)}
                       </span>
-                      <span className="label-mono flex items-center gap-1.5 text-zinc-400">
+                      <span className="label-mono flex items-center gap-1.5 text-zinc-600">
                         <StatusDot tone={p.accent} />
                         {String(i + 1).padStart(2, "0")}
                       </span>
@@ -108,7 +108,7 @@ export function PilotsPreview() {
                       </span>
                       <ArrowUpRight
                         aria-hidden
-                        className="size-4 text-zinc-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-600"
+                        className="size-4 text-zinc-600 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-700"
                       />
                     </div>
                   </div>

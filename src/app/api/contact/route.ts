@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
+import { timingSafeEqual } from "node:crypto";
 import {
+  CONSENT_VERSION,
   DIRECTION_LABELS,
   EXPERIENCE_LABELS,
   contactSchema,
@@ -7,80 +9,43 @@ import {
   type ContactApiResponse,
   type ContactPayload,
 } from "@/lib/contact-schema";
+import { checkRateLimit, hashClientKey, isPersistentRateLimitConfigured } from "@/lib/rate-limit";
 
 /**
  * POST /api/contact
- * Принимает заявку из формы на /contact (имя, группа, опыт, контакт, направление,
- * комментарий) и отправляет уведомление в Telegram Bot API.
- *
- * GET /api/contact — диагностика интеграции (без отправки сообщений):
- * проверяет, что переменные окружения заданы, токен валиден (getMe) и что
- * у бота есть доступ к чату TELEGRAM_CHAT_ID (getChat). Токен и chat_id
- * никогда не возвращаются в ответе — только маскированный id и статусы.
- * Ответ всегда 200; итог — в поле `ok`, детали — в `checks`.
+ * Принимает заявку из формы на /contact (имя, группа, опыт, направление,
+ * контакт, комментарий, согласие на обработку ПДн) и отправляет уведомление
+ * в Telegram Bot API.
  *
  * Переменные окружения:
  *   TELEGRAM_BOT_TOKEN — токен бота (BotFather)
  *   TELEGRAM_CHAT_ID   — ID чата/канала получателя
+ *   RATE_LIMIT_SALT    — соль для хэширования IP в rate-limit (рекомендуется)
+ *   UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN  (или KV_REST_API_*)
+ *                      — внешний store для общего rate-limit между инстансами
+ *   ADMIN_DIAG_TOKEN   — Bearer-токен для GET-диагностики (если задан)
+ *   ALLOW_DIAGNOSTICS  — «true» разрешает диагностику в production без токена
+ *                      (только для отладки; по умолчанию выключено)
+ *   TELEGRAM_API_BASE  — подмена базового URL Bot API (только для тестов)
  *
  * Защита от спама:
- *   1. Honeypot-поле `website` — скрыто от людей, заполняется ботами.
- *      При заполнении отвечаем 200 OK (delivered: false), чтобы бот не подбирал обход.
- *   2. Минимальное время заполнения формы (startedAt) — 1.5 секунды.
- *   3. Проверка Content-Type и ограничение размера тела запроса (16 КБ).
- *   4. Простой in-memory rate limit по IP: 5 заявок за 10 минут.
- *   5. Серверная валидация Zod (та же схема, что на клиенте) + экранирование HTML.
+ *   1. Honeypot-поле `website`: если заполнено — тихий 200 OK без отправки.
+ *   2. Минимальное время заполнения формы (startedAt) — 1,5 секунды.
+ *   3. Строгий Content-Type + лимит размера тела (16 КБ) + лимит длины полей.
+ *   4. Rate limit по хэшу IP: 5 заявок за 10 минут (Upstash/KV, фолбэк — память).
+ *   5. Серверная валидация Zod + нормализация строк + HTML-экранирование.
+ *
+ * Приватность: IP не хранится в чистом виде (sha256 с солью), персональные
+ * данные заявителя не пишутся в логи — только коды ответа Telegram.
  */
 
 /** Базовый URL Telegram Bot API. Переопределяется только для локальных тестов. */
 const TELEGRAM_API = (process.env.TELEGRAM_API_BASE ?? "https://api.telegram.org").replace(/\/$/, "");
 const MAX_BODY_BYTES = 16 * 1024;
 const MIN_FILL_TIME_MS = 1_500;
-const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const RATE_LIMIT_WINDOW_SEC = 10 * 60;
 const RATE_LIMIT_MAX = 5;
-
-/** In-memory счётчик запросов (на один инстанс; для Vercel достаточно как первый барьер) */
-const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-
-function checkRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  const bucket = rateBuckets.get(ip);
-
-  if (!bucket || bucket.resetAt <= now) {
-    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
-    // Периодическая чистка, чтобы карта не росла бесконечно
-    if (rateBuckets.size > 500) {
-      for (const [key, value] of rateBuckets) {
-        if (value.resetAt <= now) rateBuckets.delete(key);
-      }
-    }
-    return { allowed: true, retryAfterSec: 0 };
-  }
-
-  if (bucket.count >= RATE_LIMIT_MAX) {
-    return {
-      allowed: false,
-      retryAfterSec: Math.max(1, Math.ceil((bucket.resetAt - now) / 1000)),
-    };
-  }
-
-  bucket.count += 1;
-  return { allowed: true, retryAfterSec: 0 };
-}
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0]!.trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
+const TELEGRAM_TIMEOUT_MS = 8_000;
 
 function fail(
   status: number,
@@ -93,6 +58,14 @@ function fail(
     { ok: false, error, message, ...(fieldErrors ? { fieldErrors } : {}) },
     { status, headers },
   );
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
 }
 
 function buildTelegramMessage(data: ContactPayload): string {
@@ -113,16 +86,135 @@ function buildTelegramMessage(data: ContactPayload): string {
   lines.push(
     "━━━━━━━━━━━━━━━━━━━━",
     `🕒 ${new Date().toLocaleString("ru-RU", { timeZone: "Europe/Moscow" })} (МСК)`,
+    `🔐 Согласие на обработку ПДн: да (ред. ${CONSENT_VERSION})`,
   );
 
   return lines.join("\n");
 }
 
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) return forwarded.split(",")[0]!.trim();
+  return request.headers.get("x-real-ip") ?? "unknown";
+}
+
+function getRateLimitSalt(): string {
+  // Соль из окружения; если не задана — детерминированный префикс (хэш всё равно
+  // не раскрывает IP без перебора, но с солью — корректнее).
+  return process.env.RATE_LIMIT_SALT ?? process.env.TELEGRAM_BOT_TOKEN?.slice(-8) ?? "ptk5952";
+}
+
+/* ── Обработка ответа Telegram ─────────────────────────────── */
+
+type DeliveryOutcome =
+  | { ok: true }
+  | {
+      ok: false;
+      status: 502;
+      error: "DELIVERY_FAILED" | "DELIVERY_BLOCKED" | "DELIVERY_RATE_LIMITED" | "DELIVERY_TIMEOUT";
+      message: string;
+      headers?: HeadersInit;
+    };
+
+interface TelegramErrorBody {
+  ok?: boolean;
+  error_code?: number;
+  description?: string;
+  parameters?: { retry_after?: number };
+}
+
+async function sendTelegram(token: string, chatId: string, text: string): Promise<DeliveryOutcome> {
+  let response: Response;
+  try {
+    response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: "HTML",
+        disable_web_page_preview: true,
+      }),
+      signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
+      cache: "no-store",
+    });
+  } catch (error) {
+    const name = error instanceof Error ? error.name : "unknown";
+    // Никаких персональных данных: только имя ошибки
+    console.error(`[api/contact] Telegram: сетевая ошибка (${name})`);
+    if (name === "TimeoutError" || name === "AbortError") {
+      return {
+        ok: false,
+        status: 502,
+        error: "DELIVERY_TIMEOUT",
+        message:
+          "Telegram не ответил вовремя. Заявка не потеряна — попробуйте отправить ещё раз через минуту.",
+      };
+    }
+    return {
+      ok: false,
+      status: 502,
+      error: "DELIVERY_FAILED",
+      message: "Сервис уведомлений временно недоступен. Попробуйте ещё раз чуть позже.",
+    };
+  }
+
+  if (response.ok) return { ok: true };
+
+  const body = (await response.json().catch(() => null)) as TelegramErrorBody | null;
+  const description = (body?.description ?? "").slice(0, 200);
+  console.error(`[api/contact] Telegram API ответил ${response.status}: ${description}`);
+
+  if (response.status === 429) {
+    const retryAfter = Math.max(1, Math.min(Number(body?.parameters?.retry_after) || 30, 300));
+    return {
+      ok: false,
+      status: 502,
+      error: "DELIVERY_RATE_LIMITED",
+      message: `Telegram временно ограничил отправку. Попробуйте через ${retryAfter} с или напишите напрямую в Telegram.`,
+      headers: { "Retry-After": String(retryAfter) },
+    };
+  }
+
+  if (response.status === 403 || /bot was (blocked|kicked)|bot is not a member|CHAT_WRITE_FORBIDDEN/i.test(description)) {
+    return {
+      ok: false,
+      status: 502,
+      error: "DELIVERY_BLOCKED",
+      message:
+        "Бот команды сейчас не может написать в чат получателя. Напишите нам напрямую в Telegram — заявку примем вручную.",
+    };
+  }
+
+  if (response.status === 400 || response.status === 404 || /chat not found|PEER_ID_INVALID/i.test(description)) {
+    return {
+      ok: false,
+      status: 502,
+      error: "DELIVERY_FAILED",
+      message:
+        "Не удалось доставить заявку в чат команды. Напишите нам напрямую в Telegram или на почту.",
+    };
+  }
+
+  return {
+    ok: false,
+    status: 502,
+    error: "DELIVERY_FAILED",
+    message: "Не удалось доставить заявку. Попробуйте ещё раз или напишите нам в Telegram.",
+  };
+}
+
+/* ── POST: приём заявки ────────────────────────────────────── */
+
 export async function POST(request: Request): Promise<NextResponse<ContactApiResponse>> {
   /* 1. Формат и размер тела */
-  const contentType = request.headers.get("content-type") ?? "";
-  if (!contentType.toLowerCase().includes("application/json")) {
-    return fail(415, "INVALID_JSON", "Ожидается Content-Type: application/json");
+  const contentType = (request.headers.get("content-type") ?? "").toLowerCase();
+  if (!contentType.includes("application/json")) {
+    return fail(
+      415,
+      "UNSUPPORTED_MEDIA_TYPE",
+      "Ожидается Content-Type: application/json",
+    );
   }
 
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
@@ -136,7 +228,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
   } catch {
     return fail(400, "INVALID_JSON", "Не удалось прочитать тело запроса");
   }
-  if (raw.length > MAX_BODY_BYTES) {
+  if (Buffer.byteLength(raw, "utf8") > MAX_BODY_BYTES) {
     return fail(413, "PAYLOAD_TOO_LARGE", "Слишком большой запрос");
   }
 
@@ -160,13 +252,13 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
 
   if (honeypot.length > 0 || tooFast) {
     // Отвечаем как при успехе, но ничего не отправляем
-    return NextResponse.json<ContactApiSuccessLike>({ ok: true, delivered: false });
+    return NextResponse.json({ ok: true, delivered: false } satisfies ContactApiResponse);
   }
 
-  /* 3. Валидация полезной нагрузки */
+  /* 3. Валидация и нормализация полезной нагрузки */
   const parsed = contactSchema.safeParse(body);
   if (!parsed.success) {
-    const fieldErrors: Partial<Record<keyof ContactPayload, string>> = {};
+    const fieldErrors: Partial<Record<keyof ContactPayload | "consent", string>> & Record<string, string | undefined> = {};
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
       if (
@@ -179,7 +271,8 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
       }
     }
     const firstMessage =
-      Object.values(fieldErrors)[0] ?? "Проверьте правильность заполнения полей";
+      Object.values(fieldErrors).find((m): m is string => Boolean(m)) ??
+      "Проверьте правильность заполнения полей";
     return fail(422, "VALIDATION_ERROR", firstMessage, fieldErrors);
   }
 
@@ -189,12 +282,16 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
     experience: parsed.data.experience,
     direction: parsed.data.direction,
     contact: parsed.data.contact,
-    message: parsed.data.message?.trim() || undefined,
+    message: parsed.data.message || undefined,
   };
 
-  /* 4. Rate limit */
+  /* 4. Rate limit по хэшу IP (Upstash/KV → фолбэк память) */
   const ip = getClientIp(request);
-  const rate = checkRateLimit(ip);
+  const bucket = hashClientKey(ip, getRateLimitSalt());
+  const rate = await checkRateLimit(bucket, {
+    limit: RATE_LIMIT_MAX,
+    windowSec: RATE_LIMIT_WINDOW_SEC,
+  });
   if (!rate.allowed) {
     return fail(
       429,
@@ -210,10 +307,7 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
   if (!token || !chatId) {
-    // Конфигурация не задана — форма всё равно получит понятный ответ
-    console.error(
-      "[api/contact] TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы — заявка не отправлена.",
-    );
+    console.error("[api/contact] TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы — заявка не отправлена.");
     return fail(
       503,
       "DELIVERY_NOT_CONFIGURED",
@@ -221,52 +315,17 @@ export async function POST(request: Request): Promise<NextResponse<ContactApiRes
     );
   }
 
-  try {
-    const telegramResponse = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: buildTelegramMessage(data),
-        parse_mode: "HTML",
-        disable_web_page_preview: true,
-      }),
-      signal: AbortSignal.timeout(8_000),
-      cache: "no-store",
-    });
-
-    if (!telegramResponse.ok) {
-      const detail = await telegramResponse.text().catch(() => "");
-      // Не логируем токен и полный текст заявки — только код и краткую причину
-      console.error(
-        `[api/contact] Telegram API ответил ${telegramResponse.status}: ${detail.slice(0, 200)}`,
-      );
-      return fail(
-        502,
-        "DELIVERY_FAILED",
-        "Не удалось доставить заявку. Попробуйте ещё раз или напишите нам в Telegram.",
-      );
-    }
-
-    return NextResponse.json<ContactApiResponse>({ ok: true, delivered: true });
-  } catch (error) {
-    console.error(
-      "[api/contact] Ошибка сети при обращении к Telegram:",
-      error instanceof Error ? error.name : "unknown",
-    );
-    return fail(
-      502,
-      "DELIVERY_FAILED",
-      "Сервис уведомлений временно недоступен. Попробуйте ещё раз чуть позже.",
-    );
+  const outcome = await sendTelegram(token, chatId, buildTelegramMessage(data));
+  if (!outcome.ok) {
+    return fail(outcome.status, outcome.error, outcome.message, undefined, outcome.headers);
   }
+
+  return NextResponse.json<ContactApiResponse>({ ok: true, delivered: true });
 }
 
-type ContactApiSuccessLike = { ok: true; delivered: false };
+/* ── Диагностика интеграции (GET) — только по токену ──────── */
 
-/* ── Диагностика интеграции (GET) ─────────────────────────────── */
-
-type CheckState = "ok" | "error" | "missing";
+type CheckState = "ok" | "error" | "missing" | "skipped";
 
 interface DiagnosticCheck {
   state: CheckState;
@@ -275,14 +334,15 @@ interface DiagnosticCheck {
 
 interface ContactDiagnostics {
   ok: boolean;
+  environment: string;
   checks: {
     botToken: DiagnosticCheck;
     chatId: DiagnosticCheck;
     bot: DiagnosticCheck;
     chat: DiagnosticCheck;
+    rateLimitStore: DiagnosticCheck;
   };
   webhook: {
-    /** Задан ли webhook у бота (сам URL не раскрываем) */
     configured: boolean;
     pendingUpdateCount: number | null;
   };
@@ -295,6 +355,44 @@ function maskChatId(chatId: string): string {
   return `${sign}${"•".repeat(digits.length - 4)}${digits.slice(-4)}`;
 }
 
+function safeEqual(a: string, b: string): boolean {
+  const ab = Buffer.from(a);
+  const bb = Buffer.from(b);
+  if (ab.length !== bb.length) return false;
+  return timingSafeEqual(ab, bb);
+}
+
+/**
+ * Доступ к диагностике:
+ *  - ADMIN_DIAG_TOKEN задан → требуется Authorization: Bearer <token>
+ *    (если токен передан неверно — 401; если не передан — 404, чтобы не
+ *     раскрывать существование эндпоинта).
+ *  - ADMIN_DIAG_TOKEN не задан и ALLOW_DIAGNOSTICS=true → доступно (dev/staging).
+ *  - иначе в production → 404 Not Found (эндпоинт «не существует»).
+ */
+function authorizeDiagnostics(request: Request): NextResponse | null {
+  const token = process.env.ADMIN_DIAG_TOKEN?.trim();
+  const isProd = process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production";
+
+  if (token) {
+    const header = request.headers.get("authorization") ?? "";
+    const provided = header.startsWith("Bearer ") ? header.slice(7).trim() : "";
+    if (provided && safeEqual(provided, token)) return null;
+    if (provided) {
+      return NextResponse.json(
+        { ok: false, message: "Unauthorized" },
+        { status: 401, headers: { "Cache-Control": "no-store" } },
+      );
+    }
+    return NextResponse.json({ ok: false, message: "Not Found" }, { status: 404 });
+  }
+
+  if (process.env.ALLOW_DIAGNOSTICS === "true") return null;
+  if (!isProd) return null;
+
+  return NextResponse.json({ ok: false, message: "Not Found" }, { status: 404 });
+}
+
 async function telegramCall<T>(
   method: string,
   token: string,
@@ -305,7 +403,7 @@ async function telegramCall<T>(
       method: payload ? "POST" : "GET",
       headers: payload ? { "Content-Type": "application/json" } : undefined,
       body: payload ? JSON.stringify(payload) : undefined,
-      signal: AbortSignal.timeout(8_000),
+      signal: AbortSignal.timeout(TELEGRAM_TIMEOUT_MS),
       cache: "no-store",
     });
     const body = (await response.json().catch(() => null)) as
@@ -333,26 +431,32 @@ function describeTelegramError(status: number, description: string): string {
   if (status === 401 || /unauthorized/i.test(description)) {
     return "Telegram отклонил токен (401). Проверьте TELEGRAM_BOT_TOKEN в настройках проекта.";
   }
-  if (/chat not found|chat_id is empty|PEER_ID_INVALID/i.test(description)) {
-    return "Чат не найден. Напишите боту /start (или добавьте его в группу) и проверьте TELEGRAM_CHAT_ID.";
-  }
-  if (/bot was (blocked|kicked)/i.test(description)) {
+  if (status === 403 || /bot was (blocked|kicked)/i.test(description)) {
     return "Бот заблокирован пользователем или удалён из чата. Разблокируйте/добавьте его заново.";
   }
   if (/bot is not a member/i.test(description)) {
     return "Бот не состоит в этом канале — добавьте его администратором.";
   }
+  if (/chat not found|chat_id is empty|PEER_ID_INVALID/i.test(description)) {
+    return "Чат не найден. Напишите боту /start (или добавьте его в группу) и проверьте TELEGRAM_CHAT_ID.";
+  }
+  if (status === 429) {
+    return "Telegram ограничил частоту запросов (429). Повторите позже.";
+  }
   if (/can't parse entities/i.test(description)) {
-    return "Ошибка разметки сообщения (HTML). Сообщите разработчику.";
+    return "Ошибка разметки сообщения (HTML).";
   }
   return `Telegram вернул ошибку: ${description.slice(0, 160)}`;
 }
 
 /**
- * GET /api/contact — только чтение: sendMessage не вызывается.
- * Полезно, чтобы проверить настройки бота после деплоя.
+ * GET /api/contact — диагностика интеграции (sendMessage не вызывается).
+ * В production закрыта: нужен ADMIN_DIAG_TOKEN (Bearer) либо ALLOW_DIAGNOSTICS=true.
  */
-export async function GET(): Promise<NextResponse<ContactDiagnostics>> {
+export async function GET(request: Request): Promise<NextResponse> {
+  const denied = authorizeDiagnostics(request);
+  if (denied) return denied;
+
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
@@ -363,8 +467,11 @@ export async function GET(): Promise<NextResponse<ContactDiagnostics>> {
     chatId: chatId
       ? { state: "ok", detail: `TELEGRAM_CHAT_ID задан (${maskChatId(chatId)})` }
       : { state: "missing", detail: "TELEGRAM_CHAT_ID не задан в окружении проекта" },
-    bot: { state: "missing", detail: "не проверялось" },
-    chat: { state: "missing", detail: "не проверялось" },
+    bot: { state: "skipped", detail: "не проверялось" },
+    chat: { state: "skipped", detail: "не проверялось" },
+    rateLimitStore: isPersistentRateLimitConfigured()
+      ? { state: "ok", detail: "Внешний store настроен (Upstash/KV REST)" }
+      : { state: "error", detail: "Внешний store не настроен — используется in-memory фолбэк" },
   };
   const webhook: ContactDiagnostics["webhook"] = { configured: false, pendingUpdateCount: null };
 
@@ -425,22 +532,24 @@ export async function GET(): Promise<NextResponse<ContactDiagnostics>> {
   }
 
   const ok = Object.values(checks).every((c) => c.state === "ok");
-  // Всегда 200: это отчёт, а не health-check для балансировщика —
-  // состояние интеграции передаём полем ok и статусами в checks.
-  return NextResponse.json<ContactDiagnostics>(
-    { ok, checks, webhook },
-    { status: 200, headers: { "Cache-Control": "no-store" } },
-  );
+  const payload: ContactDiagnostics = {
+    ok,
+    environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "unknown",
+    checks,
+    webhook,
+  };
+  return NextResponse.json(payload, { status: 200, headers: { "Cache-Control": "no-store" } });
 }
 
-/** Остальные методы не поддерживаются */
+/* ── Остальные методы ──────────────────────────────────────── */
+
 function methodNotAllowed() {
   return fail(
     405,
-    "INVALID_JSON",
-    "Метод не поддерживается. Используйте POST /api/contact или GET /api/contact для диагностики.",
+    "METHOD_NOT_ALLOWED",
+    "Метод не поддерживается. Используйте POST /api/contact.",
     undefined,
-    { Allow: "GET, POST" },
+    { Allow: "POST, GET" },
   );
 }
 

@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { NAV_ITEMS } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -30,6 +30,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -38,19 +40,65 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Блокируем прокрутку под мобильным меню + закрытие по Esc
+  const closeMenu = useCallback((restoreFocus = true) => {
+    setOpen(false);
+    if (restoreFocus) {
+      window.setTimeout(() => menuButtonRef.current?.focus(), 0);
+    }
+  }, []);
+
+  // Блокируем прокрутку под мобильным меню, Esc закрывает, Tab зациклен внутри меню
   useEffect(() => {
     if (!open) return;
+    const menu = menuRef.current;
+    const focusables = () =>
+      Array.from(
+        menu?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((el) => el.offsetParent !== null);
+
+    // Переводим фокус на первое меню при открытии
+    const firstTimer = window.setTimeout(() => {
+      const items = focusables();
+      items[0]?.focus();
+    }, 30);
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        closeMenu();
+        return;
+      }
+      if (e.key !== "Tab") return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (e.shiftKey && (active === first || !menu?.contains(active))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      window.clearTimeout(firstTimer);
     };
-  }, [open]);
+  }, [open, closeMenu]);
+
+  // Навигация по ссылке в меню — закрыть без возврата фокуса
+  // (паттерн React «adjusting state when a prop changes», без эффекта).
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    if (open) setOpen(false);
+  }
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
@@ -61,7 +109,7 @@ export function Navbar() {
       <div className="hidden border-b border-zinc-200 bg-zinc-50 md:block">
         <div className="container-x flex h-7 items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
           <span className="flex items-center gap-2">
-            <span className="text-orange-600">■</span> ПТК НовГУ · Группа 5952 · КСИК
+            <span className="text-orange-700">■</span> ПТК НовГУ · Группа 5952 · КСИК
           </span>
           <span className="flex items-center gap-4">
             <span>Великий Новгород</span>
@@ -96,12 +144,12 @@ export function Navbar() {
                     active ? "text-zinc-900" : "text-zinc-500 hover:text-zinc-900",
                   )}
                 >
-                  <span className={cn("text-[9px]", active ? "text-orange-600" : "text-zinc-400")}>
+                  <span className={cn("text-[9px]", active ? "text-orange-700" : "text-zinc-600")}>
                     {item.code}
                   </span>
                   {item.label}
                   {active && (
-                    <motion.span
+                    <m.span
                       layoutId="nav-active"
                       transition={springSnappy}
                       className="absolute inset-x-2 -bottom-[1px] h-[2px] bg-orange-500"
@@ -122,12 +170,13 @@ export function Navbar() {
               <ArrowUpRight aria-hidden className="size-3.5" />
             </Link>
             <button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => (open ? closeMenu() : setOpen(true))}
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Закрыть меню" : "Открыть меню"}
-              className="inline-flex size-10 items-center justify-center border border-zinc-300 bg-white text-zinc-800 transition-colors hover:border-orange-500 hover:text-orange-600 lg:hidden"
+              className="inline-flex size-11 items-center justify-center border border-zinc-300 bg-white text-zinc-800 transition-colors hover:border-orange-600 hover:text-orange-700 lg:hidden"
             >
               {open ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -138,8 +187,12 @@ export function Navbar() {
       {/* Мобильное меню */}
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
+            ref={menuRef}
             id="mobile-menu"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Меню навигации"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -149,9 +202,9 @@ export function Navbar() {
             <div
               aria-hidden
               className="absolute inset-0 bg-white/70 backdrop-blur-sm"
-              onClick={() => setOpen(false)}
+              onClick={() => closeMenu()}
             />
-            <motion.nav
+            <m.nav
               aria-label="Мобильная навигация"
               initial={{ y: -14, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
@@ -160,17 +213,20 @@ export function Navbar() {
               className="relative mx-3 mt-3 border border-zinc-300 bg-white shadow-[0_30px_60px_-30px_rgba(24,24,27,0.45)]"
             >
               <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
-                <span className="label-mono text-zinc-500">Навигация · 06 разделов</span>
-                <span className="label-mono text-orange-600">5952</span>
+                <span className="label-mono text-zinc-500">
+                  Навигация · {String(NAV_ITEMS.length).padStart(2, "0")}{" "}
+                  {NAV_ITEMS.length < 5 ? "раздела" : "разделов"}
+                </span>
+                <span className="label-mono text-orange-700">5952</span>
               </div>
               <ul className="divide-y divide-zinc-100">
-                {NAV_ITEMS.map((item, i) => {
+                {NAV_ITEMS.map((item) => {
                   const active = isActive(item.href);
                   return (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        onClick={() => setOpen(false)}
+                        onClick={() => closeMenu(false)}
                         aria-current={active ? "page" : undefined}
                         className={cn(
                           "flex items-center justify-between px-4 py-3.5 font-display text-base font-semibold uppercase tracking-tight transition-colors",
@@ -178,17 +234,16 @@ export function Navbar() {
                         )}
                       >
                         <span className="flex items-center gap-3">
-                          <span className="font-mono text-[11px] font-medium text-zinc-400">
+                          <span className="font-mono text-[11px] font-medium text-zinc-600">
                             {item.code}
                           </span>
                           {item.label}
                         </span>
                         <ArrowUpRight
                           aria-hidden
-                          className={cn("size-4", active ? "text-orange-500" : "text-zinc-300")}
+                          className={cn("size-4", active ? "text-orange-700" : "text-zinc-500")}
                         />
                       </Link>
-                      {i === NAV_ITEMS.length - 1 && null}
                     </li>
                   );
                 })}
@@ -196,15 +251,15 @@ export function Navbar() {
               <div className="border-t border-zinc-200 p-4">
                 <Link
                   href="/contact"
-                  onClick={() => setOpen(false)}
+                  onClick={() => closeMenu(false)}
                   className={buttonClass("primary", "md", "w-full")}
                 >
                   Записаться в команду
                   <ArrowUpRight aria-hidden className="size-4" />
                 </Link>
               </div>
-            </motion.nav>
-          </motion.div>
+            </m.nav>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

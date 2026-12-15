@@ -8,26 +8,71 @@
    ───────────────────────────────────────────────────────────── */
 
 @theme {
-  /* Шрифты (подключены локально через @fontsource-variable) */
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Unbounded Variable", "Inter Variable", ui-sans-serif,
-    system-ui, sans-serif;
-  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular",
-    Menlo, Consolas, monospace;
+  /* ── Типографика ──────────────────────────────────────────
+     Семейства собраны из двух unicode-range-сабсетов (lat + cyr),
+     подключённых через next/font/local (см. src/lib/fonts.ts). */
+  --font-sans: var(--font-inter-latin), var(--font-inter-cyrillic), ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-unbounded-latin), var(--font-unbounded-cyrillic),
+    var(--font-inter-latin), var(--font-inter-cyrillic), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-latin), var(--font-jetbrains-cyrillic), ui-monospace,
+    "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Акцентные цвета */
-  --color-brand: #f97316; /* Safety Orange */
-  --color-brand-strong: #ea580c;
-  --color-brand-soft: #fff1e6;
-  --color-cobalt: #2563eb; /* Electric Cobalt */
-  --color-cobalt-strong: #1d4ed8;
-  --color-cobalt-soft: #eaf1ff;
-
-  /* Поверхности */
+  /* ── Палитра (light only) ─────────────────────────────────
+     Поверхности: canvas #FAFAFA · panel #F4F4F5 · card #FFFFFF
+     Текст: ink (zinc-900) · muted (zinc-600) · subtle (zinc-500) */
   --color-canvas: #fafafa;
   --color-panel: #f4f4f5;
   --color-card: #ffffff;
+  --color-ink: #18181b;
+  --color-ink-soft: #3f3f46;
+  --color-muted: #52525b;
+  --color-subtle: #71717a;
+  --color-line: #e4e4e7;
+  --color-line-strong: #d4d4d8;
+
+  /* Бренд: яркий Safety Orange — только для линий и акцентов,
+     для текста и заливок с белым текстом — deep orange (AA ≥ 4.5:1). */
+  --color-brand: #f97316;
+  --color-brand-strong: #ea580c;
+  --color-brand-deep: #c2410c;
+  --color-brand-deeper: #9a3412;
+  --color-brand-soft: #fff1e6;
+  --color-cobalt: #2563eb;
+  --color-cobalt-strong: #1d4ed8;
+  --color-cobalt-deep: #1d4ed8;
+  --color-cobalt-soft: #eaf1ff;
+
+  /* ── Радиусы ──────────────────────────────────────────────
+     Стиль — инженерный, рубленый: базовая форма прямоугольная. */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --radius-full: 9999px;
+
+  /* ── Тени ─────────────────────────────────────────────────
+     Мягкие, низкоконтрастные — «подъём карточки», не «подушка». */
+  --shadow-card: 0 1px 0 0 rgba(24, 24, 27, 0.04);
+  --shadow-card-hover: 0 24px 54px -40px rgba(24, 24, 27, 0.42);
+  --shadow-header: 0 10px 30px -24px rgba(24, 24, 27, 0.5);
+  --shadow-panel: 0 40px 80px -48px rgba(24, 24, 27, 0.5);
+  --shadow-brand: 0 14px 30px -16px rgba(194, 65, 12, 0.9);
+  --shadow-cobalt: 0 14px 30px -16px rgba(37, 99, 235, 0.9);
+
+  /* ── Движение ─────────────────────────────────────────────
+     Единые длительности и кривые; reduced-motion обнуляет всё. */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 450ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Шаг сетки ────────────────────────────────────────────
+     4 px baseline; контейнер 80rem; поля 1 / 1.5 / 2rem. */
+  --spacing-gutter: 1rem;
+  --spacing-section-y: clamp(3rem, 6vw, 6rem);
 
   /* Типографика: технические подписи */
   --text-2xs: 0.6875rem;
@@ -39,6 +84,17 @@
   --animate-blink: blink 1.1s steps(2, jump-none) infinite;
   --animate-marquee: marquee 38s linear infinite;
   --animate-sweep: sweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes kinetic-rise {
+  from {
+    transform: translateY(110%) rotate(2deg);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
 }
 
 @keyframes scanline {
@@ -105,21 +161,35 @@
     color-scheme: light;
     --grid-line: rgba(24, 24, 27, 0.055);
     --grid-line-strong: rgba(24, 24, 27, 0.085);
+    --focus-ring: var(--color-cobalt);
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--color-canvas);
     -webkit-tap-highlight-color: transparent;
+    /* Липкая шапка 64px + техническая полоса 28px + воздух */
+    scroll-padding-top: 5.5rem;
   }
 
   body {
     background-color: var(--color-canvas);
-    color: var(--color-zinc-900);
+    color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  /* Выделение фокуса: два слоя — белое кольцо-зазор + cobalt-обводка,
+     видно на любом фоне (белом, #fafafa, #f4f4f5, тёмных пилюлях). */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px #ffffff;
   }
 
   ::selection {
@@ -203,6 +273,7 @@
   line-height: 1rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--color-muted);
 }
 
 /* Маска «затухания» blueprint-сетки к краям */
@@ -348,6 +419,26 @@
     opacity: 1;
   }
 
+  /* Кинетическая строка заголовка hero: CSS-анимация без JS.
+     Старт с opacity 0 только внутри @keyframes — SSR-разметка сразу видима,
+     поэтому LCP не ждёт гидрации. */
+  .kinetic-line {
+    animation: kinetic-rise 0.85s var(--ease-out-expo) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kinetic-line {
+      animation: none;
+    }
+  }
+
+/* Длинные страницы: браузер пропускает отрисовку/расчёт вне вьюпорта.
+     Каждая секция «помнит» свою высоту через contain-intrinsic-size. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 720px;
+  }
+
   /* Текстовый градиент заголовка (графит → сталь) */
   .text-steel {
     background-image: linear-gradient(
@@ -360,4 +451,66 @@
     background-clip: text;
     color: transparent;
   }
+}
+
+/* ── Печать / PDF ─────────────────────────────────────────────
+   /wiki/[slug] и /privacy: убираем хром сайта, разворачиваем
+   контент на всю ширину, оставляем читаемые ссылки. */
+@media print {
+  @page {
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  header.sticky,
+  body > nav,
+  [data-print="hide"],
+  .skip-link,
+  button[aria-label="Прокрутить вверх"] {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.75em;
+    color: #52525b;
+    word-break: break-all;
+  }
+
+  a[href^="/"]::after {
+    content: " (ptk5952 · " attr(href) ")";
+    font-size: 0.75em;
+    color: #52525b;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  pre, blockquote, table, figure, aside {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+}
+
+.print-only {
+  display: none;
 }

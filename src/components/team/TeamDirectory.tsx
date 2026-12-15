@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   Activity,
   CircuitBoard,
@@ -38,7 +38,7 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
   const t = pilot.telemetry;
 
   return (
-    <motion.article
+    <m.article
       id={pilot.id}
       layout
       variants={staggerItem}
@@ -84,10 +84,10 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
               </p>
             </div>
           </div>
-          <span className="hidden shrink-0 flex-col items-end gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 sm:flex">
+          <span className="hidden shrink-0 flex-col items-end gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600 sm:flex">
             <span className="num text-zinc-700">{pilot.group}</span>
             <span>{pilot.course} курс</span>
-            <span className="num mt-1 text-zinc-300">{String(index + 1).padStart(2, "0")}</span>
+            <span className="num mt-1 text-zinc-500" aria-hidden>{String(index + 1).padStart(2, "0")}</span>
           </span>
         </div>
 
@@ -108,12 +108,12 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
             ].map(({ icon: Icon, k, v, u }) => (
               <div key={k} className="bg-[#fafafa] px-2.5 py-2.5">
                 <dt className="flex items-center gap-1 font-mono text-[8.5px] uppercase tracking-[0.12em] text-zinc-500">
-                  <Icon className="size-3 text-zinc-400" aria-hidden />
+                  <Icon className="size-3 text-zinc-600" aria-hidden />
                   {k}
                 </dt>
                 <dd className="num mt-1 text-[14px] font-bold leading-none text-zinc-900 sm:text-[17px]">
                   {v}
-                  {u && <span className="ml-0.5 font-mono text-[8.5px] font-medium text-zinc-400 sm:text-[9px]">{u}</span>}
+                  {u && <span className="ml-0.5 font-mono text-[8.5px] font-medium text-zinc-600 sm:text-[9px]">{u}</span>}
                 </dd>
               </div>
             ))}
@@ -138,7 +138,7 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
             <span className="label-mono text-zinc-500">
               <span className="text-zinc-300">{"//"}</span> Сетап и инструмент
             </span>
-            <span className="label-mono text-zinc-400">EQ-{String(index + 1).padStart(2, "0")}</span>
+            <span className="label-mono text-zinc-600">EQ-{String(index + 1).padStart(2, "0")}</span>
           </div>
           <dl className="mt-2 grid gap-x-6 sm:grid-cols-2">
             {pilot.gear.map((g) => (
@@ -159,14 +159,14 @@ function PilotCard({ pilot, index }: { pilot: Pilot; index: number }) {
         {pilot.contact?.telegram && (
           <div className="mt-5 flex items-center justify-between border-t border-zinc-200 pt-4">
             <span className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
-              <Send className="size-3 text-blue-600" aria-hidden />
+              <Send className="size-3 text-blue-700" aria-hidden />
               Telegram
             </span>
             <span className="num text-[12px] font-semibold text-zinc-800">@{pilot.contact.telegram}</span>
           </div>
         )}
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -216,7 +216,7 @@ export function TeamDirectory({ pilots }: { pilots: Pilot[] }) {
                 )}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="team-filter-pill"
                     transition={springSnappy}
                     className="absolute inset-0 bg-zinc-900"
@@ -226,7 +226,7 @@ export function TeamDirectory({ pilots }: { pilots: Pilot[] }) {
                 <span
                   className={cn(
                     "num relative text-[10px]",
-                    active ? "text-orange-400" : "text-zinc-400",
+                    active ? "text-orange-300" : "text-zinc-700",
                   )}
                 >
                   {String(counts[f.value]).padStart(2, "0")}
@@ -234,7 +234,7 @@ export function TeamDirectory({ pilots }: { pilots: Pilot[] }) {
               </button>
             );
           })}
-          <span className="ml-auto hidden items-center gap-2 px-2 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 sm:flex">
+          <span className="ml-auto hidden items-center gap-2 px-2 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600 sm:flex">
             <StatusDot tone="orange" pulse={false} />
             Показано {String(visible.length).padStart(2, "0")} / {String(pilots.length).padStart(2, "0")}
           </span>
@@ -242,7 +242,7 @@ export function TeamDirectory({ pilots }: { pilots: Pilot[] }) {
       </div>
 
       {/* Сетка карточек */}
-      <motion.div
+      <m.div
         layout
         variants={staggerContainer}
         initial="hidden"
@@ -255,17 +255,17 @@ export function TeamDirectory({ pilots }: { pilots: Pilot[] }) {
             <PilotCard key={pilot.id} pilot={pilot} index={i} />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
 
       {visible.length === 0 && (
-        <motion.p
+        <m.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={easeOutExpo}
           className="mt-6 border border-dashed border-zinc-300 px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-zinc-500"
         >
           В этой категории пока никого нет
-        </motion.p>
+        </m.p>
       )}
     </div>
   );

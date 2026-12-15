@@ -1,283 +1,340 @@
-[
-  {
-    "id": "strela-75",
-    "board": "БОРТ-01",
-    "name": "Стрела-75",
-    "droneClass": "whoop",
-    "classLabel": "Whoop 75",
-    "purpose": "Тренировочный микро-дрон для помещений",
-    "status": "active",
-    "statusLabel": "В строю",
-    "tagline": "Первый борт каждого новичка 5952: безопасный, живучий и прощающий ошибки газа.",
-    "description":
-      "Комнатный whoop для отработки базовой кинематики в коридорах колледжа: висение, восьмёрки, пролёт ворот. Защита винтов и 1S-питание делают его безопасным для полётов рядом с людьми.",
-    "specs": {
-      "wheelbase": "75 мм",
-      "weight": "34 г",
-      "motors": "0802 · 19500 KV",
-      "props": "1.6\" · 2 лопасти",
-      "battery": "1S 450 mAh HV",
-      "fc": "AIO 5-в-1 · F411",
-      "esc": "5 A · 1S",
-      "vtx": "25–200 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "480p · 120°"
+{
+  "updatedAt": "2026-12-15",
+  "demo": true,
+  "note": "Концепт-данные флота: ТТХ и экипажи — шаблон для заполнения реальными бортами.",
+  "drones": [
+    {
+      "id": "strela-75",
+      "board": "БОРТ-01",
+      "name": "Стрела-75",
+      "droneClass": "whoop",
+      "classLabel": "Whoop 75",
+      "purpose": "Тренировочный микро-дрон для помещений",
+      "status": "active",
+      "statusLabel": "В строю",
+      "tagline": "Первый борт каждого новичка 5952: безопасный, живучий и прощающий ошибки газа.",
+      "description": "Комнатный whoop для отработки базовой кинематики в коридорах колледжа: висение, восьмёрки, пролёт ворот. Защита винтов и 1S-питание делают его безопасным для полётов рядом с людьми.",
+      "specs": {
+        "wheelbase": "75 мм",
+        "weight": "34 г",
+        "motors": "0802 · 19500 KV",
+        "props": "1.6\" · 2 лопасти",
+        "battery": "1S 450 mAh HV",
+        "fc": "AIO 5-в-1 · F411",
+        "esc": "5 A · 1S",
+        "vtx": "25–200 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "480p · 120°"
+      },
+      "metrics": {
+        "topSpeed": 45,
+        "thrustToWeight": 5.2,
+        "flightTime": 3.5,
+        "weightGrams": 34
+      },
+      "highlights": [
+        "Защита винтов по всему контуру",
+        "Безопасен для полётов в помещении",
+        "Ремонт одного мотора — 10 минут"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [
+        "shtil"
+      ],
+      "crew": [
+        "ferrit",
+        "dioda"
+      ],
+      "accent": "cobalt"
     },
-    "metrics": {
-      "topSpeed": 45,
-      "thrustToWeight": 5.2,
-      "flightTime": 3.5,
-      "weightGrams": 34
+    {
+      "id": "mishka-65",
+      "board": "БОРТ-02",
+      "name": "Мишка-65",
+      "droneClass": "whoop",
+      "classLabel": "Whoop 65",
+      "purpose": "Учебный стенд для первых полётов",
+      "status": "training",
+      "statusLabel": "Учебный",
+      "tagline": "Самый терпеливый борт команды: учит чувствовать газ без страха за мебель.",
+      "description": "Учебный whoop с минимальной массой и мягкими пластиковыми защитами. Используется на вводных занятиях для группы 5952 и школьников на днях открытых дверей.",
+      "specs": {
+        "wheelbase": "65 мм",
+        "weight": "22 г",
+        "motors": "0702 · 19000 KV",
+        "props": "31 мм · 4 лопасти",
+        "battery": "1S 300 mAh HV",
+        "fc": "AIO 5-в-1 · F411",
+        "esc": "3 A · 1S",
+        "vtx": "25 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "480p · 100°"
+      },
+      "metrics": {
+        "topSpeed": 32,
+        "thrustToWeight": 4.4,
+        "flightTime": 3.0,
+        "weightGrams": 22
+      },
+      "highlights": [
+        "Минимальная масса — безопасен для новичков",
+        "Готовые настройки «из коробки»",
+        "Используется на днях открытых дверей"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [
+        "shtil"
+      ],
+      "crew": [
+        "ferrit"
+      ],
+      "accent": "cobalt"
     },
-    "highlights": [
-      "Защита винтов по всему контуру",
-      "Безопасен для полётов в помещении",
-      "Ремонт одного мотора — 10 минут"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": ["shtil"],
-    "crew": ["ferrit", "dioda"],
-    "accent": "cobalt"
-  },
-  {
-    "id": "mishka-65",
-    "board": "БОРТ-02",
-    "name": "Мишка-65",
-    "droneClass": "whoop",
-    "classLabel": "Whoop 65",
-    "purpose": "Учебный стенд для первых полётов",
-    "status": "training",
-    "statusLabel": "Учебный",
-    "tagline": "Самый терпеливый борт команды: учит чувствовать газ без страха за мебель.",
-    "description":
-      "Учебный whoop с минимальной массой и мягкими пластиковыми защитами. Используется на вводных занятиях для группы 5952 и школьников на днях открытых дверей.",
-    "specs": {
-      "wheelbase": "65 мм",
-      "weight": "22 г",
-      "motors": "0702 · 19000 KV",
-      "props": "31 мм · 4 лопасти",
-      "battery": "1S 300 mAh HV",
-      "fc": "AIO 5-в-1 · F411",
-      "esc": "3 A · 1S",
-      "vtx": "25 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "480p · 100°"
+    {
+      "id": "oska-35",
+      "board": "БОРТ-03",
+      "name": "Оса-35",
+      "droneClass": "35",
+      "classLabel": "3.5\"",
+      "purpose": "Гоночный дрон класса 3.5\"",
+      "status": "active",
+      "statusLabel": "В строю",
+      "tagline": "Лёгкий и злой: 3.5 дюйма, которые заходят в ворота там, где 5\" уже не вписывается.",
+      "description": "Компактный гоночный борт для технических трасс с частыми разворотами. Отличный баланс цены, массы и ремонтопригодности на выездных этапах.",
+      "specs": {
+        "wheelbase": "155 мм",
+        "weight": "218 г",
+        "motors": "1506 · 3800 KV",
+        "props": "3.5\" · 3 лопасти",
+        "battery": "4S 650 mAh · 100C",
+        "fc": "F7 · 20×20 мм",
+        "esc": "45 A · 4-в-1 · BLHeli_32",
+        "vtx": "500 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "Caddx Ratel-класс · 1200 TVL"
+      },
+      "metrics": {
+        "topSpeed": 118,
+        "thrustToWeight": 8.6,
+        "flightTime": 4.5,
+        "weightGrams": 218
+      },
+      "highlights": [
+        "Вписывается в узкие трассы и помещения",
+        "Ремонтопригодная компоновка 20×20",
+        "Лёгкий запуск после падения"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [
+        "pilon"
+      ],
+      "crew": [
+        "oscill",
+        "faraday"
+      ],
+      "accent": "orange"
     },
-    "metrics": {
-      "topSpeed": 32,
-      "thrustToWeight": 4.4,
-      "flightTime": 3.0,
-      "weightGrams": 22
+    {
+      "id": "strekoza-35",
+      "board": "БОРТ-04",
+      "name": "Стрекоза-35",
+      "droneClass": "35",
+      "classLabel": "3.5\"",
+      "purpose": "Резервный борт · сборка 2026",
+      "status": "build",
+      "statusLabel": "В сборке",
+      "tagline": "Вторая ревизия «Осы»: легче рама, короче жгуты, чище питание.",
+      "description": "Резервный гоночный борт для подмены на соревнованиях. Сейчас на этапе сборки: рама собрана, идёт пайка силовой части и настройка фильтров.",
+      "specs": {
+        "wheelbase": "158 мм",
+        "weight": "≈ 205 г",
+        "motors": "1507 · 3600 KV",
+        "props": "3.5\" · 3 лопасти",
+        "battery": "4S 650 mAh · 120C",
+        "fc": "F7 · 20×20 мм",
+        "esc": "50 A · 4-в-1",
+        "vtx": "500 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "1200 TVL · 2.1 мм"
+      },
+      "metrics": {
+        "topSpeed": 122,
+        "thrustToWeight": 9.1,
+        "flightTime": 4.2,
+        "weightGrams": 205
+      },
+      "highlights": [
+        "Облегчённая рама и укороченные жгуты",
+        "Резерв на выездные этапы",
+        "Настройка PID и фильтров — этап тестов"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [],
+      "crew": [
+        "ferrit",
+        "rezonans"
+      ],
+      "accent": "orange"
     },
-    "highlights": [
-      "Минимальная масса — безопасен для новичков",
-      "Готовые настройки «из коробки»",
-      "Используется на днях открытых дверей"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": ["shtil"],
-    "crew": ["ferrit"],
-    "accent": "cobalt"
-  },
-  {
-    "id": "oska-35",
-    "board": "БОРТ-03",
-    "name": "Оса-35",
-    "droneClass": "35",
-    "classLabel": "3.5\"",
-    "purpose": "Гоночный дрон класса 3.5\"",
-    "status": "active",
-    "statusLabel": "В строю",
-    "tagline": "Лёгкий и злой: 3.5 дюйма, которые заходят в ворота там, где 5\" уже не вписывается.",
-    "description":
-      "Компактный гоночный борт для технических трасс с частыми разворотами. Отличный баланс цены, массы и ремонтопригодности на выездных этапах.",
-    "specs": {
-      "wheelbase": "155 мм",
-      "weight": "218 г",
-      "motors": "1506 · 3800 KV",
-      "props": "3.5\" · 3 лопасти",
-      "battery": "4S 650 mAh · 100C",
-      "fc": "F7 · 20×20 мм",
-      "esc": "45 A · 4-в-1 · BLHeli_32",
-      "vtx": "500 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "Caddx Ratel-класс · 1200 TVL"
+    {
+      "id": "impuls-5",
+      "board": "БОРТ-05",
+      "name": "Импульс-5",
+      "droneClass": "5",
+      "classLabel": "5\" Race",
+      "purpose": "Флагманский гоночный дрон класса 5\"",
+      "status": "active",
+      "statusLabel": "В строю",
+      "tagline": "Флагман команды: 6S, карбон и 17.8 секунды на эталонном круге.",
+      "description": "Основной боевой борт на внешних трассах. Собран под стабильный темп на длинных прямых и уверенное торможение перед связками ворот.",
+      "specs": {
+        "wheelbase": "220 мм",
+        "weight": "612 г",
+        "motors": "2207 · 1855 KV",
+        "props": "5.1\" · 3 лопасти",
+        "battery": "6S 1300 mAh · 120C",
+        "fc": "F7 · 30×30 мм",
+        "esc": "60 A · 4-в-1 · BLHeli_32",
+        "vtx": "800 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "Foxeer-класс · 1500 TVL"
+      },
+      "metrics": {
+        "topSpeed": 162,
+        "thrustToWeight": 11.8,
+        "flightTime": 5.0,
+        "weightGrams": 612
+      },
+      "highlights": [
+        "Эталонный круг трассы полигона — 17.84 с",
+        "Карбоновая рама 6 мм · запас прочности",
+        "Регулярное ТО после каждого выезда"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [
+        "vektor"
+      ],
+      "crew": [
+        "oscill",
+        "faraday",
+        "rezonans"
+      ],
+      "accent": "orange"
     },
-    "metrics": {
-      "topSpeed": 118,
-      "thrustToWeight": 8.6,
-      "flightTime": 4.5,
-      "weightGrams": 218
+    {
+      "id": "kvant-5",
+      "board": "БОРТ-06",
+      "name": "Квант-5",
+      "droneClass": "5",
+      "classLabel": "5\" Race",
+      "purpose": "Гоночный дрон 5\" · цифровой тракт HDZero",
+      "status": "active",
+      "statusLabel": "В строю",
+      "tagline": "Единственный цифровой борт команды: видео HDZero 1080p, Crossfire и предсказуемый газ.",
+      "description": "Второй боевой 5\"-борт команды и единственный цифровой тракт в парке: видео HDZero 1080p, приёмник Crossfire и мягкие rates — оптимален для длинных квалификационных серий без риска.",
+      "specs": {
+        "wheelbase": "225 мм",
+        "weight": "598 г",
+        "motors": "2207 · 1950 KV",
+        "props": "5\" · 3 лопасти",
+        "battery": "6S 1250 mAh · 150C",
+        "fc": "F7 · 30×30 мм",
+        "esc": "55 A · 4-в-1",
+        "vtx": "HDZero · 5.8 ГГц · 800 мВт",
+        "rx": "TBS Crossfire",
+        "camera": "HDZero Nano 90 · 1080p"
+      },
+      "metrics": {
+        "topSpeed": 156,
+        "thrustToWeight": 11.1,
+        "flightTime": 4.8,
+        "weightGrams": 598
+      },
+      "highlights": [
+        "Мягкие rates для квалификационных серий",
+        "Цифровой тракт HDZero · 1080p",
+        "Быстросъёмные пропеллеры",
+        "Дублирующий приёмник Crossfire"
+      ],
+      "protocols": [
+        "Crossfire",
+        "HDZero",
+        "Betaflight"
+      ],
+      "pilots": [
+        "kvarc"
+      ],
+      "crew": [
+        "faraday",
+        "dioda"
+      ],
+      "accent": "cobalt"
     },
-    "highlights": [
-      "Вписывается в узкие трассы и помещения",
-      "Ремонтопригодная компоновка 20×20",
-      "Лёгкий запуск после падения"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": ["pilon"],
-    "crew": ["oscill", "faraday"],
-    "accent": "orange"
-  },
-  {
-    "id": "strekoza-35",
-    "board": "БОРТ-04",
-    "name": "Стрекоза-35",
-    "droneClass": "35",
-    "classLabel": "3.5\"",
-    "purpose": "Резервный борт · сборка 2026",
-    "status": "build",
-    "statusLabel": "В сборке",
-    "tagline": "Вторая ревизия «Осы»: легче рама, короче жгуты, чище питание.",
-    "description":
-      "Резервный гоночный борт для подмены на соревнованиях. Сейчас на этапе сборки: рама собрана, идёт пайка силовой части и настройка фильтров.",
-    "specs": {
-      "wheelbase": "158 мм",
-      "weight": "≈ 205 г",
-      "motors": "1507 · 3600 KV",
-      "props": "3.5\" · 3 лопасти",
-      "battery": "4S 650 mAh · 120C",
-      "fc": "F7 · 20×20 мм",
-      "esc": "50 A · 4-в-1",
-      "vtx": "500 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "1200 TVL · 2.1 мм"
-    },
-    "metrics": {
-      "topSpeed": 122,
-      "thrustToWeight": 9.1,
-      "flightTime": 4.2,
-      "weightGrams": 205
-    },
-    "highlights": [
-      "Облегчённая рама и укороченные жгуты",
-      "Резерв на выездные этапы",
-      "Настройка PID и фильтров — этап тестов"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": [],
-    "crew": ["ferrit", "rezonans"],
-    "accent": "orange"
-  },
-  {
-    "id": "impuls-5",
-    "board": "БОРТ-05",
-    "name": "Импульс-5",
-    "droneClass": "5",
-    "classLabel": "5\" Race",
-    "purpose": "Флагманский гоночный дрон класса 5\"",
-    "status": "active",
-    "statusLabel": "В строю",
-    "tagline": "Флагман команды: 6S, карбон и 17.8 секунды на эталонном круге.",
-    "description":
-      "Основной боевой борт на внешних трассах. Собран под стабильный темп на длинных прямых и уверенное торможение перед связками ворот.",
-    "specs": {
-      "wheelbase": "220 мм",
-      "weight": "612 г",
-      "motors": "2207 · 1855 KV",
-      "props": "5.1\" · 3 лопасти",
-      "battery": "6S 1300 mAh · 120C",
-      "fc": "F7 · 30×30 мм",
-      "esc": "60 A · 4-в-1 · BLHeli_32",
-      "vtx": "800 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "Foxeer-класс · 1500 TVL"
-    },
-    "metrics": {
-      "topSpeed": 162,
-      "thrustToWeight": 11.8,
-      "flightTime": 5.0,
-      "weightGrams": 612
-    },
-    "highlights": [
-      "Эталонный круг трассы полигона — 17.84 с",
-      "Карбоновая рама 6 мм · запас прочности",
-      "Регулярное ТО после каждого выезда"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": ["vektor"],
-    "crew": ["oscill", "faraday", "rezonans"],
-    "accent": "orange"
-  },
-  {
-    "id": "kvant-5",
-    "board": "БОРТ-06",
-    "name": "Квант-5",
-    "droneClass": "5",
-    "classLabel": "5\" Race",
-    "purpose": "Гоночный дрон 5\" · цифровой тракт HDZero",
-    "status": "active",
-    "statusLabel": "В строю",
-    "tagline": "Единственный цифровой борт команды: видео HDZero 1080p, Crossfire и предсказуемый газ.",
-    "description":
-      "Второй боевой 5\"-борт команды и единственный цифровой тракт в парке: видео HDZero 1080p, приёмник Crossfire и мягкие rates — оптимален для длинных квалификационных серий без риска.",
-    "specs": {
-      "wheelbase": "225 мм",
-      "weight": "598 г",
-      "motors": "2207 · 1950 KV",
-      "props": "5\" · 3 лопасти",
-      "battery": "6S 1250 mAh · 150C",
-      "fc": "F7 · 30×30 мм",
-      "esc": "55 A · 4-в-1",
-      "vtx": "HDZero · 5.8 ГГц · 800 мВт",
-      "rx": "TBS Crossfire",
-      "camera": "HDZero Nano 90 · 1080p"
-    },
-    "metrics": {
-      "topSpeed": 156,
-      "thrustToWeight": 11.1,
-      "flightTime": 4.8,
-      "weightGrams": 598
-    },
-    "highlights": [
-      "Мягкие rates для квалификационных серий",
-      "Цифровой тракт HDZero · 1080p",
-      "Быстросъёмные пропеллеры",
-      "Дублирующий приёмник Crossfire"
-    ],
-    "protocols": ["Crossfire", "HDZero", "Betaflight"],
-    "pilots": ["kvarc"],
-    "crew": ["faraday", "dioda"],
-    "accent": "cobalt"
-  },
-  {
-    "id": "feniks-5",
-    "board": "БОРТ-07",
-    "name": "Феникс-5",
-    "droneClass": "5",
-    "classLabel": "5\" Race",
-    "purpose": "Борт после капремонта · возвращение в строй",
-    "status": "build",
-    "statusLabel": "Капремонт",
-    "tagline": "Пережил жёсткий краш на этапе и возвращается в строй с новой силовой.",
-    "description":
-      "Учебный 5\"-борт, на котором инженеры команды отрабатывают ремонт: замена ESC, перепайка силовых жгутов, проверка рамы на трещины и повторная настройка.",
-    "specs": {
-      "wheelbase": "220 мм",
-      "weight": "≈ 620 г",
-      "motors": "2207 · 1750 KV",
-      "props": "5\" · 3 лопасти",
-      "battery": "6S 1300 mAh · 100C",
-      "fc": "F7 · 30×30 мм",
-      "esc": "60 A · 4-в-1 (новый)",
-      "vtx": "600 мВт · 5.8 ГГц",
-      "rx": "ELRS 2.4 ГГц",
-      "camera": "1000 TVL · 2.1 мм"
-    },
-    "metrics": {
-      "topSpeed": 148,
-      "thrustToWeight": 10.4,
-      "flightTime": 4.6,
-      "weightGrams": 620
-    },
-    "highlights": [
-      "Учебный борт для отработки ремонта",
-      "Новая силовая часть и жгуты",
-      "Проверка рамы и моторов — в процессе"
-    ],
-    "protocols": ["ELRS", "Analog", "Betaflight"],
-    "pilots": [],
-    "crew": ["ferrit", "faraday"],
-    "accent": "cobalt"
-  }
-]
+    {
+      "id": "feniks-5",
+      "board": "БОРТ-07",
+      "name": "Феникс-5",
+      "droneClass": "5",
+      "classLabel": "5\" Race",
+      "purpose": "Борт после капремонта · возвращение в строй",
+      "status": "build",
+      "statusLabel": "Капремонт",
+      "tagline": "Пережил жёсткий краш на этапе и возвращается в строй с новой силовой.",
+      "description": "Учебный 5\"-борт, на котором инженеры команды отрабатывают ремонт: замена ESC, перепайка силовых жгутов, проверка рамы на трещины и повторная настройка.",
+      "specs": {
+        "wheelbase": "220 мм",
+        "weight": "≈ 620 г",
+        "motors": "2207 · 1750 KV",
+        "props": "5\" · 3 лопасти",
+        "battery": "6S 1300 mAh · 100C",
+        "fc": "F7 · 30×30 мм",
+        "esc": "60 A · 4-в-1 (новый)",
+        "vtx": "600 мВт · 5.8 ГГц",
+        "rx": "ELRS 2.4 ГГц",
+        "camera": "1000 TVL · 2.1 мм"
+      },
+      "metrics": {
+        "topSpeed": 148,
+        "thrustToWeight": 10.4,
+        "flightTime": 4.6,
+        "weightGrams": 620
+      },
+      "highlights": [
+        "Учебный борт для отработки ремонта",
+        "Новая силовая часть и жгуты",
+        "Проверка рамы и моторов — в процессе"
+      ],
+      "protocols": [
+        "ELRS",
+        "Analog",
+        "Betaflight"
+      ],
+      "pilots": [],
+      "crew": [
+        "ferrit",
+        "faraday"
+      ],
+      "accent": "cobalt"
+    }
+  ]
+}

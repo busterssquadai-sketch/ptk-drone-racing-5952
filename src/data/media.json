@@ -1,4 +1,7 @@
 {
+  "updatedAt": "2026-12-15",
+  "demo": true,
+  "note": "Видео — реальные публичные ролики (YouTube/VK); фото-плейты в public/media — иллюстративные OSD-схемы, не фотографии.",
   "videos": [
     {
       "id": "vid-collegiate-2024",
@@ -102,7 +105,7 @@
   "photos": [
     {
       "id": "ph-start-gate",
-      "src": "/media/start-gate.svg",
+      "src": "/media/photos/start-gate.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Стартовые ворота трассы с OSD-разметкой",
@@ -114,7 +117,7 @@
     },
     {
       "id": "ph-pit-zone",
-      "src": "/media/pit-zone.svg",
+      "src": "/media/photos/pit-zone.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Пит-зона команды: борта и пилоты перед квалификацией",
@@ -126,7 +129,7 @@
     },
     {
       "id": "ph-impulse-service",
-      "src": "/media/impulse-service.svg",
+      "src": "/media/photos/impulse-service.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Техническое обслуживание борта «Импульс-5» на столе техзоны",
@@ -138,7 +141,7 @@
     },
     {
       "id": "ph-oska-flight",
-      "src": "/media/oska-flight.svg",
+      "src": "/media/photos/oska-flight.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Борт «Оса-35» в крене проходит связку ворот",
@@ -150,7 +153,7 @@
     },
     {
       "id": "ph-soldering",
-      "src": "/media/soldering.svg",
+      "src": "/media/photos/soldering.webp",
       "width": 1200,
       "height": 1500,
       "alt": "Пайка силовых жгутов ESC в мастерской команды",
@@ -162,7 +165,7 @@
     },
     {
       "id": "ph-simulator",
-      "src": "/media/simulator.svg",
+      "src": "/media/photos/simulator.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Тренировка в симуляторе: монитор с трассой и аппаратура управления",
@@ -174,7 +177,7 @@
     },
     {
       "id": "ph-whoop-corridor",
-      "src": "/media/whoop-corridor.svg",
+      "src": "/media/photos/whoop-corridor.webp",
       "width": 1200,
       "height": 1500,
       "alt": "Whoop-тренировка в коридоре колледжа с самодельными воротами",
@@ -186,7 +189,7 @@
     },
     {
       "id": "ph-podium",
-      "src": "/media/podium.svg",
+      "src": "/media/photos/podium.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Подиум регионального этапа соревнований",
@@ -198,7 +201,7 @@
     },
     {
       "id": "ph-team-briefing",
-      "src": "/media/team-briefing.svg",
+      "src": "/media/photos/team-briefing.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Общий сбор команды: разбор полётов у доски с трассой",
@@ -210,7 +213,7 @@
     },
     {
       "id": "ph-gates-build",
-      "src": "/media/gates-build.svg",
+      "src": "/media/photos/gates-build.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Сборка ворот трассы перед тренировкой",
@@ -222,7 +225,7 @@
     },
     {
       "id": "ph-battery-bank",
-      "src": "/media/battery-bank.svg",
+      "src": "/media/photos/battery-bank.webp",
       "width": 1200,
       "height": 900,
       "alt": "Зарядный пункт: 6S-аккумуляторы и зарядное устройство",
@@ -234,7 +237,7 @@
     },
     {
       "id": "ph-night-track",
-      "src": "/media/night-track.svg",
+      "src": "/media/photos/night-track.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Вечерняя тренировка на развеченной трассе-восьмёрке",
@@ -246,7 +249,7 @@
     },
     {
       "id": "ph-track-day",
-      "src": "/media/track-day.svg",
+      "src": "/media/photos/track-day.webp",
       "width": 1600,
       "height": 1067,
       "alt": "Выездная тренировка на большой трассе с каскадом ворот",

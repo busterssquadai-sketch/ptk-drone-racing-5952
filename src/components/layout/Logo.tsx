@@ -47,21 +47,21 @@ export function Logo({ className, compact = false, onNavigate }: LogoProps) {
     <Link
       href="/"
       onClick={onNavigate}
-      aria-label="ПТК 5952 — на главную"
-      className={cn("group flex items-center gap-3", className)}
+      className={cn("group flex min-h-11 items-center gap-3", className)}
     >
       <LogoMark className="size-9 transition-transform duration-300 group-hover:-rotate-6" />
       <span className="flex flex-col leading-none">
         <span className="flex items-baseline gap-1.5 font-display text-[15px] font-bold uppercase tracking-tight text-zinc-900">
           ПТК
-          <span className="text-orange-600 transition-colors group-hover:text-orange-500">5952</span>
+          <span className="text-orange-700 transition-colors group-hover:text-orange-700">5952</span>
         </span>
         {!compact && (
-          <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-zinc-500">
+          <span className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-zinc-600">
             Drone Racing · НовГУ
           </span>
         )}
       </span>
+      <span className="sr-only">— на главную</span>
     </Link>
   );
 }

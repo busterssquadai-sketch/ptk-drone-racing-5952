@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -69,7 +69,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
           eyebrow="Флот"
           title={
             <>
-              Три класса — <span className="text-orange-600">одна школа</span>
+              Три класса — <span className="text-orange-700">одна школа</span>
             </>
           }
           description="От комнатного whoop до боевого 5-дюймовика. Выберите класс и борт — карточка покажет ТТХ, протоколы и закреплённый экипаж."
@@ -110,7 +110,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                         )}
                       >
                         {isActive && (
-                          <motion.span
+                          <m.span
                             layoutId="fleet-preview-class-pill"
                             transition={springSnappy}
                             className="absolute inset-0 bg-zinc-900"
@@ -126,7 +126,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                           <span
                             className={cn(
                               "mt-0.5 block font-mono text-[9.5px] uppercase tracking-[0.08em]",
-                              isActive ? "text-zinc-400" : "text-zinc-400",
+                              isActive ? "text-zinc-600" : "text-zinc-600",
                             )}
                           >
                             {CLASS_HINTS[cls]}
@@ -148,7 +148,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
 
               {/* Борта выбранного класса */}
               <div className="mt-3">
-                <div className="label-mono mb-2 text-zinc-400">
+                <div className="label-mono mb-2 text-zinc-600">
                   Борта класса · {CLASS_LABELS[activeClass]}
                 </div>
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Выбор борта">
@@ -204,7 +204,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                 className="relative"
               >
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.article
+                  <m.article
                     key={active.id}
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -253,7 +253,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
 
                         {/* Протоколы */}
                         <div className="mt-4 flex flex-wrap items-center gap-2">
-                          <span className="label-mono text-zinc-400">Протоколы</span>
+                          <span className="label-mono text-zinc-600">Протоколы</span>
                           <ProtocolBadges protocols={active.protocols} />
                         </div>
 
@@ -266,14 +266,14 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                             { icon: Scale, k: "Масса", v: `${active.metrics.weightGrams}`, u: "г" },
                           ].map(({ icon: Icon, k, v, u }) => (
                             <div key={k} className="bg-white px-3 py-2.5">
-                              <dt className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-400">
+                              <dt className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-600">
                                 <Icon className="size-3" aria-hidden />
                                 {k}
                               </dt>
                               <dd className="num mt-1 text-[18px] font-bold leading-none text-zinc-900">
                                 {v}
                                 {u && (
-                                  <span className="ml-1 font-mono text-[9px] font-medium text-zinc-400">
+                                  <span className="ml-1 font-mono text-[9px] font-medium text-zinc-600">
                                     {u}
                                   </span>
                                 )}
@@ -290,7 +290,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                           </p>
                           <Link
                             href={`/fleet#${active.id}`}
-                            className="group/link inline-flex items-center gap-1.5 border border-zinc-300 bg-white px-3 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-zinc-800 transition-colors hover:border-orange-500 hover:bg-orange-500 hover:text-white"
+                            className="group/link inline-flex items-center gap-1.5 border border-zinc-300 bg-white px-3 py-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-zinc-800 transition-colors hover:border-orange-700 hover:bg-orange-700 hover:text-white"
                           >
                             Полные ТТХ
                             <ArrowUpRight
@@ -301,7 +301,7 @@ export function FleetPreview({ drones }: { drones: Drone[] }) {
                         </div>
                       </div>
                     </div>
-                  </motion.article>
+                  </m.article>
                 </AnimatePresence>
               </div>
             </div>

@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { AnimatePresence, m } from "framer-motion";
 import { Clapperboard, Images } from "lucide-react";
 import type { PhotoItem, VideoItem, VideoPlatform } from "@/lib/types";
 import { cn, pad2 } from "@/lib/utils";
@@ -33,19 +33,19 @@ function FilterPill({
       onClick={onClick}
       aria-pressed={active}
       className={cn(
-        "relative inline-flex items-center gap-2 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
+        "relative inline-flex min-h-11 items-center gap-2 px-3.5 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors",
         active ? "text-white" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
       )}
     >
       {active && (
-        <motion.span
+        <m.span
           layoutId={layoutId}
           transition={springSnappy}
           className="absolute inset-0 bg-zinc-900"
         />
       )}
       <span className="relative">{children}</span>
-      <span className={cn("num relative text-[10px]", active ? "text-orange-400" : "text-zinc-400")}>
+      <span className={cn("num relative text-[10px]", active ? "text-orange-300" : "text-zinc-700")}>
         {pad2(count)}
       </span>
     </button>
@@ -62,6 +62,7 @@ export function MediaSections({
   const [tab, setTab] = useState<MediaTab>("videos");
   const [platform, setPlatform] = useState<PlatformFilter>("all");
   const [tag, setTag] = useState<string>("all");
+  const tabRefs = useRef<Record<MediaTab, HTMLButtonElement | null>>({ videos: null, photos: null });
 
   // Deep-link: /media#photos, /media#videos, /media#video-<id>
   useEffect(() => {
@@ -132,6 +133,20 @@ export function MediaSections({
         <div
           role="tablist"
           aria-label="Разделы медиа"
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+            e.preventDefault();
+            const idx = tabs.findIndex((t) => t.value === tab);
+            const nextIdx =
+              e.key === "Home"
+                ? 0
+                : e.key === "End"
+                  ? tabs.length - 1
+                  : (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+            const next = tabs[nextIdx].value;
+            chooseTab(next);
+            tabRefs.current[next]?.focus();
+          }}
           className="grid gap-1.5 sm:grid-cols-2"
         >
           {tabs.map((t) => {
@@ -140,19 +155,23 @@ export function MediaSections({
             return (
               <button
                 key={t.value}
+                ref={(el) => {
+                  tabRefs.current[t.value] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`media-tab-${t.value}`}
                 aria-selected={active}
-                aria-controls={`media-panel-${t.value}`}
+                aria-controls={`${t.value}`}
+                tabIndex={active ? 0 : -1}
                 onClick={() => chooseTab(t.value)}
                 className={cn(
-                  "relative flex items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors",
+                  "relative flex min-h-11 items-center justify-between gap-3 px-4 py-3.5 text-left transition-colors",
                   active ? "text-white" : "text-zinc-700 hover:bg-zinc-100",
                 )}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="media-tab-pill"
                     transition={springSnappy}
                     className="absolute inset-0 bg-zinc-900"
@@ -176,7 +195,7 @@ export function MediaSections({
                     <span
                       className={cn(
                         "mt-1.5 block font-mono text-[9.5px] uppercase tracking-[0.08em]",
-                        active ? "text-zinc-400" : "text-zinc-400",
+                        active ? "text-zinc-600" : "text-zinc-600",
                       )}
                     >
                       {t.hint}
@@ -186,7 +205,7 @@ export function MediaSections({
                 <span
                   className={cn(
                     "num relative text-2xl font-bold",
-                    active ? "text-orange-400" : "text-zinc-300",
+                    active ? "text-orange-300" : "text-zinc-600",
                   )}
                 >
                   {pad2(t.count)}
@@ -199,27 +218,28 @@ export function MediaSections({
 
       <AnimatePresence mode="wait" initial={false}>
         {tab === "videos" ? (
-          <motion.section
+          <m.section
             key="videos"
             id="videos"
             role="tabpanel"
+            tabIndex={0}
             aria-labelledby="media-tab-videos"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
             transition={easeOutExpo}
-            className="mt-10 scroll-mt-28"
+            className="mt-10 scroll-mt-28 outline-none"
           >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <div className="flex items-center gap-3">
                   <span aria-hidden className="h-px w-8 bg-orange-500" />
                   <span className="label-mono text-zinc-500">
-                    <span className="text-orange-600">01</span> / Видео
+                    <span className="text-orange-700">01</span> / Видео
                   </span>
                 </div>
                 <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
-                  Записи <span className="text-orange-600">и разборы</span>
+                  Записи <span className="text-orange-700">и разборы</span>
                 </h2>
                 <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
                   Адаптивные эмбеды YouTube и VK Видео: плеер подгружается по клику, превью — всегда
@@ -262,46 +282,47 @@ export function MediaSections({
               <EmbedNotice />
             </div>
 
-            <motion.div layout className="mt-6 grid items-start gap-6 lg:grid-cols-2">
+            <m.div layout className="mt-6 grid items-start gap-6 lg:grid-cols-2">
               <AnimatePresence mode="popLayout" initial={false}>
                 {visibleVideos.map((video) => (
                   <VideoCard key={video.id} video={video} />
                 ))}
               </AnimatePresence>
-            </motion.div>
+            </m.div>
 
             {visibleVideos.length === 0 && (
               <p className="mt-6 border border-dashed border-zinc-300 px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">
                 На этой площадке пока нет роликов
               </p>
             )}
-          </motion.section>
+          </m.section>
         ) : (
-          <motion.section
+          <m.section
             key="photos"
             id="photos"
             role="tabpanel"
+            tabIndex={0}
             aria-labelledby="media-tab-photos"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8, transition: { duration: 0.15 } }}
             transition={easeOutExpo}
-            className="mt-10 scroll-mt-28"
+            className="mt-10 scroll-mt-28 outline-none"
           >
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div>
                 <div className="flex items-center gap-3">
                   <span aria-hidden className="h-px w-8 bg-blue-600" />
                   <span className="label-mono text-zinc-500">
-                    <span className="text-blue-600">02</span> / Фотогалерея
+                    <span className="text-blue-700">02</span> / Фотогалерея
                   </span>
                 </div>
                 <h2 className="mt-3 font-display text-2xl font-bold uppercase tracking-tight text-zinc-900 sm:text-3xl">
-                  Кадры <span className="text-blue-600">с трассы</span>
+                  Плейты <span className="text-blue-700">и галерея</span>
                 </h2>
                 <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-zinc-600">
-                  {photos.length} кадров из пит-зоны, мастерской и с трассы. Нажмите на фото, чтобы
-                  открыть крупно: работают стрелки ← → и Esc.
+                  {photos.length} иллюстративных OSD-плейтов: пит-зона, мастерская, трасса. Нажмите на
+                  плейт, чтобы открыть крупно: работают стрелки ← →, Esc и Tab внутри окна.
                 </p>
               </div>
 
@@ -315,7 +336,7 @@ export function MediaSections({
                   onClick={() => setTag("all")}
                   aria-pressed={tag === "all"}
                   className={cn(
-                    "border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                    "min-h-11 border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
                     tag === "all"
                       ? "border-zinc-900 bg-zinc-900 text-white"
                       : "border-zinc-300 bg-white text-zinc-600 hover:border-zinc-400 hover:text-zinc-900",
@@ -330,14 +351,14 @@ export function MediaSections({
                     onClick={() => setTag(t)}
                     aria-pressed={tag === t}
                     className={cn(
-                      "inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
+                      "inline-flex min-h-11 items-center gap-1.5 border px-3 py-1.5 font-mono text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors",
                       tag === t
                         ? "border-blue-600 bg-blue-600 text-white"
                         : "border-zinc-300 bg-white text-zinc-600 hover:border-blue-300 hover:text-blue-700",
                     )}
                   >
                     {t}
-                    <span className={cn("num text-[9.5px]", tag === t ? "text-blue-100" : "text-zinc-400")}>
+                    <span className={cn("num text-[9.5px]", tag === t ? "text-blue-100" : "text-zinc-600")}>
                       {pad2(count)}
                     </span>
                   </button>
@@ -347,9 +368,9 @@ export function MediaSections({
 
             <div className="mt-6 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
               <StatusDot tone="cobalt" pulse={false} />
-              Показано {pad2(visiblePhotos.length)} из {pad2(photos.length)}
+              Показано {pad2(visiblePhotos.length)} из {pad2(photos.length)} · клавиши ← → переключают кадры
               <span className="ml-auto hidden items-center gap-1.5 sm:inline-flex">
-                <Images className="size-3.5 text-blue-600" aria-hidden />
+                <Images className="size-3.5 text-blue-700" aria-hidden />
                 Кликните по кадру для просмотра
               </span>
             </div>
@@ -357,7 +378,7 @@ export function MediaSections({
             <div className="mt-5">
               <PhotoGallery photos={visiblePhotos} />
             </div>
-          </motion.section>
+          </m.section>
         )}
       </AnimatePresence>
     </div>

@@ -26,7 +26,7 @@ export function KbPreview() {
           eyebrow="База знаний"
           title={
             <>
-              Учимся <span className="text-orange-600">вслух</span>
+              Учимся <span className="text-orange-700">вслух</span>
             </>
           }
           description="Гайды для новичков, чек-листы предполётной проверки и регламенты команды — всё, что мы знаем, записано и открыто."
@@ -49,7 +49,7 @@ export function KbPreview() {
                 className="group flex items-center justify-between bg-white px-4 py-3.5 transition-colors hover:bg-orange-50/60"
               >
                 <span className="flex items-center gap-3">
-                  <span className="label-mono text-zinc-400 group-hover:text-orange-600">
+                  <span className="label-mono text-zinc-600 group-hover:text-orange-700">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="font-mono text-[12px] font-semibold uppercase tracking-[0.08em] text-zinc-800">
@@ -73,7 +73,7 @@ export function KbPreview() {
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <Tag variant="accent">{ARTICLE_CATEGORY_LABELS[a.category]}</Tag>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                       <Clock className="size-3" aria-hidden />
                       {a.readTime} мин
                     </span>
@@ -82,11 +82,11 @@ export function KbPreview() {
                     {a.title}
                   </h3>
                   <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-zinc-600">{a.excerpt}</p>
-                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                  <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                     обновлено {formatDateRu(a.updatedAt)}
                   </p>
                 </div>
-                <span className="inline-flex size-10 shrink-0 items-center justify-center border border-zinc-200 text-zinc-500 transition-all duration-300 group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center border border-zinc-200 text-zinc-500 transition-all duration-300 group-hover:border-orange-700 group-hover:bg-orange-700 group-hover:text-white">
                   <ArrowUpRight aria-hidden className="size-4" />
                 </span>
               </Link>
@@ -95,7 +95,7 @@ export function KbPreview() {
         </div>
 
         <p className="mt-6 flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">
-          <BookOpen className="size-3.5 text-orange-600" aria-hidden />
+          <BookOpen className="size-3.5 text-orange-700" aria-hidden />
           {getArticles().length} материалов · {getArticles().filter((a) => a.category === "checklists").length} чек-листа · обновляется командой
         </p>
       </div>

@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowUpRight,
+  Check,
   CheckCircle2,
   CircleAlert,
   LoaderCircle,
@@ -14,11 +16,14 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import {
+  CONTACT_FORM_DEFAULTS,
+  CONSENT_VERSION,
   DIRECTION_OPTIONS,
   EXPERIENCE_OPTIONS,
   HONEYPOT_FIELD,
   contactSchema,
   type ContactApiResponse,
+  type ContactFormInput,
   type ContactFormValues,
   type ContactPayload,
 } from "@/lib/contact-schema";
@@ -31,12 +36,12 @@ import { springSnappy } from "@/lib/motion";
 type FormStatus = "idle" | "sending" | "success";
 
 const INPUT_BASE =
-  "h-12 w-full border bg-white px-3.5 font-sans text-[14.5px] text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
+  "h-12 w-full border bg-white px-3.5 font-sans text-[14.5px] text-zinc-900 outline-none transition-colors placeholder:text-zinc-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15";
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
-    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-red-600">
+    <p id={id} role="alert" className="mt-1.5 flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.08em] text-red-700">
       <CircleAlert className="size-3.5 shrink-0" aria-hidden />
       {message}
     </p>
@@ -56,16 +61,10 @@ export function ContactForm() {
     setError,
     watch,
     formState: { errors },
-  } = useForm<ContactFormValues>({
+  } = useForm<ContactFormInput, unknown, ContactFormValues>({
     resolver: zodResolver(contactSchema),
     mode: "onTouched",
-    defaultValues: {
-      name: "",
-      group: "",
-      contact: "",
-      message: "",
-      website: "",
-    },
+    defaultValues: CONTACT_FORM_DEFAULTS,
   });
 
   // Метка времени монтирования — для антиспам-проверки «слишком быстрого» сабмита
@@ -88,8 +87,14 @@ export function ContactForm() {
     setRootError(null);
     setStatus("sending");
 
-    const payload: ContactFormValues & { startedAt?: number } = {
-      ...values,
+    const payload = {
+      name: values.name,
+      group: values.group,
+      experience: values.experience,
+      direction: values.direction,
+      contact: values.contact,
+      message: values.message,
+      consent: values.consent,
       website: values[HONEYPOT_FIELD] ?? "",
       startedAt: startedAtRef.current || undefined,
     };
@@ -110,7 +115,7 @@ export function ContactForm() {
 
       if (data?.ok) {
         // Успех (в т.ч. «тихий» ответ сервера для honeypot-спама)
-        reset({ name: "", group: "", experience: undefined, direction: undefined, contact: "", message: "", website: "" });
+        reset(CONTACT_FORM_DEFAULTS);
         startedAtRef.current = Date.now();
         setStatus("success");
         return;
@@ -145,7 +150,7 @@ export function ContactForm() {
       <AnimatePresence mode="wait" initial={false}>
         {status === "success" ? (
           /* ── ЭКРАН УСПЕХА ─────────────────────────────── */
-          <motion.div
+          <m.div
             key="success"
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -159,7 +164,7 @@ export function ContactForm() {
               className="absolute -right-16 -top-20 size-64 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.16),transparent_65%)]"
             />
             <div className="relative">
-              <span className="inline-flex size-14 items-center justify-center border border-emerald-300 bg-emerald-50 text-emerald-600">
+              <span className="inline-flex size-14 items-center justify-center border border-emerald-300 bg-emerald-50 text-emerald-700">
                 <CheckCircle2 className="size-8" aria-hidden />
               </span>
               <p className="label-mono mt-5 text-emerald-700">TX OK · Заявка доставлена</p>
@@ -201,10 +206,10 @@ export function ContactForm() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         ) : (
           /* ── ФОРМА ────────────────────────────────────── */
-          <motion.form
+          <m.form
             key="form"
             noValidate
             onSubmit={handleSubmit(onSubmit)}
@@ -225,8 +230,8 @@ export function ContactForm() {
                   {sending ? "TX · отправка заявки…" : "FORM 5952 · заявка в команду"}
                 </span>
               </div>
-              <span className="label-mono flex items-center gap-1.5 text-zinc-400">
-                <ShieldCheck className="size-3.5 text-emerald-600" aria-hidden />
+              <span className="label-mono flex items-center gap-1.5 text-zinc-600">
+                <ShieldCheck className="size-3.5 text-emerald-700" aria-hidden />
                 honeypot-защита активна
               </span>
             </div>
@@ -251,7 +256,7 @@ export function ContactForm() {
               <div>
                 <label htmlFor="cf-name" className="mb-1.5 flex items-center justify-between label-mono text-zinc-600">
                   <span>
-                    Имя <span className="text-orange-600">*</span>
+                    Имя <span className="text-orange-700">*</span>
                   </span>
                   <span className="text-zinc-300">01</span>
                 </label>
@@ -272,7 +277,7 @@ export function ContactForm() {
               <div>
                 <label htmlFor="cf-group" className="mb-1.5 flex items-center justify-between label-mono text-zinc-600">
                   <span>
-                    Группа <span className="text-orange-600">*</span>
+                    Группа <span className="text-orange-700">*</span>
                   </span>
                   <span className="text-zinc-300">02</span>
                 </label>
@@ -297,7 +302,7 @@ export function ContactForm() {
             <fieldset className="mt-6">
               <legend className="mb-2 flex w-full items-center justify-between label-mono text-zinc-600">
                 <span>
-                  Опыт в FPV <span className="text-orange-600">*</span>
+                  Опыт в FPV <span className="text-orange-700">*</span>
                 </span>
                 <span className="text-zinc-300">03</span>
               </legend>
@@ -358,12 +363,12 @@ export function ContactForm() {
             <div className="mt-6">
               <label htmlFor="cf-contact" className="mb-1.5 flex items-center justify-between label-mono text-zinc-600">
                 <span>
-                  Контакт для связи <span className="text-orange-600">*</span>
+                  Контакт для связи <span className="text-orange-700">*</span>
                 </span>
                 <span className="text-zinc-300">05</span>
               </label>
               <div className="relative">
-                <Mail aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-400" />
+                <Mail aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-zinc-600" />
                 <input
                   id="cf-contact"
                   type="text"
@@ -382,7 +387,7 @@ export function ContactForm() {
             <div className="mt-6">
               <label htmlFor="cf-message" className="mb-1.5 flex items-center justify-between label-mono text-zinc-600">
                 <span>Комментарий</span>
-                <span className={cn("num", messageLength > 600 ? "text-red-600" : "text-zinc-400")}>
+                <span className={cn("num", messageLength > 600 ? "text-red-700" : "text-zinc-600")}>
                   {messageLength}/600
                 </span>
               </label>
@@ -393,7 +398,7 @@ export function ContactForm() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "cf-message-error" : undefined}
                 className={cn(
-                  "w-full resize-y border bg-white px-3.5 py-3 font-sans text-[14.5px] leading-relaxed text-zinc-900 outline-none transition-colors placeholder:text-zinc-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15",
+                  "w-full resize-y border bg-white px-3.5 py-3 font-sans text-[14.5px] leading-relaxed text-zinc-900 outline-none transition-colors placeholder:text-zinc-500 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15",
                   errors.message ? "border-red-400" : "border-zinc-300",
                 )}
                 {...register("message")}
@@ -401,10 +406,58 @@ export function ContactForm() {
               <FieldError id="cf-message-error" message={errors.message?.message} />
             </div>
 
+            {/* Согласие на обработку персональных данных */}
+            <div className="mt-6">
+              <label
+                htmlFor="cf-consent"
+                className={cn(
+                  "group/consent flex cursor-pointer items-start gap-3 border px-3.5 py-3 transition-colors",
+                  errors.consent
+                    ? "border-red-400 bg-red-50/60"
+                    : "border-zinc-300 bg-white hover:border-zinc-400",
+                )}
+              >
+                <input
+                  id="cf-consent"
+                  type="checkbox"
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={cn(errors.consent && "cf-consent-error", "cf-consent-hint")}
+                  className="peer/consent sr-only"
+                  {...register("consent")}
+                />
+                <span
+                  aria-hidden
+                  className="mt-0.5 flex size-[18px] shrink-0 items-center justify-center border-2 border-zinc-400 bg-white text-transparent transition-colors peer-checked/consent:border-orange-600 peer-checked/consent:bg-orange-600 peer-checked/consent:text-white peer-focus-visible/consent:ring-2 peer-focus-visible/consent:ring-blue-500 peer-focus-visible/consent:ring-offset-2"
+                >
+                  <Check className="size-3.5" strokeWidth={3} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[13.5px] font-medium leading-snug text-zinc-900">
+                    Согласен(-на) на обработку персональных данных{" "}
+                    <span className="text-orange-700">*</span>
+                  </span>
+                  <span id="cf-consent-hint" className="mt-1 block text-[12px] leading-relaxed text-zinc-600">
+                    Имя, группа и контакт нужны только чтобы ответить на заявку. Данные получает
+                    команда 5952 через Telegram-бота и хранит до завершения переписки. Подробно — в{" "}
+                    <Link
+                      href="/privacy"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
+                    >
+                      политике обработки данных
+                    </Link>
+                    .
+                  </span>
+                </span>
+              </label>
+              <FieldError id="cf-consent-error" message={errors.consent?.message} />
+            </div>
+
             {/* Корневая ошибка отправки */}
             <AnimatePresence>
               {rootError && (
-                <motion.div
+                <m.div
                   role="alert"
                   initial={{ opacity: 0, height: 0, marginTop: 0 }}
                   animate={{ opacity: 1, height: "auto", marginTop: 20 }}
@@ -415,20 +468,20 @@ export function ContactForm() {
                     <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
                     <span>{rootError}</span>
                   </div>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
 
             {/* Подвал формы */}
             <div className="mt-7 flex flex-col gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-sm text-[12px] leading-relaxed text-zinc-500">
-                Нажимая «Отправить заявку», ты соглашаешься на обработку контакта для ответа по заявке.
-                Данные уходят только в Telegram команды — без сторонних сервисов.
+              <p className="max-w-sm text-[12px] leading-relaxed text-zinc-600">
+                Заявка уходит только Telegram-боту команды — без сторонних сервисов, рекламы и
+                рассылок. Версия согласия: <span className="num">{CONSENT_VERSION}</span>.
               </p>
               <button
                 type="submit"
                 disabled={sending}
-                className="group/btn inline-flex h-12 shrink-0 items-center justify-center gap-2 border border-orange-600 bg-orange-500 px-6 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_14px_30px_-16px_rgba(249,115,22,0.9)] transition-all duration-200 hover:bg-orange-600 active:translate-y-px disabled:pointer-events-none disabled:opacity-60"
+                className="group/btn inline-flex h-12 shrink-0 items-center justify-center gap-2 border border-orange-800 bg-orange-700 px-6 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_14px_30px_-16px_rgba(194,65,12,0.9)] transition-all duration-200 hover:bg-orange-800 active:translate-y-px disabled:pointer-events-none disabled:opacity-60"
               >
                 {sending ? (
                   <>
@@ -443,7 +496,7 @@ export function ContactForm() {
                 )}
               </button>
             </div>
-          </motion.form>
+          </m.form>
         )}
       </AnimatePresence>
     </div>

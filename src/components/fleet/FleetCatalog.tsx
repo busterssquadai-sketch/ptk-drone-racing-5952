@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   BatteryCharging,
   Check,
@@ -55,7 +55,7 @@ function DroneCard({
     drone.status === "active" ? "text-emerald-700 border-emerald-300 bg-emerald-50" : drone.status === "build" ? "text-orange-700 border-orange-300 bg-orange-50" : "text-blue-700 border-blue-300 bg-blue-50";
 
   return (
-    <motion.article
+    <m.article
       id={drone.id}
       data-index={index}
       layout
@@ -126,7 +126,7 @@ function DroneCard({
 
         {/* Протоколы и стек борта */}
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <span className="label-mono text-zinc-400">Протоколы</span>
+          <span className="label-mono text-zinc-600">Протоколы</span>
           <ProtocolBadges protocols={drone.protocols} />
         </div>
 
@@ -140,12 +140,12 @@ function DroneCard({
           ].map(({ icon: Icon, k, v, u }) => (
             <div key={k} className="bg-[#fafafa] px-3 py-2.5">
               <dt className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.12em] text-zinc-500">
-                <Icon className="size-3 text-zinc-400" aria-hidden />
+                <Icon className="size-3 text-zinc-600" aria-hidden />
                 {k}
               </dt>
               <dd className="num mt-1 text-[19px] font-bold leading-none text-zinc-900">
                 {v}
-                {u && <span className="ml-1 font-mono text-[9px] font-medium text-zinc-400">{u}</span>}
+                {u && <span className="ml-1 font-mono text-[9px] font-medium text-zinc-600">{u}</span>}
               </dd>
             </div>
           ))}
@@ -167,7 +167,7 @@ function DroneCard({
             <span className="label-mono text-zinc-500">
               <span className="text-zinc-300">{"//"}</span> Технические характеристики
             </span>
-            <span className="label-mono text-zinc-400">SHEET {drone.board}</span>
+            <span className="label-mono text-zinc-600">SHEET {drone.board}</span>
           </div>
           <dl className="grid sm:grid-cols-2 sm:gap-x-6">
             {SPEC_ROWS.map((row) => (
@@ -191,7 +191,7 @@ function DroneCard({
           {pilotRefs.length > 0 && (
             <div className="flex items-center gap-2">
               <span className="label-mono flex items-center gap-1.5 text-zinc-500">
-                <UserRound className="size-3.5 text-orange-600" aria-hidden />
+                <UserRound className="size-3.5 text-orange-700" aria-hidden />
                 Пилот
               </span>
               {pilotRefs.map((p) => (
@@ -207,7 +207,7 @@ function DroneCard({
           )}
           <div className="flex flex-wrap items-center gap-2">
             <span className="label-mono flex items-center gap-1.5 text-zinc-500">
-              <Wrench className="size-3.5 text-blue-600" aria-hidden />
+              <Wrench className="size-3.5 text-blue-700" aria-hidden />
               Экипаж
             </span>
             {crewRefs.map((p) => (
@@ -222,7 +222,7 @@ function DroneCard({
           </div>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   );
 }
 
@@ -267,7 +267,7 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
                 )}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="fleet-filter-pill"
                     transition={springSnappy}
                     className="absolute inset-0 bg-zinc-900"
@@ -280,7 +280,7 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
                   <span
                     className={cn(
                       "mt-0.5 block font-mono text-[9.5px] uppercase tracking-[0.08em]",
-                      active ? "text-zinc-400" : "text-zinc-400",
+                      active ? "text-zinc-600" : "text-zinc-600",
                     )}
                   >
                     {f.hint}
@@ -289,7 +289,7 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
                 <span
                   className={cn(
                     "num relative text-xl font-bold",
-                    active ? "text-orange-400" : "text-zinc-300",
+                    active ? "text-orange-300" : "text-zinc-600",
                   )}
                 >
                   {String(counts[f.value]).padStart(2, "0")}
@@ -310,7 +310,7 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
       </div>
 
       {/* Сетка карточек */}
-      <motion.div
+      <m.div
         layout
         variants={staggerContainer}
         initial="hidden"
@@ -329,7 +329,7 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
             />
           ))}
         </AnimatePresence>
-      </motion.div>
+      </m.div>
 
       {visible.length === 0 && (
         <p className="mt-6 border border-dashed border-zinc-300 px-6 py-10 text-center font-mono text-xs uppercase tracking-[0.14em] text-zinc-500">

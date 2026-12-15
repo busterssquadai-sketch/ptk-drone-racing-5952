@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -90,14 +90,14 @@ function GuideDigest({ article }: { article: Article }) {
 
         {digest.numbered && digest.numbered.length > 0 && (
           <div>
-            <div className="label-mono mb-2 flex items-center gap-1.5 text-zinc-400">
-              <ListOrdered className="size-3.5 text-orange-600" aria-hidden />
+            <div className="label-mono mb-2 flex items-center gap-1.5 text-zinc-600">
+              <ListOrdered className="size-3.5 text-orange-700" aria-hidden />
               Этапы
             </div>
             <ol className="grid gap-1.5">
               {digest.numbered.map((t, i) => (
                 <li key={`${t}-${i}`} className="flex items-start gap-2.5 text-[13px] leading-snug text-zinc-700">
-                  <span className="num mt-px inline-flex size-5 shrink-0 items-center justify-center border border-zinc-300 bg-white text-[10px] font-bold text-orange-600">
+                  <span className="num mt-px inline-flex size-5 shrink-0 items-center justify-center border border-zinc-300 bg-white text-[10px] font-bold text-orange-700">
                     {i + 1}
                   </span>
                   {t}
@@ -124,10 +124,10 @@ function GuideDigest({ article }: { article: Article }) {
           <div className="border border-zinc-200 bg-[#fafafa] p-3.5">
             <div className="label-mono flex items-center justify-between gap-2 text-zinc-500">
               <span className="flex items-center gap-1.5">
-                <ListChecks className="size-3.5 text-orange-600" aria-hidden />
+                <ListChecks className="size-3.5 text-orange-700" aria-hidden />
                 {digest.checklist.title}
               </span>
-              <span className="num text-zinc-400">{String(digest.checklist.items.length).padStart(2, "0")}</span>
+              <span className="num text-zinc-600">{String(digest.checklist.items.length).padStart(2, "0")}</span>
             </div>
             <ul className="mt-2.5 grid gap-1.5" aria-label="Пункты чек-листа (статичный просмотр)">
               {digest.checklist.items.map((item, i) => (
@@ -137,7 +137,7 @@ function GuideDigest({ article }: { article: Article }) {
                 </li>
               ))}
             </ul>
-            <p className="mt-2.5 border-t border-dashed border-zinc-200 pt-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-zinc-400">
+            <p className="mt-2.5 border-t border-dashed border-zinc-200 pt-2 font-mono text-[9.5px] uppercase tracking-[0.12em] text-zinc-600">
               Отмечать пункты можно на странице материала
             </p>
           </div>
@@ -146,7 +146,7 @@ function GuideDigest({ article }: { article: Article }) {
         {digest.table && (
           <div className="border border-zinc-200 bg-white p-3.5">
             <div className="label-mono flex items-center gap-1.5 text-zinc-500">
-              <Table2 className="size-3.5 text-blue-600" aria-hidden />
+              <Table2 className="size-3.5 text-blue-700" aria-hidden />
               Таблица · {digest.table.rows} строк
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -198,7 +198,7 @@ export function GuideAccordionItem({
   const buttonId = `guide-trigger-${article.id}`;
 
   return (
-    <motion.article
+    <m.article
       layout="position"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -231,8 +231,8 @@ export function GuideAccordionItem({
             className={cn(
               "num mt-0.5 hidden shrink-0 items-center justify-center border px-2 py-1 text-[11px] font-bold sm:inline-flex",
               open
-                ? "border-orange-500 bg-orange-500 text-white"
-                : "border-zinc-200 bg-zinc-50 text-zinc-400",
+                ? "border-orange-700 bg-orange-700 text-white"
+                : "border-zinc-200 bg-zinc-50 text-zinc-600",
             )}
           >
             {String(index + 1).padStart(2, "0")}
@@ -249,11 +249,11 @@ export function GuideAccordionItem({
               >
                 {article.level}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                 <Clock className="size-3" aria-hidden />
                 {article.readTime} мин
               </span>
-              <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 md:inline">
+              <span className="ml-auto hidden font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600 md:inline">
                 обновлено {formatDateRu(article.updatedAt)}
               </span>
             </span>
@@ -271,24 +271,24 @@ export function GuideAccordionItem({
             className={cn(
               "mt-1 inline-flex size-9 shrink-0 items-center justify-center border transition-colors",
               open
-                ? "border-orange-500 bg-orange-500 text-white"
+                ? "border-orange-700 bg-orange-700 text-white"
                 : "border-zinc-200 bg-white text-zinc-500 group-hover:border-zinc-400 group-hover:text-zinc-900",
             )}
           >
-            <motion.span
+            <m.span
               animate={{ rotate: open ? 180 : 0 }}
               transition={springSnappy}
               className="inline-flex"
             >
               <ChevronDown className="size-4" />
-            </motion.span>
+            </m.span>
           </span>
         </button>
       </h3>
 
       <AnimatePresence initial={false}>
         {open && (
-          <motion.div
+          <m.div
             key="panel"
             id={panelId}
             role="region"
@@ -325,9 +325,9 @@ export function GuideAccordionItem({
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.article>
+    </m.article>
   );
 }

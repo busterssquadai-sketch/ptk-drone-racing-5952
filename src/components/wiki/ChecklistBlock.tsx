@@ -1,13 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check, ListChecks, RotateCcw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
+/** Версия схемы ключей localStorage (смена формата = безопасный сброс) */
+export const CHECKLIST_STORAGE_VERSION = "v1";
+
 interface ChecklistBlockProps {
   items: string[];
-  /** Уникальный ключ для сохранения прогресса в localStorage */
+  /** Базовый ключ (articleId + индекс блока); версия добавляется здесь */
   storageKey: string;
 }
 
@@ -15,7 +18,8 @@ interface ChecklistBlockProps {
  * Интерактивный чек-лист: отметки сохраняются в localStorage,
  * сверху — индикатор прогресса. Работает и как «распечатай и отметь».
  */
-export function ChecklistBlock({ items, storageKey }: ChecklistBlockProps) {
+export function ChecklistBlock({ items, storageKey: baseKey }: ChecklistBlockProps) {
+  const storageKey = `ptk5952:checklist:${CHECKLIST_STORAGE_VERSION}:${baseKey}`;
   const [checked, setChecked] = useState<boolean[]>(() => items.map(() => false));
   const [hydrated, setHydrated] = useState(false);
 
@@ -75,7 +79,7 @@ export function ChecklistBlock({ items, storageKey }: ChecklistBlockProps) {
       {/* Шапка чек-листа */}
       <div className="flex items-center justify-between gap-3 border-b border-zinc-200 bg-[#fafafa] px-4 py-2.5">
         <span className="flex items-center gap-2 font-mono text-[10.5px] font-semibold uppercase tracking-[0.14em] text-zinc-700">
-          <ListChecks className={cn("size-4", complete ? "text-emerald-600" : "text-orange-600")} aria-hidden />
+          <ListChecks className={cn("size-4", complete ? "text-emerald-700" : "text-orange-700")} aria-hidden />
           Чек-лист
           <span className="text-zinc-300">/</span>
           <span className={cn("num", complete ? "text-emerald-700" : "text-orange-700")}>
@@ -94,8 +98,16 @@ export function ChecklistBlock({ items, storageKey }: ChecklistBlockProps) {
       </div>
 
       {/* Прогресс */}
-      <div className="h-1.5 w-full bg-zinc-100">
-        <motion.div
+      <div
+        role="progressbar"
+        aria-label="Прогресс чек-листа"
+        aria-valuemin={0}
+        aria-valuemax={total}
+        aria-valuenow={done}
+        aria-valuetext={`${done} из ${total}`}
+        className="h-1.5 w-full bg-zinc-100"
+      >
+        <m.div
           className={cn("h-full", complete ? "bg-emerald-500" : "bg-orange-500")}
           initial={false}
           animate={{ width: `${percent}%` }}

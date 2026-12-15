@@ -22,7 +22,7 @@ export function MediaPreview() {
           eyebrow="Медиа"
           title={
             <>
-              Скорость <span className="text-orange-600">в кадре</span>
+              Скорость <span className="text-orange-700">в кадре</span>
             </>
           }
           description="Записи соревнований, разборы полётов и фото из пит-зоны. Видео — через адаптивные эмбеды YouTube и VK."
@@ -55,10 +55,10 @@ export function MediaPreview() {
                   className="absolute inset-0 bg-[linear-gradient(180deg,rgba(250,250,250,0.15),rgba(24,24,27,0.35))]"
                 />
                 <span className="absolute left-4 top-4 osd-pill border-zinc-900/30 bg-white/95 text-zinc-900">
-                  <Clapperboard className="size-3 text-orange-600" />
+                  <Clapperboard className="size-3 text-orange-700" />
                   {lead.platform === "youtube" ? "YouTube" : "VK Видео"} · {lead.category}
                 </span>
-                <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-orange-500 text-white shadow-[0_18px_40px_-12px_rgba(234,88,12,0.8)] transition-transform duration-300 group-hover:scale-110">
+                <span className="absolute left-1/2 top-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-white bg-orange-700 text-white shadow-[0_18px_40px_-12px_rgba(194,65,12,0.8)] transition-transform duration-300 group-hover:scale-110">
                   <Play className="ml-0.5 size-6 fill-current" aria-hidden />
                 </span>
               </div>
@@ -69,7 +69,7 @@ export function MediaPreview() {
                 <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-zinc-600">{lead.description}</p>
                 <div className="mt-4 flex items-center justify-between border-t border-zinc-200 pt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
                   <span>{lead.author}</span>
-                  <span className="text-orange-600 group-hover:text-orange-700">Смотреть →</span>
+                  <span className="text-orange-700 group-hover:text-orange-700">Смотреть →</span>
                 </div>
               </div>
             </Link>
@@ -102,7 +102,7 @@ export function MediaPreview() {
               </div>
               <div className="flex items-center justify-between border border-zinc-200 bg-[#f4f4f5] px-4 py-3">
                 <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-700">
-                  <Images className="size-3.5 text-orange-600" aria-hidden />
+                  <Images className="size-3.5 text-orange-700" aria-hidden />
                   {photos.length} фото · {videos.length} видео
                 </span>
                 <Tag variant="cobalt">YouTube + VK</Tag>

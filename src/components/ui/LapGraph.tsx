@@ -131,13 +131,22 @@ export function DroneBlueprint({
   );
 }
 
+/** Количество ворот эталонной трассы полигона (источник правды для UI) */
+export const TRACK_GATES = 5;
+
 /** Статичная трасса с воротами (вид сверху) */
 export function TrackDiagram({
   accent = "orange",
   className,
+  lapTarget,
+  gates = TRACK_GATES,
 }: {
   accent?: "orange" | "cobalt";
   className?: string;
+  /** Эталонное время круга, с (из данных пилотов) */
+  lapTarget?: string;
+  /** Число ворот на схеме */
+  gates?: number;
 }) {
   const a = accent === "orange" ? "#f97316" : "#2563eb";
   return (
@@ -182,12 +191,14 @@ export function TrackDiagram({
 
       {/* Ворота */}
       {[
-        { x: 180, y: 76, n: "G1", rot: 0 },
-        { x: 312, y: 160, n: "G2", rot: 90 },
-        { x: 430, y: 254, n: "G3", rot: 0 },
-        { x: 548, y: 150, n: "G4", rot: 90 },
-        { x: 476, y: 84, n: "G5", rot: 0 },
-      ].map((g) => (
+        { x: 186, y: 76, n: "G1", rot: 0 },
+        { x: 312, y: 158, n: "G2", rot: 90 },
+        { x: 420, y: 254, n: "G3", rot: 0 },
+        { x: 546, y: 168, n: "G4", rot: 90 },
+        { x: 422, y: 84, n: "G5", rot: 0 },
+      ]
+        .slice(0, Math.max(1, Math.min(gates, 5)))
+        .map((g) => (
         <g key={g.n} transform={`translate(${g.x} ${g.y}) rotate(${g.rot})`}>
           <rect x="-3.5" y="-22" width="7" height="7" fill={a} />
           <rect x="-3.5" y="15" width="7" height="7" fill={a} />
@@ -199,8 +210,14 @@ export function TrackDiagram({
       ))}
 
       {/* Маркеры-подсказки */}
-      <text x="24" y="30" fontSize="10" fontFamily="monospace" fill="#71717a">ПОЛИГОН ПТК · ЭТАЛОННАЯ ТРАССА · 5 ВОРОТ</text>
-      <text x="616" y="30" fontSize="10" textAnchor="end" fontFamily="monospace" fill="#a1a1aa">LAP TARGET · 17.84 s</text>
+      <text x="24" y="30" fontSize="10" fontFamily="monospace" fill="#71717a">
+        ПОЛИГОН ПТК · ЭТАЛОННАЯ ТРАССА · {gates} {gates === 1 ? "ВОРОТА" : "ВОРОТ"}
+      </text>
+      {lapTarget && (
+        <text x="616" y="30" fontSize="10" textAnchor="end" fontFamily="monospace" fill="#71717a">
+          LAP TARGET · {lapTarget} s
+        </text>
+      )}
       <path d="M 10 26 V 10 H 26 M 614 10 H 630 V 26 M 630 334 V 350 H 614 M 26 350 H 10 V 334" fill="none" stroke="#52525b" strokeWidth="1.4" />
     </svg>
   );

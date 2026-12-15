@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { easeOutExpo, viewportOnce } from "@/lib/motion";
 
@@ -39,7 +39,7 @@ export function SectionHeading({
         className,
       )}
     >
-      <motion.div
+      <m.div
         className={cn("max-w-3xl", centered && "flex flex-col items-center")}
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export function SectionHeading({
           >
             <span aria-hidden className="h-px w-8 bg-orange-500" />
             <span className="label-mono text-zinc-500">
-              {code && <span className="text-orange-600">{code}</span>}
+              {code && <span className="text-orange-700">{code}</span>}
               {code && eyebrow && <span className="mx-2 text-zinc-300">/</span>}
               {eyebrow}
             </span>
@@ -74,7 +74,7 @@ export function SectionHeading({
             {description}
           </p>
         )}
-      </motion.div>
+      </m.div>
       {aside && <div className="shrink-0">{aside}</div>}
     </div>
   );

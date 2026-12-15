@@ -6,19 +6,19 @@ import { ChecklistBlock } from "./ChecklistBlock";
 const CALLOUT_STYLES = {
   info: {
     box: "border-blue-300 bg-blue-50/70",
-    icon: "text-blue-600",
+    icon: "text-blue-700",
     title: "text-blue-800",
     Icon: Info,
   },
   warning: {
     box: "border-orange-300 bg-orange-50/80",
-    icon: "text-orange-600",
+    icon: "text-orange-700",
     title: "text-orange-800",
     Icon: AlertTriangle,
   },
   danger: {
     box: "border-red-300 bg-red-50/80",
-    icon: "text-red-600",
+    icon: "text-red-700",
     title: "text-red-800",
     Icon: CircleAlert,
   },
@@ -52,11 +52,11 @@ export function ArticleBlocks({ blocks, articleId }: { blocks: Block[]; articleI
             );
 
           case "checklist": {
-            const storageKey = `ptk5952:checklist:${articleId}:${i}`;
+            const storageKey = `${articleId}:${i}`;
             return (
               <figure key={key} className="not-prose">
                 <ChecklistBlock items={block.items} storageKey={storageKey} />
-                <figcaption className="mt-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400">
+                <figcaption className="mt-2 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">
                   <ListChecks className="size-3" aria-hidden />
                   Отметки сохраняются в этом браузере · блок {String(i + 1).padStart(2, "0")}
                 </figcaption>
@@ -71,14 +71,14 @@ export function ArticleBlocks({ blocks, articleId }: { blocks: Block[]; articleI
                   <li key={j} id={`block-${i}-step-${j}`} className="relative flex scroll-mt-28 gap-4 pb-6 pl-6 last:pb-0">
                     <span
                       aria-hidden
-                      className="absolute -left-[15px] top-0 flex size-[30px] items-center justify-center border border-zinc-300 bg-white font-mono text-[11px] font-bold text-orange-600"
+                      className="absolute -left-[15px] top-0 flex size-[30px] items-center justify-center border border-zinc-300 bg-white font-mono text-[11px] font-bold text-orange-700"
                     >
                       {String(j + 1).padStart(2, "0")}
                     </span>
                     <div className="min-w-0 pt-0.5">
-                      <h4 className="font-display text-[15px] font-semibold uppercase tracking-tight text-zinc-900">
+                      <h2 className="font-display text-[15px] font-semibold uppercase tracking-tight text-zinc-900">
                         {step.title}
-                      </h4>
+                      </h2>
                       <p className="mt-1.5 text-[14.5px] leading-relaxed text-zinc-600">{step.text}</p>
                     </div>
                   </li>
@@ -152,8 +152,8 @@ export function ArticleBlocks({ blocks, articleId }: { blocks: Block[]; articleI
         }
       })}
 
-      <div className="flex items-center gap-2 border-t border-zinc-200 pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">
-        <CheckCircle2 className="size-3.5 text-emerald-600" aria-hidden />
+      <div className="flex items-center gap-2 border-t border-zinc-200 pt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-600">
+        <CheckCircle2 className="size-3.5 text-emerald-700" aria-hidden />
         Конец материала · ПТК 5952 · база знаний
       </div>
     </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
+import { AnimatePresence, m } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import type { PhotoItem } from "@/lib/types";
 import { cn, formatDateRu } from "@/lib/utils";
@@ -28,13 +29,40 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
     [photos.length],
   );
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (active === null) return;
     lastFocused.current = document.activeElement as HTMLElement | null;
+    const getFocusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ) ?? [],
+      ).filter((el) => el.offsetParent !== null);
+
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
       if (e.key === "ArrowRight") step(1);
       if (e.key === "ArrowLeft") step(-1);
+      // Focus trap: Tab и Shift+Tab не выходят за пределы окна просмотра
+      if (e.key === "Tab") {
+        const items = getFocusables();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        const activeEl = document.activeElement as HTMLElement | null;
+        if (e.shiftKey && (activeEl === first || !dialogRef.current?.contains(activeEl))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && activeEl === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -57,7 +85,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
         {photos.map((photo, i) => {
           const featured = i === 0;
           return (
-            <motion.li
+            <m.li
               key={photo.id}
               layout
               initial={{ opacity: 0, y: 16 }}
@@ -69,17 +97,16 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
               <button
                 type="button"
                 onClick={() => setActive(i)}
-                aria-label={`Открыть фото: ${photo.caption}`}
                 className="group relative block size-full overflow-hidden border border-zinc-200 bg-[#f4f4f5] text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_26px_50px_-34px_rgba(24,24,27,0.5)]"
               >
                 {/* Фото: фиксированная пропорция ячейки */}
                 <span className={cn("relative block w-full overflow-hidden", featured ? "aspect-[16/10]" : "aspect-[4/3]")}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={photo.src}
                     alt={photo.alt}
-                    loading="lazy"
-                    className="size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                    fill
+                    sizes="(max-width: 640px) 60vw, (max-width: 1024px) 40vw, 30vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
                   <span
                     aria-hidden
@@ -104,7 +131,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   </span>
                 </span>
               </button>
-            </motion.li>
+            </m.li>
           );
         })}
       </ul>
@@ -112,10 +139,11 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
       {/* Модальный просмотр */}
       <AnimatePresence>
         {current && active !== null && (
-          <motion.div
+          <m.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={`Фото ${active + 1} из ${photos.length}: ${current.caption}`}
+            aria-label={`Плейт ${active + 1} из ${photos.length}: ${current.caption}`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -129,7 +157,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
               onClick={close}
             />
 
-            <motion.figure
+            <m.figure
               initial={{ opacity: 0, y: 18, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -139,7 +167,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
               {/* Верхняя панель */}
               <div className="flex items-center justify-between gap-3 border-b border-zinc-200 bg-[#fafafa] px-4 py-2.5">
                 <span className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">
-                  <span className="num text-orange-600">
+                  <span className="num text-orange-700">
                     {String(active + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
                   </span>
                   <span className="text-zinc-300">|</span>
@@ -150,7 +178,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   type="button"
                   onClick={close}
                   aria-label="Закрыть просмотр"
-                  className="inline-flex size-9 items-center justify-center border border-zinc-300 bg-white text-zinc-700 transition-colors hover:border-orange-500 hover:text-orange-600"
+                  className="inline-flex size-11 items-center justify-center border border-zinc-300 bg-white text-zinc-700 transition-colors hover:border-orange-600 hover:text-orange-700"
                 >
                   <X className="size-4" />
                 </button>
@@ -159,7 +187,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
               {/* Кадр */}
               <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-[#f4f4f5]">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.img
+                  <m.img
                     key={current.id}
                     src={current.src}
                     alt={current.alt}
@@ -176,7 +204,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   type="button"
                   onClick={() => step(-1)}
                   aria-label="Предыдущее фото"
-                  className="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center border border-zinc-300 bg-white/95 text-zinc-800 shadow-sm transition-colors hover:border-orange-500 hover:text-orange-600"
+                  className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center border border-zinc-300 bg-white/95 text-zinc-800 shadow-sm transition-colors hover:border-orange-600 hover:text-orange-700"
                 >
                   <ChevronLeft className="size-5" />
                 </button>
@@ -184,7 +212,7 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   type="button"
                   onClick={() => step(1)}
                   aria-label="Следующее фото"
-                  className="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 items-center justify-center border border-zinc-300 bg-white/95 text-zinc-800 shadow-sm transition-colors hover:border-orange-500 hover:text-orange-600"
+                  className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 items-center justify-center border border-zinc-300 bg-white/95 text-zinc-800 shadow-sm transition-colors hover:border-orange-600 hover:text-orange-700"
                 >
                   <ChevronRight className="size-5" />
                 </button>
@@ -200,9 +228,12 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                   <span className="text-zinc-300">/</span>
                   <span>{current.credit}</span>
                 </p>
+                <p className="mt-1.5 hidden font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600 sm:block">
+                  ← → — листать · Esc — закрыть · Tab — внутри окна
+                </p>
               </figcaption>
-            </motion.figure>
-          </motion.div>
+            </m.figure>
+          </m.div>
         )}
       </AnimatePresence>
     </>

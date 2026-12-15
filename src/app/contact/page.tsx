@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
   ArrowUpRight,
   Bot,
@@ -18,12 +19,16 @@ import { OsdFrame } from "@/components/ui/OsdFrame";
 import { StatusDot } from "@/components/ui/Tag";
 import { EXTERNAL_LINKS, SITE } from "@/lib/site";
 import { buttonClass } from "@/components/ui/Button";
+import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Контакты",
   description:
     "Свяжитесь с командой гонок дронов ПТК 5952: форма заявки в команду, Telegram, VK, почта и адрес. Приём в команду открыт — опыт не обязателен.",
-};
+  path: "/contact",
+  og: "contact",
+});
 
 const LINK_ICONS: Record<string, typeof Send> = {
   bot: Bot,
@@ -36,8 +41,8 @@ const LINK_ICONS: Record<string, typeof Send> = {
 };
 
 const STEPS = [
-  { n: "01", title: "Заявка", text: "Заполняешь форму — она приходит нам в Telegram за пару секунд." },
-  { n: "02", title: "Ответ", text: "В течение 1–2 дней пишем на указанный контакт и отвечаем на вопросы." },
+  { n: "01", title: "Заявка принята", text: "Форма уходит в Telegram команды за пару секунд — видишь экран «Принято»." },
+  { n: "02", title: "Ответ в Telegram / на контакт", text: "В течение 1–2 дней пишем на указанный контакт и отвечаем на вопросы." },
   { n: "03", title: "Сбор", text: "Приходишь на ближайший общий сбор: знакомимся, показываем борта и мастерскую." },
   { n: "04", title: "Первый полёт", text: "Симулятор → whoop в помещении → первый круг на трассе под присмотром инструктора." },
 ];
@@ -47,12 +52,18 @@ export default function ContactPage() {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Главная", path: "/" },
+          { name: "Контакты", path: "/contact" },
+        ])}
+      />
       <PageHero
         code="05"
         eyebrow="Контакты"
         title={
           <>
-            Выходи <span className="text-orange-600">на связь</span>
+            Выходи <span className="text-orange-700">на связь</span>
           </>
         }
         description="Хочешь в команду, есть вопрос по материалам базы знаний или приглашение на соревнования — напиши нам. Форма заявки уходит в Telegram команды через бота @ptk5952dronebot."
@@ -73,7 +84,7 @@ export default function ContactPage() {
             </div>
             <ul className="mt-4 space-y-2.5 font-mono text-[11.5px] text-zinc-700">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden />
+                <MapPin className="mt-0.5 size-4 shrink-0 text-orange-700" aria-hidden />
                 <span>
                   {SITE.city}
                   <br />
@@ -81,7 +92,7 @@ export default function ContactPage() {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Users className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden />
+                <Users className="mt-0.5 size-4 shrink-0 text-orange-700" aria-hidden />
                 <span>
                   Группа {SITE.group} · КСИК
                   <br />
@@ -89,7 +100,7 @@ export default function ContactPage() {
                 </span>
               </li>
               <li className="flex items-start gap-2.5">
-                <Radio className="mt-0.5 size-4 shrink-0 text-orange-600" aria-hidden />
+                <Radio className="mt-0.5 size-4 shrink-0 text-orange-700" aria-hidden />
                 <span>
                   Сборы: по договорённости
                   <br />
@@ -118,7 +129,7 @@ export default function ContactPage() {
             <div className="mb-6 flex items-center gap-3">
               <span aria-hidden className="h-px w-8 bg-orange-500" />
               <span className="label-mono text-zinc-500">
-                <span className="text-orange-600">01</span> / Заявка в команду
+                <span className="text-orange-700">01</span> / Заявка в команду
               </span>
             </div>
             <ContactForm />
@@ -129,7 +140,7 @@ export default function ContactPage() {
             <div className="mb-6 flex items-center gap-3">
               <span aria-hidden className="h-px w-8 bg-blue-600" />
               <span className="label-mono text-zinc-500">
-                <span className="text-blue-600">02</span> / Ссылки и площадки
+                <span className="text-blue-700">02</span> / Ссылки и площадки
               </span>
             </div>
 
@@ -146,7 +157,7 @@ export default function ContactPage() {
                       className="group flex items-center justify-between gap-4 border border-zinc-200 bg-white px-4 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:shadow-[0_22px_44px_-36px_rgba(24,24,27,0.45)]"
                     >
                       <span className="flex min-w-0 items-center gap-3.5">
-                        <span className="flex size-10 shrink-0 items-center justify-center border border-zinc-200 bg-[#fafafa] text-zinc-700 transition-colors group-hover:border-orange-300 group-hover:bg-orange-50 group-hover:text-orange-600">
+                        <span className="flex size-10 shrink-0 items-center justify-center border border-zinc-200 bg-[#fafafa] text-zinc-700 transition-colors group-hover:border-orange-300 group-hover:bg-orange-50 group-hover:text-orange-700">
                           <Icon className="size-4.5" aria-hidden />
                         </span>
                         <span className="min-w-0">
@@ -163,7 +174,7 @@ export default function ContactPage() {
                       </span>
                       <ArrowUpRight
                         aria-hidden
-                        className="size-4 shrink-0 text-zinc-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-600"
+                        className="size-4 shrink-0 text-zinc-600 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-700"
                       />
                     </a>
                   </Reveal>
@@ -171,16 +182,16 @@ export default function ContactPage() {
               })}
             </div>
 
-            {/* Мини-блок: что дальше */}
-            <div className="relative mt-6 border border-zinc-200 bg-[#f4f4f5] p-5">
-              <p className="label-mono flex items-center gap-2 text-zinc-600">
-                <Clock className="size-3.5 text-orange-600" aria-hidden />
-                Что будет после заявки
+            {/* Мини-блок: что будет после отправки */}
+            <div id="after-submit" className="relative mt-6 scroll-mt-28 border border-zinc-200 bg-[#f4f4f5] p-5">
+              <p className="label-mono flex items-center gap-2 text-zinc-700">
+                <Clock className="size-3.5 text-orange-700" aria-hidden />
+                Что будет после отправки
               </p>
               <ol className="mt-4 space-y-3.5">
                 {STEPS.map((s) => (
                   <li key={s.n} className="flex gap-3">
-                    <span className="num mt-0.5 shrink-0 text-[11px] font-bold text-orange-600">{s.n}</span>
+                    <span className="num mt-0.5 shrink-0 text-[11px] font-bold text-orange-700">{s.n}</span>
                     <span>
                       <span className="block font-display text-[13px] font-semibold uppercase tracking-tight text-zinc-900">
                         {s.title}
@@ -190,33 +201,57 @@ export default function ContactPage() {
                   </li>
                 ))}
               </ol>
-              {telegram && (
+              <div className="mt-4 border-t border-zinc-200 pt-3.5">
                 <a
-                  href={telegram.href}
+                  href={`https://t.me/${SITE.telegramBot}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={buttonClass("outline", "sm", "mt-5 w-full")}
+                  className={buttonClass("outline", "sm", "w-full")}
                 >
                   <Send className="size-3.5" aria-hidden />
-                  Написать напрямую в Telegram
+                  Бот команды @{SITE.telegramBot}
                 </a>
-              )}
+                {telegram && (
+                  <a
+                    href={telegram.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2 inline-flex w-full items-center justify-center gap-1.5 px-2 py-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-600 underline-offset-4 transition-colors hover:text-orange-700 hover:underline"
+                  >
+                    Написать напрямую в Telegram
+                    <ArrowUpRight className="size-3.5" aria-hidden />
+                  </a>
+                )}
+                <p className="mt-2 text-[11.5px] leading-relaxed text-zinc-600">
+                  Как обрабатываются данные из формы — на странице{" "}
+                  <Link
+                    href="/privacy"
+                    className="font-medium text-blue-700 underline underline-offset-2 hover:text-blue-800"
+                  >
+                    «Политика данных»
+                  </Link>
+                  .
+                </p>
+              </div>
             </div>
           </aside>
         </div>
       </section>
 
       {/* Техническая сноска */}
-      <section className="border-t border-zinc-200 bg-white py-10">
+      <section data-print="hide" className="border-t border-zinc-200 bg-white py-10">
         <div className="container-x">
           <div className="relative border border-dashed border-zinc-300 px-5 py-4">
-            <p className="label-mono text-zinc-500">Для разработчиков · API</p>
+            <p className="label-mono text-zinc-600">Для разработчиков · API</p>
             <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-600">
-              Форма отправляет <code className="font-mono text-zinc-900">POST /api/contact</code> с
-              JSON-телом <code className="font-mono text-zinc-900">{"{ name, group, experience, direction, contact, message, website, startedAt }"}</code>.
-              Route Handler валидирует данные схемой Zod, проверяет honeypot-поле{" "}
-              <code className="font-mono text-zinc-900">website</code> и отправляет уведомление через
-              Telegram Bot API от имени бота{" "}
+              Форма отправляет{" "}
+              <code className="font-mono text-zinc-900">POST /api/contact</code> с JSON-телом{" "}
+              <code className="font-mono text-zinc-900">
+                {"{ name, group, experience, direction, contact, message, consent, website, startedAt }"}
+              </code>
+              . Route Handler валидирует данные схемой Zod (лимиты длины, нормализация строк), проверяет
+              honeypot-поле <code className="font-mono text-zinc-900">website</code>, ограничивает частоту
+              запросов по хэшу IP и отправляет уведомление через Telegram Bot API от имени бота{" "}
               <a
                 href={`https://t.me/${SITE.telegramBot}`}
                 target="_blank"
@@ -226,10 +261,11 @@ export default function ContactPage() {
                 @{SITE.telegramBot}
               </a>{" "}
               (<code className="font-mono text-zinc-900">TELEGRAM_BOT_TOKEN</code>,{" "}
-              <code className="font-mono text-zinc-900">TELEGRAM_CHAT_ID</code>). Проверить
-              связку с ботом без отправки заявки можно через{" "}
-              <code className="font-mono text-zinc-900">GET /api/contact</code> — он возвращает
-              статус токена и чата.
+              <code className="font-mono text-zinc-900">TELEGRAM_CHAT_ID</code>). Диагностика{" "}
+              <code className="font-mono text-zinc-900">GET /api/contact</code> в production закрыта и
+              доступна только с заголовком{" "}
+              <code className="font-mono text-zinc-900">Authorization: Bearer &lt;ADMIN_DIAG_TOKEN&gt;</code>
+              . Данные из формы не логируются; IP хранится только как sha256-хэш с солью.
             </p>
           </div>
         </div>

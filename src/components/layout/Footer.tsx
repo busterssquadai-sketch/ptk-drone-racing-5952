@@ -3,11 +3,16 @@ import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 import { EXTERNAL_LINKS, NAV_ITEMS, SITE } from "@/lib/site";
 import { Logo } from "./Logo";
 import { StatusDot } from "@/components/ui/Tag";
+import { getDataUpdatedAt, isDemoData } from "@/lib/data";
 
 export function Footer() {
   // Год берём из даты сборки (детерминированно для статического рендера
   // в режиме Cache Components — без обращения к «живым» Date() во время пререндера).
   const year = 2026;
+  // «BUILD 26.12» заменён на реальную дату обновления данных из src/data/*.json
+  const updated = getDataUpdatedAt();
+  const buildLabel = updated.split("-").reverse().slice(0, 2).join(".");
+  const demo = isDemoData();
 
   return (
     <footer className="relative mt-auto border-t border-zinc-200 bg-white">
@@ -22,30 +27,36 @@ export function Footer() {
             Студенческая команда гонок дронов Политехнического колледжа НовГУ. Проектируем, собираем и
             пилотируем FPV-борты, выступаем на соревнованиях и учим новичков.
           </p>
+          {demo && (
+            <p className="mt-3 max-w-sm border-l-2 border-zinc-300 pl-3 text-[12px] leading-relaxed text-zinc-600">
+              Состав, телеметрия и флот на портале — демонстрационный концепт команды 5952 для
+              наполнения реальными данными; фото-плейты — иллюстративные OSD-схемы.
+            </p>
+          )}
           <dl className="mt-6 grid gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-zinc-600">
             <div className="flex items-start gap-2">
-              <dt aria-hidden className="mt-0.5 text-orange-600">
-                <MapPin className="size-3.5" />
-              </dt>
-              <dd>
-                {SITE.city} · {SITE.college}
+              <dt className="sr-only">Город и колледж</dt>
+              <dd className="flex items-start gap-2">
+                <MapPin aria-hidden className="mt-0.5 size-3.5 shrink-0 text-orange-700" />
+                <span>
+                  {SITE.city} · {SITE.college}
+                </span>
               </dd>
             </div>
             <div className="flex items-start gap-2">
-              <dt aria-hidden className="mt-0.5 text-orange-600">
-                <Mail className="size-3.5" />
-              </dt>
-              <dd>
+              <dt className="sr-only">Почта команды</dt>
+              <dd className="flex items-start gap-2">
+                <Mail aria-hidden className="mt-0.5 size-3.5 shrink-0 text-orange-700" />
                 <a href={`mailto:${SITE.email}`} className="underline-offset-4 hover:text-orange-700 hover:underline">
                   {SITE.email}
                 </a>
               </dd>
             </div>
-            <div className="flex items-center gap-2 normal-case tracking-normal text-zinc-500">
-              <StatusDot tone="orange" />
-              <span>Приём в команду открыт — сезон 2026/27</span>
-            </div>
           </dl>
+          <p className="mt-4 flex items-center gap-2 font-mono text-[11px] tracking-[0.06em] text-zinc-600">
+            <StatusDot tone="orange" />
+            Приём в команду открыт — сезон 2026/27
+          </p>
         </div>
 
         {/* Разделы */}
@@ -58,7 +69,7 @@ export function Footer() {
                   href={item.href}
                   className="group inline-flex items-center gap-2 text-sm text-zinc-700 transition-colors hover:text-orange-700"
                 >
-                  <span className="font-mono text-[10px] text-zinc-400 group-hover:text-orange-500">
+                  <span className="font-mono text-[10px] text-zinc-600 group-hover:text-orange-700">
                     {item.code}
                   </span>
                   {item.label}
@@ -88,7 +99,7 @@ export function Footer() {
                   </span>
                   <ArrowUpRight
                     aria-hidden
-                    className="size-4 shrink-0 text-zinc-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-600"
+                    className="size-4 shrink-0 text-zinc-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-orange-700"
                   />
                 </a>
               </li>
@@ -104,11 +115,15 @@ export function Footer() {
             © {year} {SITE.name} · {SITE.department}
           </span>
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="underline-offset-4 hover:text-orange-700 hover:underline">
+              Политика данных
+            </Link>
+            <span aria-hidden className="text-zinc-300">/</span>
             <span>CH 5.8 ГГц</span>
-            <span className="text-zinc-300">/</span>
+            <span aria-hidden className="text-zinc-300">/</span>
             <span>ELRS 2.4 ГГц</span>
-            <span className="text-zinc-300">/</span>
-            <span className="text-zinc-700">BUILD 26.12</span>
+            <span aria-hidden className="text-zinc-300">/</span>
+            <span className="text-zinc-700">ДАННЫЕ {buildLabel}</span>
           </span>
         </div>
       </div>

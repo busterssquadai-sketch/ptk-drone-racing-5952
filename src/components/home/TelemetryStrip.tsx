@@ -21,7 +21,7 @@ const TILES: Tile[] = [
     icon: Activity,
     tone: "orange",
     delay: 0,
-    content: (s) => <Counter value={s.totalHours} suffix=" ч" className="text-orange-600" />,
+    content: (s) => <Counter value={s.totalHours} suffix=" ч" className="text-orange-700" />,
     foot: "симулятор + реальные полёты",
   },
   {
@@ -33,8 +33,8 @@ const TILES: Tile[] = [
     content: (s) => (
       <>
         <Counter value={s.drones} pad={2} className="text-zinc-900" />
-        <span className="text-zinc-400"> / </span>
-        <span className="text-emerald-600">
+        <span className="text-zinc-600"> / </span>
+        <span className="text-emerald-700">
           <Counter value={s.activeDrones} pad={2} />
         </span>
       </>
@@ -47,7 +47,7 @@ const TILES: Tile[] = [
     icon: Layers,
     tone: "cobalt",
     delay: 0.16,
-    content: (s) => <Counter value={s.classes} pad={2} className="text-blue-600" />,
+    content: (s) => <Counter value={s.classes} pad={2} className="text-blue-700" />,
     foot: "Whoop · 3.5\" · 5\" Race",
   },
   {
@@ -67,10 +67,10 @@ const TILES: Tile[] = [
     delay: 0.32,
     content: (s) => (
       <>
-        <span className="text-orange-600">
+        <span className="text-orange-700">
           <Counter value={s.wins} pad={2} />
         </span>
-        <span className="text-zinc-400"> / </span>
+        <span className="text-zinc-600"> / </span>
         <span className="text-zinc-900">
           <Counter value={s.podiums} pad={2} />
         </span>
@@ -84,12 +84,13 @@ const TILES: Tile[] = [
     icon: Timer,
     tone: "cobalt",
     delay: 0.4,
-    content: () => (
-      <span className="text-blue-600">
-        17.84<span className="ml-1 font-mono text-[0.5em] font-medium text-zinc-400">с</span>
+    content: (s) => (
+      <span className="text-blue-700">
+        {s.bestLap}
+        <span className="ml-1 font-mono text-[0.5em] font-medium text-zinc-600">с</span>
       </span>
     ),
-    foot: "эталонная трасса полигона ПТК",
+    foot: "лучший круг по логам пилотов",
   },
 ];
 
@@ -103,12 +104,12 @@ export function TelemetryStrip() {
         {/* Заголовок полосы */}
         <div className="mb-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-zinc-500">
-            <span className="text-orange-600">TLM</span>
+            <span className="text-orange-700">TLM</span>
             <span aria-hidden className="h-px w-8 bg-zinc-300" />
             <span>Телеметрия команды · live-сводка</span>
           </div>
           <div className="hidden items-center gap-3 sm:flex">
-            <span className="label-mono text-zinc-400">SIGNAL</span>
+            <span className="label-mono text-zinc-600">SIGNAL</span>
             <Sparkline seed={3} width={120} height={22} tone="orange" className="w-[120px]" />
           </div>
         </div>
@@ -118,9 +119,9 @@ export function TelemetryStrip() {
             const Icon = tile.icon;
             const valueColor =
               tile.tone === "orange"
-                ? "text-orange-600"
+                ? "text-orange-700"
                 : tile.tone === "cobalt"
-                  ? "text-blue-600"
+                  ? "text-blue-700"
                   : "text-zinc-900";
             return (
               <div
@@ -129,10 +130,10 @@ export function TelemetryStrip() {
               >
                 {/* Верхняя строка: код + иконка */}
                 <div className="flex items-center justify-between">
-                  <span className="label-mono text-zinc-400 transition-colors group-hover:text-orange-600">
+                  <span className="label-mono text-zinc-600 transition-colors group-hover:text-orange-700">
                     {tile.code}
                   </span>
-                  <Icon className="size-4 text-zinc-400 transition-colors group-hover:text-zinc-800" aria-hidden />
+                  <Icon className="size-4 text-zinc-600 transition-colors group-hover:text-zinc-800" aria-hidden />
                 </div>
                 {/* Значение */}
                 <div className={`num text-[28px] font-bold leading-none sm:text-[32px] ${valueColor}`}>

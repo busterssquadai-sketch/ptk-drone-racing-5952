@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, CalendarDays, UserRound } from "lucide-react";
 import { ArticleBlocks } from "@/components/wiki/ArticleBlocks";
+import { ArticleTools } from "@/components/wiki/ArticleTools";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { Tag } from "@/components/ui/Tag";
 import { Reveal } from "@/components/ui/Reveal";
 import { buttonClass } from "@/components/ui/Button";
 import { getArticle, getArticles, ARTICLE_CATEGORY_LABELS } from "@/lib/data";
+import { pageMetadata, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { cn, formatDateRu } from "@/lib/utils";
 
 /**
@@ -29,11 +32,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticle(slug);
   if (!article) return { title: "Материал не найден" };
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
+    path: `/wiki/${article.slug}`,
     keywords: article.tags,
-  };
+    og: `article-${article.slug}`,
+    article: {
+      publishedTime: article.publishedAt ?? article.updatedAt,
+      modifiedTime: article.updatedAt,
+      section: ARTICLE_CATEGORY_LABELS[article.category],
+      tags: article.tags,
+    },
+  });
 }
 
 export default async function ArticlePage({ params }: Props) {
@@ -59,8 +70,26 @@ export default async function ArticlePage({ params }: Props) {
     }
   });
 
+  const breadcrumbs = [
+    { name: "Главная", path: "/" },
+    { name: "База знаний", path: "/wiki" },
+    { name: article.title, path: `/wiki/${article.slug}` },
+  ];
+
   return (
     <article className="relative">
+      <JsonLd
+        data={articleJsonLd({
+          slug: article.slug,
+          title: article.title,
+          excerpt: article.excerpt,
+          updatedAt: article.updatedAt,
+          readTime: article.readTime,
+          tags: article.tags,
+          categoryLabel: ARTICLE_CATEGORY_LABELS[article.category],
+        })}
+      />
+      <JsonLd data={breadcrumbJsonLd(breadcrumbs)} />
       {/* Шапка статьи */}
       <header className="relative overflow-hidden border-b border-zinc-200 bg-[#fafafa]">
         <div aria-hidden className="absolute inset-0 bg-blueprint mask-fade-b opacity-80" />
@@ -77,11 +106,11 @@ export default async function ArticlePage({ params }: Props) {
             <Tag variant="accent">{ARTICLE_CATEGORY_LABELS[article.category]}</Tag>
             <Tag variant="outline">{article.level}</Tag>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
-              <Clock className="size-3.5 text-orange-600" aria-hidden />
+              <Clock className="size-3.5 text-orange-700" aria-hidden />
               {article.readTime} мин чтения
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
-              <CalendarDays className="size-3.5 text-orange-600" aria-hidden />
+              <CalendarDays className="size-3.5 text-orange-700" aria-hidden />
               {formatDateRu(article.updatedAt)}
             </span>
           </div>
@@ -100,6 +129,7 @@ export default async function ArticlePage({ params }: Props) {
               </span>
             ))}
           </div>
+          <ArticleTools title={article.title} />
         </div>
       </header>
 
@@ -111,14 +141,14 @@ export default async function ArticlePage({ params }: Props) {
             <ArticleBlocks blocks={article.blocks} articleId={article.id} />
 
             {/* Навигация по статьям */}
-            <nav aria-label="Соседние материалы" className="mt-12 grid grid-cols-1 gap-3 border-t border-zinc-200 pt-8 sm:grid-cols-2">
+            <nav data-print="hide" aria-label="Соседние материалы" className="mt-12 grid grid-cols-1 gap-3 border-t border-zinc-200 pt-8 sm:grid-cols-2">
               <Link
                 href={`/wiki/${prev.slug}`}
                 className="group flex min-w-0 items-center gap-3 overflow-hidden border border-zinc-200 bg-[#fafafa] p-4 transition-colors hover:border-orange-300 hover:bg-orange-50/50"
               >
-                <ArrowLeft className="size-4 shrink-0 text-zinc-400 transition-transform group-hover:-translate-x-0.5 group-hover:text-orange-600" aria-hidden />
+                <ArrowLeft className="size-4 shrink-0 text-zinc-600 transition-transform group-hover:-translate-x-0.5 group-hover:text-orange-700" aria-hidden />
                 <span className="min-w-0">
-                  <span className="label-mono block text-zinc-400">Предыдущий</span>
+                  <span className="label-mono block text-zinc-600">Предыдущий</span>
                   <span className="mt-1 block truncate font-display text-[13px] font-semibold uppercase tracking-tight text-zinc-900">
                     {prev.title}
                   </span>
@@ -129,18 +159,18 @@ export default async function ArticlePage({ params }: Props) {
                 className="group flex min-w-0 items-center justify-end gap-3 overflow-hidden border border-zinc-200 bg-[#fafafa] p-4 text-right transition-colors hover:border-orange-300 hover:bg-orange-50/50"
               >
                 <span className="min-w-0">
-                  <span className="label-mono block text-zinc-400">Следующий</span>
+                  <span className="label-mono block text-zinc-600">Следующий</span>
                   <span className="mt-1 block truncate font-display text-[13px] font-semibold uppercase tracking-tight text-zinc-900">
                     {next.title}
                   </span>
                 </span>
-                <ArrowRight className="size-4 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden />
+                <ArrowRight className="size-4 shrink-0 text-zinc-600 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-700" aria-hidden />
               </Link>
             </nav>
           </div>
 
           {/* Сайдбар */}
-          <aside className="lg:col-span-4">
+          <aside data-print="hide" className="lg:col-span-4">
             <div className="space-y-5 lg:sticky lg:top-28">
               {toc.length > 0 && (
                 <div className="relative lab-card p-5">
@@ -152,7 +182,7 @@ export default async function ArticlePage({ params }: Props) {
                         <span
                           className={cn(
                             "num mt-0.5 shrink-0 text-[10.5px] font-bold",
-                            item.kind === "note" ? "text-blue-600" : "text-orange-600",
+                            item.kind === "note" ? "text-blue-700" : "text-orange-700",
                           )}
                         >
                           {String(i + 1).padStart(2, "0")}
@@ -179,7 +209,7 @@ export default async function ArticlePage({ params }: Props) {
                           <span className="font-display text-[13px] font-semibold uppercase leading-snug tracking-tight text-zinc-800 transition-colors group-hover:text-orange-700">
                             {r.title}
                           </span>
-                          <ArrowRight className="mt-0.5 size-4 shrink-0 text-zinc-300 transition-all group-hover:translate-x-0.5 group-hover:text-orange-600" aria-hidden />
+                          <ArrowRight className="mt-0.5 size-4 shrink-0 text-zinc-300 transition-all group-hover:translate-x-0.5 group-hover:text-orange-700" aria-hidden />
                         </Link>
                       </li>
                     ))}
@@ -203,7 +233,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       </div>
 
-      <Reveal className="border-t border-zinc-200 bg-[#f4f4f5] py-10">
+      <Reveal data-print="hide" className="border-t border-zinc-200 bg-[#f4f4f5] py-10">
         <div className="container-x flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <p className="label-mono text-zinc-500">База знаний 5952</p>

@@ -36,7 +36,7 @@ export function MissionBlock() {
           title={
             <>
               Группа 5952 —<br />
-              <span className="text-orange-600">инженерный экипаж</span> полного цикла
+              <span className="text-orange-700">инженерный экипаж</span> полного цикла
             </>
           }
           description="Мы не делим работу на «полёты» и «всё остальное». Борт рождается в мастерской, настраивается за ноутбуком и только потом летит. Такой цикл даёт то, что не даст ни один симулятор: понимание машины целиком."
@@ -47,8 +47,8 @@ export function MissionBlock() {
           <div className="lg:col-span-7">
             <Reveal className="relative">
               <div className="relative border-l-2 border-orange-500 bg-[#f4f4f5] py-6 pl-6 pr-5 sm:pl-8">
-                <span className="label-mono mb-3 block text-zinc-400">
-                  MANIFEST <span className="mx-1 text-zinc-300">/</span> <span className="text-orange-600">DOC 5952-00</span>
+                <span className="label-mono mb-3 block text-zinc-600">
+                  MANIFEST <span className="mx-1 text-zinc-300">/</span> <span className="text-orange-700">DOC 5952-00</span>
                 </span>
                 <p className="font-display text-xl font-semibold uppercase leading-snug tracking-tight text-zinc-900 sm:text-2xl">
                   «Дрон — это не игрушка с пропеллерами, а инженерная система. Мы относимся к ней
@@ -67,8 +67,8 @@ export function MissionBlock() {
                   <Reveal key={p.code} delay={i * 0.08} className="bg-white">
                     <div className="group flex h-full flex-col gap-3 p-5 transition-colors hover:bg-zinc-50">
                       <div className="flex items-center justify-between">
-                        <span className="label-mono text-zinc-400 group-hover:text-orange-600">{p.code}</span>
-                        <Icon aria-hidden className="size-4 text-zinc-400 group-hover:text-zinc-800" />
+                        <span className="label-mono text-zinc-600 group-hover:text-orange-700">{p.code}</span>
+                        <Icon aria-hidden className="size-4 text-zinc-600 group-hover:text-zinc-800" />
                       </div>
                       <h3 className="font-display text-[15px] font-semibold uppercase leading-tight tracking-tight text-zinc-900">
                         {p.title}
@@ -87,7 +87,7 @@ export function MissionBlock() {
                 {["Пилотирование FPV", "Сборка и пайка", "Схемотехника и питание", "Настройка Betaflight", "Медиа и трансляции"].map(
                   (item) => (
                     <span key={item} className="flex items-center gap-1.5 text-[13px] text-zinc-700">
-                      <Check aria-hidden className="size-3.5 text-orange-600" />
+                      <Check aria-hidden className="size-3.5 text-orange-700" />
                       {item}
                     </span>
                   ),
@@ -102,7 +102,7 @@ export function MissionBlock() {
               <OsdFrame tone="cobalt" size={12} />
               <div className="flex items-center justify-between gap-2">
                 <Tag variant="cobalt">Чертёж · схема борта</Tag>
-                <span className="label-mono text-zinc-400">DOC 5952-AT-01</span>
+                <span className="label-mono text-zinc-600">DOC 5952-AT-01</span>
               </div>
               <div className="mt-3 overflow-hidden border border-zinc-200 bg-white">
                 <DroneBlueprint label={'QUAD-X · РАМА 5" · 220 ММ'} accent="orange" />
@@ -114,13 +114,13 @@ export function MissionBlock() {
                   { k: "Связь", v: "ELRS 2.4" },
                 ].map((row) => (
                   <div key={row.k} className="bg-white px-3 py-2.5">
-                    <dt className="label-mono text-zinc-400">{row.k}</dt>
+                    <dt className="label-mono text-zinc-600">{row.k}</dt>
                     <dd className="num mt-1 text-[13px] font-semibold text-zinc-900">{row.v}</dd>
                   </div>
                 ))}
               </dl>
               <div className="mt-4 flex items-start gap-2.5 border-t border-zinc-200 pt-4 text-[12px] leading-relaxed text-zinc-500">
-                <Radio aria-hidden className="mt-0.5 size-3.5 shrink-0 text-orange-600" />
+                <Radio aria-hidden className="mt-0.5 size-3.5 shrink-0 text-orange-700" />
                 Каждый борт имеет собственный паспорт: комплектация, история ремонтов, логи
                 тестовых прогонов.
               </div>

@@ -15,15 +15,63 @@ import type {
 } from "./types";
 
 /**
- * Слой доступа к данным.
+ * Слой доступа к данным — единственный источник правды для портала.
  * JSON импортируется на этапе сборки (resolveJsonModule), поэтому все
  * страницы рендерятся статически — без запросов к БД на каждый визит.
+ *
+ * Формат файлов: { updatedAt: "YYYY-MM-DD", demo: boolean, note?: string, ...items }.
+ * Любая статистика в UI (число людей, бортов, статей, побед, подиумов, налёт)
+ * вычисляется здесь из массивов и никогда не дублируется в разметке.
  */
 
-const pilots = pilotsJson as Pilot[];
-const drones = dronesJson as Drone[];
-const articles = articlesJson as Article[];
-const media = mediaJson as { videos: VideoItem[]; photos: PhotoItem[] };
+interface DatasetMeta<T> {
+  updatedAt: string;
+  demo?: boolean;
+  note?: string;
+  items: T;
+}
+
+type PilotsFile = DatasetMeta<Pilot[]> & { pilots: Pilot[] };
+type DronesFile = DatasetMeta<Drone[]> & { drones: Drone[] };
+type ArticlesFile = DatasetMeta<Article[]> & { articles: Article[] };
+type MediaFile = DatasetMeta<{ videos: VideoItem[]; photos: PhotoItem[] }> & {
+  videos: VideoItem[];
+  photos: PhotoItem[];
+};
+
+const pilotsFile = pilotsJson as unknown as PilotsFile;
+const dronesFile = dronesJson as unknown as DronesFile;
+const articlesFile = articlesJson as unknown as ArticlesFile;
+const mediaFile = mediaJson as unknown as MediaFile;
+
+const pilots = pilotsFile.pilots;
+const drones = dronesFile.drones;
+const articles = articlesFile.articles;
+const media = { videos: mediaFile.videos, photos: mediaFile.photos };
+
+/** Дата последнего обновления данных — максимум из всех файлов */
+export function getDataUpdatedAt(): string {
+  const dates = [
+    pilotsFile.updatedAt,
+    dronesFile.updatedAt,
+    articlesFile.updatedAt,
+    mediaFile.updatedAt,
+  ].filter(Boolean);
+  return dates.sort().at(-1) ?? "2026-12-15";
+}
+
+/** Признак демонстрационных (концепт) данных — выводится в футере-дисклеймере */
+export function isDemoData(): boolean {
+  return Boolean(pilotsFile.demo || dronesFile.demo || mediaFile.demo);
+}
+
+/** Последняя дата обновления статей в базе знаний */
+export function getWikiUpdatedAt(): string {
+  return articles
+    .map((a) => a.updatedAt)
+    .sort()
+    .at(-1) ?? getDataUpdatedAt();
+}
 
 export function getPilots(): Pilot[] {
   return pilots;
@@ -114,6 +162,12 @@ export interface TeamStats {
   podiums: number;
   /** Старты на соревнованиях */
   races: number;
+  /** Лучший круг команды (минимум по пилотам), секунды строкой */
+  bestLap: string;
+  /** Площадки видео (уникальные платформы) */
+  videoPlatforms: number;
+  /** Учебные группы/подразделения, представленные в составе */
+  groups: number;
 }
 
 export function getTeamStats(): TeamStats {
@@ -122,6 +176,10 @@ export function getTeamStats(): TeamStats {
     .filter((t): t is NonNullable<typeof t> => Boolean(t));
   const sum = (pick: (t: NonNullable<Pilot["telemetry"]>) => number) =>
     logs.reduce((acc, t) => acc + pick(t), 0);
+  const bestLap = logs
+    .map((t) => Number.parseFloat(t.bestLap))
+    .filter((n) => Number.isFinite(n))
+    .sort((a, b) => a - b)[0];
   return {
     pilots: pilots.length,
     pilotRoles: new Set(pilots.map((p) => p.role)).size,
@@ -135,6 +193,9 @@ export function getTeamStats(): TeamStats {
     wins: sum((t) => t.wins),
     podiums: sum((t) => t.podiums),
     races: sum((t) => t.races),
+    bestLap: bestLap !== undefined ? bestLap.toFixed(2) : "—",
+    videoPlatforms: new Set(media.videos.map((v) => v.platform)).size,
+    groups: new Set(pilots.map((p) => p.group)).size,
   };
 }
 

@@ -1,15 +1,21 @@
 import type { MetadataRoute } from "next";
 import { NAV_ITEMS } from "@/lib/site";
-import { getArticles } from "@/lib/data";
+import { getArticles, getDataUpdatedAt, getWikiUpdatedAt } from "@/lib/data";
 import { getSiteUrl } from "@/lib/utils";
 
+/**
+ * Карта сайта: все статические разделы + материалы базы знаний + /privacy.
+ * lastmod берётся из `updatedAt` в src/data/*.json (не из «сегодняшней» даты),
+ * чтобы поисковики видели реальные даты обновления.
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
-  const now = new Date("2026-12-14T00:00:00.000Z");
+  const dataUpdated = new Date(`${getDataUpdatedAt()}T00:00:00.000Z`);
+  const wikiUpdated = new Date(`${getWikiUpdatedAt()}T00:00:00.000Z`);
 
   const staticRoutes: MetadataRoute.Sitemap = NAV_ITEMS.map((item) => ({
     url: `${base}${item.href === "/" ? "" : item.href}`,
-    lastModified: now,
+    lastModified: item.href === "/wiki" ? wikiUpdated : dataUpdated,
     changeFrequency: "monthly",
     priority: item.href === "/" ? 1 : 0.8,
   }));
@@ -21,5 +27,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticRoutes, ...articleRoutes];
+  return [
+    ...staticRoutes,
+    ...articleRoutes,
+    {
+      url: `${base}/privacy`,
+      lastModified: new Date("2026-12-15T00:00:00.000Z"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+  ];
 }

@@ -6,7 +6,7 @@ import type { Accent } from "@/lib/types";
  */
 export const ACCENT = {
   orange: {
-    text: "text-orange-600",
+    text: "text-orange-700",
     textStrong: "text-orange-700",
     bg: "bg-orange-500",
     bgSoft: "bg-orange-50",
@@ -18,7 +18,7 @@ export const ACCENT = {
     glow: "shadow-[0_18px_40px_-24px_rgba(249,115,22,0.65)]",
   },
   cobalt: {
-    text: "text-blue-600",
+    text: "text-blue-700",
     textStrong: "text-blue-700",
     bg: "bg-blue-600",
     bgSoft: "bg-blue-50",
