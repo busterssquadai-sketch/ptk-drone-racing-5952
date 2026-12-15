@@ -1,0 +1,448 @@
+{
+ "mobile /": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "nodes": 10,
+   "sample": [
+    ".text-\\[24px\\].sm\\:text-\\[26px\\].mt-2 > span[aria-label=\"599 ч\"] :: Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
+    ".text-\\[24px\\].sm\\:text-\\[26px\\].mt-2 > span[aria-label=\"7\"] :: Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 23,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].tracking-tight > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".mt-8.flex-wrap.gap-3 > .border-orange-600.shadow-\\[0_14px_30px_-16px_rgba\\(249\\,115\\,22\\,0\\.9\\)\\].hover\\:bg-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 2.88 (foreground color: #ffffff, background color: #ff6900, font size: 9.8pt (13px), font weight: normal). Ex"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "mobile /team": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 29,
+   "sample": [
+    ".h-16 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .text-\\[15px\\].tracking-tight.font-display > .group-hover\\:text-orange-500.transition-colors.text-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".py-3.px-3\\.5:nth-child(1) > .text-lg.text-orange-600.font-bold :: Fix any of the following:\n  Element has insufficient color contrast of 3.59 (foreground color: #f54900, background color: #ffffff, font size: 13.5pt (18px), font weight: bold). Exp"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".mt-6.text-\\[11px\\] :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "mobile /fleet": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 47,
+   "sample": [
+    ".h-16 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .text-\\[15px\\].font-display.tracking-tight > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".px-4.py-3.border-b > .label-mono.text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.62 (foreground color: #9f9fa9, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Ex"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".text-\\[11px\\].mt-6 :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "mobile /wiki": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 18,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    "#guide-trigger-art-safety > .min-w-0.flex-1 > .flex-wrap.gap-2.flex > .gap-1.tracking-\\[0\\.12em\\].text-\\[10px\\] :: Fix any of the following:\n  Element has insufficient color contrast of 2.62 (foreground color: #9f9fa9, background color: #ffffff, font size: 7.5pt (10px), font weight: normal). Ex"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "nodes": 1,
+   "sample": [
+    "article:nth-child(1) > h3 :: Fix any of the following:\n  Heading order invalid"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "mobile /media": [
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "help": "ARIA attributes must conform to valid values",
+   "nodes": 1,
+   "sample": [
+    "#media-tab-videos :: Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"media-panel-videos\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 13,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".label-mono.text-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 3.59 (foreground color: #f54900, background color: #ffffff, font size: 8.3pt (11px), font weight: normal). Ex"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 9,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    "#video-vid-collegiate-2024 > .aspect-video.border-b.bg-\\[\\#f4f4f5\\] > .cursor-pointer.text-left.block :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  },
+  {
+   "id": "list",
+   "impact": "serious",
+   "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+   "nodes": 1,
+   "sample": [
+    ".sm\\:grid-cols-3 :: Fix all of the following:\n  List element has direct children that are not allowed: div"
+   ]
+  }
+ ],
+ "mobile /contact": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 13,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".label-mono.text-zinc-500 > .text-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 3.44 (foreground color: #f54900, background color: #fafafa, font size: 8.3pt (11px), font weight: normal). Ex"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "desktop /": [
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "help": "Elements must only use permitted ARIA attributes",
+   "nodes": 10,
+   "sample": [
+    ".text-\\[24px\\].sm\\:text-\\[26px\\].mt-2 > span[aria-label=\"599 ч\"] :: Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute.",
+    ".text-\\[24px\\].sm\\:text-\\[26px\\].mt-2 > span[aria-label=\"7\"] :: Fix all of the following:\n  aria-label attribute cannot be used on \"span\" elements with no valid role attribute."
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 30,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].tracking-tight > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".text-\\[9px\\].text-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Exp"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "desktop /team": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 64,
+   "sample": [
+    ".h-16 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .text-\\[15px\\].tracking-tight.font-display > .group-hover\\:text-orange-500.transition-colors.text-orange-600 :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".px-3.hover\\:text-zinc-900[href=\"/\"] > .text-\\[9px\\].text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #9f9fa9, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Expe"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".mt-6.text-\\[11px\\] :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > a[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "desktop /fleet": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 23,
+   "sample": [
+    ".h-16 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .text-\\[15px\\].font-display.tracking-tight > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".hover\\:text-zinc-900.py-2[href=\"/\"] > .text-\\[9px\\].text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #9f9fa9, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Expe"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".text-\\[11px\\].mt-6 :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .group[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "desktop /wiki": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 45,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .flex-col.leading-none.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".px-3.py-2[href=\"/\"] > .text-\\[9px\\].text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #9f9fa9, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Expe"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "help": "Heading levels should only increase by one",
+   "nodes": 1,
+   "sample": [
+    "article:nth-child(1) > h3 :: Fix any of the following:\n  Heading order invalid"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ],
+ "desktop /media": [
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "help": "ARIA attributes must conform to valid values",
+   "nodes": 1,
+   "sample": [
+    "#media-tab-videos :: Fix all of the following:\n  Invalid ARIA attribute value: aria-controls=\"media-panel-videos\""
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 20,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".hover\\:text-zinc-900.font-medium[href=\"/\"] > .text-\\[9px\\].text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #9f9fa9, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Expe"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 9,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    "#video-vid-collegiate-2024 > .aspect-video.border-b.bg-\\[\\#f4f4f5\\] > .cursor-pointer.text-left.block :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  },
+  {
+   "id": "list",
+   "impact": "serious",
+   "help": "<ul> and <ol> must only directly contain <li>, <script> or <template> elements",
+   "nodes": 1,
+   "sample": [
+    ".sm\\:grid-cols-3 :: Fix all of the following:\n  List element has direct children that are not allowed: div"
+   ]
+  }
+ ],
+ "desktop /contact": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "nodes": 20,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] > .leading-none.flex-col.flex > .items-baseline.text-\\[15px\\].font-display > .group-hover\\:text-orange-500.text-orange-600.transition-colors :: Fix any of the following:\n  Element has insufficient color contrast of 3.56 (foreground color: #f54900, background color: #fefefe, font size: 11.3pt (15px), font weight: bold). Exp",
+    ".hover\\:text-zinc-900.px-3[href=\"/\"] > .text-\\[9px\\].text-zinc-400 :: Fix any of the following:\n  Element has insufficient color contrast of 2.6 (foreground color: #9f9fa9, background color: #fefefe, font size: 6.8pt (9px), font weight: normal). Expe"
+   ]
+  },
+  {
+   "id": "definition-list",
+   "impact": "serious",
+   "help": "<dl> elements must only directly contain properly-ordered <dt> and <dd> groups, <script>, <template> or <div> elements",
+   "nodes": 1,
+   "sample": [
+    ".md\\:col-span-5 > dl :: Fix all of the following:\n  dl element has direct children that are not allowed: div > span"
+   ]
+  },
+  {
+   "id": "label-content-name-mismatch",
+   "impact": "serious",
+   "help": "Elements must have their visible text as part of their accessible name",
+   "nodes": 2,
+   "sample": [
+    ".h-16 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name",
+    ".md\\:col-span-5 > .gap-3[aria-label=\"ПТК 5952 — на главную\"][href=\"/\"] :: Fix any of the following:\n  Text inside the element is not included in the accessible name"
+   ]
+  }
+ ]
+}

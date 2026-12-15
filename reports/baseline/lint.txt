@@ -1,0 +1,5 @@
+
+> ptk-drone-racing-5952@1.0.0 lint
+> eslint
+
+LINT_EXIT=0

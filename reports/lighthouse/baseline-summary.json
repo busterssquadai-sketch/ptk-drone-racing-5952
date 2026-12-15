@@ -1,0 +1,194 @@
+{
+ "desktop-contact": {
+  "scores": {
+   "performance": 90,
+   "accessibility": 93,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.6 s",
+   "largest-contentful-paint": "0.8 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.195",
+   "speed-index": "0.6 s"
+  },
+  "transferKB": 627
+ },
+ "desktop-fleet": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.5 s",
+   "largest-contentful-paint": "0.7 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.001",
+   "speed-index": "0.5 s"
+  },
+  "transferKB": 635
+ },
+ "desktop-home": {
+  "scores": {
+   "performance": 99,
+   "accessibility": 90,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.5 s",
+   "largest-contentful-paint": "0.8 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.007",
+   "speed-index": "0.8 s"
+  },
+  "transferKB": 641
+ },
+ "desktop-media": {
+  "scores": {
+   "performance": 100,
+   "accessibility": 85,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.5 s",
+   "largest-contentful-paint": "0.7 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.005",
+   "speed-index": "0.5 s"
+  },
+  "transferKB": 642
+ },
+ "desktop-team": {
+  "scores": {
+   "performance": 99,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.5 s",
+   "largest-contentful-paint": "0.8 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.007",
+   "speed-index": "0.5 s"
+  },
+  "transferKB": 632
+ },
+ "desktop-wiki": {
+  "scores": {
+   "performance": 82,
+   "accessibility": 91,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "0.5 s",
+   "largest-contentful-paint": "0.8 s",
+   "total-blocking-time": "0 ms",
+   "cumulative-layout-shift": "0.357",
+   "speed-index": "0.5 s"
+  },
+  "transferKB": 625
+ },
+ "mobile-contact": {
+  "scores": {
+   "performance": 83,
+   "accessibility": 93,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.4 s",
+   "largest-contentful-paint": "4.1 s",
+   "total-blocking-time": "90 ms",
+   "cumulative-layout-shift": "0",
+   "speed-index": "2.4 s"
+  },
+  "transferKB": 553
+ },
+ "mobile-fleet": {
+  "scores": {
+   "performance": 87,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.4 s",
+   "largest-contentful-paint": "3.5 s",
+   "total-blocking-time": "100 ms",
+   "cumulative-layout-shift": "0.002",
+   "speed-index": "2.4 s"
+  },
+  "transferKB": 520
+ },
+ "mobile-home": {
+  "scores": {
+   "performance": 87,
+   "accessibility": 90,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.4 s",
+   "largest-contentful-paint": "3.6 s",
+   "total-blocking-time": "70 ms",
+   "cumulative-layout-shift": "0.004",
+   "speed-index": "2.4 s"
+  },
+  "transferKB": 586
+ },
+ "mobile-media": {
+  "scores": {
+   "performance": 89,
+   "accessibility": 85,
+   "best-practices": 96,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.3 s",
+   "largest-contentful-paint": "3.3 s",
+   "total-blocking-time": "60 ms",
+   "cumulative-layout-shift": "0.02",
+   "speed-index": "2.3 s"
+  },
+  "transferKB": 526
+ },
+ "mobile-team": {
+  "scores": {
+   "performance": 87,
+   "accessibility": 92,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.4 s",
+   "largest-contentful-paint": "3.5 s",
+   "total-blocking-time": "100 ms",
+   "cumulative-layout-shift": "0.02",
+   "speed-index": "2.4 s"
+  },
+  "transferKB": 514
+ },
+ "mobile-wiki": {
+  "scores": {
+   "performance": 84,
+   "accessibility": 91,
+   "best-practices": 100,
+   "seo": 100
+  },
+  "metrics": {
+   "first-contentful-paint": "2.4 s",
+   "largest-contentful-paint": "3.9 s",
+   "total-blocking-time": "100 ms",
+   "cumulative-layout-shift": "0.016",
+   "speed-index": "2.4 s"
+  },
+  "transferKB": 515
+ }
+}
