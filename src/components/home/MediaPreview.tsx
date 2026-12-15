@@ -43,8 +43,8 @@ export function MediaPreview() {
             >
               <div className="relative aspect-video overflow-hidden border-b border-zinc-200">
                 <VideoPoster
-                  src={lead.thumbnail}
-                  fallbackSrc={lead.fallbackThumb}
+                  src={lead.fallbackThumb}
+                  fallbackSrc={lead.thumbnail}
                   platformLabel={lead.platform === "youtube" ? "YouTube" : "VK Видео"}
                   category={lead.category}
                   className="size-full"
