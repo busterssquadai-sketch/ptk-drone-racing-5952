@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, m } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Clock, LayoutGrid, ListTree, Search, X } from "lucide-react";
 import type { Article, ArticleCategory } from "@/lib/types";
-import { ARTICLE_CATEGORY_LABELS, ARTICLE_CATEGORY_ORDER } from "@/lib/data";
+import { ARTICLE_CATEGORY_LABELS, ARTICLE_CATEGORY_ORDER } from "@/lib/labels";
 import { cn, formatDateRu } from "@/lib/utils";
 import { Tag } from "@/components/ui/Tag";
 import { OsdFrame } from "@/components/ui/OsdFrame";

@@ -2,17 +2,7 @@ import pilotsJson from "@/data/pilots.json";
 import dronesJson from "@/data/drones.json";
 import articlesJson from "@/data/articles.json";
 import mediaJson from "@/data/media.json";
-import type {
-  Article,
-  ArticleCategory,
-  Drone,
-  DroneClass,
-  DroneStatus,
-  PhotoItem,
-  Pilot,
-  PilotRole,
-  VideoItem,
-} from "./types";
+import type { Article, Drone, PhotoItem, Pilot, VideoItem } from "./types";
 
 /**
  * Слой доступа к данным — единственный источник правды для портала.
@@ -105,44 +95,19 @@ export function getPhotos(): PhotoItem[] {
   return media.photos;
 }
 
-/* ── Справочники для фильтров ────────────────────────────── */
+/* ── Справочники для фильтров ────────────────────────────────
+   Сами константы живут в ./labels.ts (без JSON), здесь — реэкспорт
+   для серверного кода и обратная совместимость импортов. */
 
-export const ROLE_LABELS: Record<PilotRole, string> = {
-  pilot: "Пилоты",
-  engineer: "Инженеры",
-  circuit: "Схемотехники",
-  software: "Программисты",
-};
-
-export const ROLE_ORDER: PilotRole[] = ["pilot", "engineer", "circuit", "software"];
-
-export const CLASS_LABELS: Record<DroneClass, string> = {
-  whoop: "Whoop",
-  "35": "3.5\"",
-  "5": "5\" Race",
-};
-
-export const CLASS_ORDER: DroneClass[] = ["whoop", "35", "5"];
-
-export const STATUS_LABELS: Record<DroneStatus, string> = {
-  active: "В строю",
-  build: "В сборке / ремонте",
-  training: "Учебный",
-};
-
-export const ARTICLE_CATEGORY_LABELS: Record<ArticleCategory, string> = {
-  basics: "Основы",
-  checklists: "Чек-листы",
-  regulations: "Регламенты",
-  engineering: "Инженерия",
-};
-
-export const ARTICLE_CATEGORY_ORDER: ArticleCategory[] = [
-  "basics",
-  "checklists",
-  "regulations",
-  "engineering",
-];
+export {
+  ROLE_LABELS,
+  ROLE_ORDER,
+  CLASS_LABELS,
+  CLASS_ORDER,
+  STATUS_LABELS,
+  ARTICLE_CATEGORY_LABELS,
+  ARTICLE_CATEGORY_ORDER,
+} from "./labels";
 
 /* ── Агрегированная телеметрия команды ───────────────────── */
 

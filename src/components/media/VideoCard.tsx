@@ -86,8 +86,8 @@ export function VideoCard({ video }: { video: VideoItem }) {
                   label-content-name-mismatch, в отличие от aria-label. */}
               <span className="sr-only">Воспроизвести видео: {video.title}. </span>
               <VideoPoster
-                src={video.thumbnail}
-                fallbackSrc={video.fallbackThumb}
+                src={video.fallbackThumb}
+                fallbackSrc={video.thumbnail}
                 platformLabel={platformLabel(video.platform)}
                 category={video.category}
                 className="size-full"

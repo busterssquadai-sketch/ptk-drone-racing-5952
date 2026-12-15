@@ -15,7 +15,7 @@ import {
   Table2,
 } from "lucide-react";
 import type { Article, ArticleBlock } from "@/lib/types";
-import { ARTICLE_CATEGORY_LABELS } from "@/lib/data";
+import { ARTICLE_CATEGORY_LABELS } from "@/lib/labels";
 import { cn, formatDateRu } from "@/lib/utils";
 import { Tag } from "@/components/ui/Tag";
 import { easeOutExpo, springSnappy } from "@/lib/motion";

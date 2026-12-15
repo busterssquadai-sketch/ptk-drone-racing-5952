@@ -13,7 +13,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Drone, DroneClass } from "@/lib/types";
-import { CLASS_LABELS, resolveCrew } from "@/lib/data";
+import { CLASS_LABELS } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { DroneSilhouette } from "@/components/ui/DroneSilhouette";
 import { OsdFrame } from "@/components/ui/OsdFrame";
@@ -226,7 +226,10 @@ function DroneCard({
   );
 }
 
-export function FleetCatalog({ drones }: { drones: Drone[] }) {
+/** Борт + заранее разрешённые экипажи (resolveCrew выполняется на сервере) */
+export type FleetDrone = Drone & { pilotRefs: PilotRef[]; crewRefs: PilotRef[] };
+
+export function FleetCatalog({ drones }: { drones: FleetDrone[] }) {
   const [filter, setFilter] = useState<ClassFilter>("all");
 
   const counts = useMemo(() => {
@@ -324,8 +327,8 @@ export function FleetCatalog({ drones }: { drones: Drone[] }) {
               key={drone.id}
               drone={drone}
               index={i}
-              pilotRefs={resolveCrew(drone.pilots)}
-              crewRefs={resolveCrew(drone.crew)}
+              pilotRefs={drone.pilotRefs}
+              crewRefs={drone.crewRefs}
             />
           ))}
         </AnimatePresence>

@@ -58,13 +58,15 @@ src/
 │   ├── home/               # секции главной (Hero, TelemetryStrip, FleetPreview, CtaBand…)
 │   ├── team/ fleet/ wiki/ media/ contact/
 ├── data/                   # типизированные локальные JSON: pilots, drones, articles, media
-├── fonts/                  # 6 woff2 (latin/cyrillic × Inter/Unbounded/Manrope/JetBrains)
-└── lib/                    # types, data (геттеры + updatedAt), site (навигация), seo (metadata/JSON-LD),
-                            # contact-schema, rate-limit (Upstash/KV + память), motion, fonts, utils
+├── fonts/                  # 6 сабсет-woff2 (latin/cyrillic × Inter/Unbounded/Manrope/JetBrains), ~108 КБ
+└── lib/                    # types, data (геттеры + updatedAt), labels (подписи без JSON — для клиента),
+                            # site (навигация), seo (metadata/JSON-LD), contact-schema,
+                            # rate-limit (Upstash/KV + память), motion, motion-features, fonts, utils
 scripts/
 ├── generate-og.mjs         # npm run og      → 25 PNG 1200×630 в public/og/
 ├── generate-photos.mjs     # npm run photos  → WebP-обложки в public/media/photos/ + hero-track.webp
-└── generate-media-plates.mjs # npm run plates → исходные OSD-плейты SVG в public/media/
+├── generate-media-plates.mjs # npm run plates → исходные OSD-плейты SVG в public/media/
+└── subset-fonts.py         # сабсеты шрифтов: TTF/OTF → woff2 (latin+cyrillic) в src/fonts/
 public/
 ├── og/                     # OG-картинки: site, team, fleet, wiki, media, contact, privacy,
 │                           # not-found, article-<slug> (×10), drone-<id> (×7)
@@ -200,6 +202,8 @@ reports/                    # аудит, базовые замеры, Lighthous
 ```bash
 npm run og       # 25 OG-картинок 1200×630 → public/og/ (требует только next)
 npm run photos   # WebP-обложки галереи и hero-track → public/media/ (sharp в devDependencies)
+npm run plates   # исходные OSD-плейты SVG → public/media/
+python3 scripts/subset-fonts.py  # пересобрать woff2-сабсеты в src/fonts/ (нужен fonttools)
 ```
 
 Скрипты детерминированные: поменяли данные/шаблон — перезапустили — обновлённые файлы
@@ -324,7 +328,8 @@ npm run build                    # next build (production, Cache Components)
 npm run check                    # lint + typecheck + build
 npm run og                       # 25 OG-картинок → public/og/
 npm run photos                   # WebP галереи + hero-track → public/media/
-node scripts/generate-media-plates.mjs   # исходные OSD-плейты SVG
+npm run plates                   # исходные OSD-плейты SVG
+python3 scripts/subset-fonts.py  # пересобрать сабсеты шрифтов после новых глифов (fonttools)
 ```
 
 **CI** — `.github/workflows/ci.yml` (GitHub Actions, Node 22): lint → typecheck → `next build` →

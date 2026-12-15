@@ -16,7 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 import type { Pilot, PilotRole } from "@/lib/types";
-import { ROLE_LABELS, ROLE_ORDER } from "@/lib/data";
+import { ROLE_LABELS, ROLE_ORDER } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 import { OsdFrame } from "@/components/ui/OsdFrame";
 import { Tag, StatusDot } from "@/components/ui/Tag";

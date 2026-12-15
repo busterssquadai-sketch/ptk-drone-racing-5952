@@ -6,7 +6,7 @@ import { CtaBand } from "@/components/home/CtaBand";
 import { TrackDiagram, TRACK_GATES } from "@/components/ui/LapGraph";
 import { Tag } from "@/components/ui/Tag";
 import { OsdFrame } from "@/components/ui/OsdFrame";
-import { getDrones, getTeamStats } from "@/lib/data";
+import { getDrones, getTeamStats, resolveCrew } from "@/lib/data";
 import { pageMetadata, breadcrumbJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { pluralRu } from "@/lib/utils";
@@ -141,7 +141,13 @@ export default function FleetPage() {
             </p>
           </div>
 
-          <FleetCatalog drones={drones} />
+          <FleetCatalog
+            drones={drones.map((d) => ({
+              ...d,
+              pilotRefs: resolveCrew(d.pilots),
+              crewRefs: resolveCrew(d.crew),
+            }))}
+          />
         </div>
       </section>
 

@@ -77,24 +77,25 @@ function useHudSimulation(active: boolean, hostRef: React.RefObject<HTMLDivEleme
     // Анимация HUD работает только когда блок в зоне видимости:
     // вне экрана — ни одного кадра rAF (экономия батареи и CPU).
     let visible = true;
-    let raf = 0;
-    let last = 0;
     const t0 = performance.now();
-
-    const tick = (now: number) => {
-      if (visible && now - last > 240) {
-        last = now;
-        const t = (now - t0) / 1000;
-        const speed = Math.round(104 + 46 * Math.sin(t * 0.9) + 18 * Math.sin(t * 2.3 + 1));
-        const alt = 3.2 + 1.15 * Math.sin(t * 1.3 + 0.5);
-        const rssi = Math.round(98 - 3 * Math.abs(Math.sin(t * 0.7)));
-        const battery = Math.max(21.4, 22.4 - t * 0.004);
-        const lap = (46.2 + t * 0.62) % 60;
-        setHud({ speed, alt, rssi, battery, lap });
-      }
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
+    // Не стартуем симуляцию в окно гидратации: HUD «оживает» через 1,2 с
+    // после монтирования, чтобы не конкурировать с интерактивностью первой
+    // загрузки. Обновление — по setInterval (4 тика/с), а не rAF: никакой
+    // работы в кадре, когда блок вне экрана.
+    const WARMUP_MS = 1200;
+    const STEP_MS = 420;
+    const timer = window.setInterval(() => {
+      if (!visible) return;
+      const now = performance.now();
+      if (now - t0 < WARMUP_MS) return;
+      const t = (now - t0) / 1000;
+      const speed = Math.round(104 + 46 * Math.sin(t * 0.9) + 18 * Math.sin(t * 2.3 + 1));
+      const alt = 3.2 + 1.15 * Math.sin(t * 1.3 + 0.5);
+      const rssi = Math.round(98 - 3 * Math.abs(Math.sin(t * 0.7)));
+      const battery = Math.max(21.4, 22.4 - t * 0.004);
+      const lap = (46.2 + t * 0.62) % 60;
+      setHud({ speed, alt, rssi, battery, lap });
+    }, STEP_MS);
     const io =
       typeof IntersectionObserver !== "undefined" && host
         ? new IntersectionObserver((entries) => {
@@ -103,7 +104,7 @@ function useHudSimulation(active: boolean, hostRef: React.RefObject<HTMLDivEleme
         : null;
     if (io && host) io.observe(host);
     return () => {
-      cancelAnimationFrame(raf);
+      window.clearInterval(timer);
       io?.disconnect();
     };
   }, [active, hostRef]);

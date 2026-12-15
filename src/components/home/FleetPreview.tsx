@@ -13,7 +13,7 @@ import {
   Timer,
 } from "lucide-react";
 import type { Drone, DroneClass } from "@/lib/types";
-import { CLASS_LABELS, CLASS_ORDER } from "@/lib/data";
+import { CLASS_LABELS, CLASS_ORDER } from "@/lib/labels";
 import { cn, pad2 } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
