@@ -1,7 +1,7 @@
 # Итоговый отчёт — портал ПТК 5952 (quality hardening + perf, 2026-12-15)
 
 Ветка: `arena/dbec6191-ptk-drone-racing-5952` (базовая точка `86489ae`, HEAD `673f676`).
-Прод: https://ptk-drone-racing-5952.vercel.app (production-деплой из `673f676`).
+Прод: https://ptk-drone-racing-5952.vercel.app (production-деплой `dpl_CKjFvqziFu92FUVofej1LWJqJ4z5`, коммит `f1435df`).
 Исходная диагностика — `reports/audit.md` (baseline), сырые замеры — `reports/baseline/`,
 `reports/lighthouse/after/*.json` (16 JSON: 8 страниц × mobile/desktop).
 
